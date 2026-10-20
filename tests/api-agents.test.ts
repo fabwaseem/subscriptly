@@ -99,6 +99,7 @@ describe("agent tool registry contract", () => {
       "get_subscription",
       "list_categories",
       "list_payment_methods",
+      "list_one_time_payments",
       "get_dashboard_summary",
       "list_upcoming_renewals",
     ]) {
@@ -112,10 +113,14 @@ describe("agent tool registry contract", () => {
       "delete_subscription",
       "create_category",
       "create_payment_method",
+      "create_one_time_payment",
+      "update_one_time_payment",
+      "delete_one_time_payment",
     ]) {
       expect(byName.get(name)?.readOnly, name).toBe(false);
     }
     expect(byName.get("delete_subscription")?.destructive).toBe(true);
+    expect(byName.get("delete_one_time_payment")?.destructive).toBe(true);
   });
 });
 
@@ -135,6 +140,8 @@ describe("openapi document", () => {
     "/api/v1/subscriptions/{id}/cancel": ["cancelSubscription"],
     "/api/v1/categories": ["listCategories", "createCategory"],
     "/api/v1/payment-methods": ["listPaymentMethods", "createPaymentMethod"],
+    "/api/v1/payments": ["listOneTimePayments", "createOneTimePayment"],
+    "/api/v1/payments/{id}": ["updateOneTimePayment", "deleteOneTimePayment"],
     "/api/v1/dashboard": ["getDashboardSummary"],
     "/api/v1/renewals": ["listUpcomingRenewals"],
   };
