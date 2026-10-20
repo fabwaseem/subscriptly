@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Badge } from "@/components/ui/badge";
 import { getCurrentUser } from "@/lib/session";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description: "Draft privacy policy for Subscriptly — placeholder document, not legal advice.",
-};
+  path: "/privacy",
+});
 
 const SECTIONS = [
   {

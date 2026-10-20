@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { env } from "@/lib/env";
 import { LoginForm } from "./login-form";
+
+export const metadata: Metadata = {
+  title: "Log in",
+  description:
+    "Log in to Subscriptly to track your subscriptions, renewals and recurring expenses.",
+  robots: { index: false, follow: false },
+};
 
 // Rendered per-request so the Google check reads the runtime environment.
 export const dynamic = "force-dynamic";

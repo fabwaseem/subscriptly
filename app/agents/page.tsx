@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Bot, Check, Key, ShieldCheck } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -12,11 +13,12 @@ import { buildAgentSnippets } from "@/lib/agent-snippets";
 import { env } from "@/lib/env";
 import { getCurrentUser } from "@/lib/session";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "AI agents",
   description:
-    "Connect your own AI agent — Claude, ChatGPT, Cursor — to Subscriptly with an API key. It can add, update and track your subscriptions over MCP or the REST API, and every change is logged in your activity feed.",
-};
+    "Connect your AI agent — Claude, ChatGPT, Cursor — to Subscriptly by API key. It manages subscriptions over MCP or the REST API; every change is logged.",
+  path: "/agents",
+});
 
 const CAPABILITIES = [
   {

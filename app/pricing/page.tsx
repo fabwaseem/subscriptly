@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Check, Minus } from "@/components/icons";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -11,11 +12,12 @@ import { PricingTable } from "@/components/marketing/pricing-table";
 import { FaqList } from "@/components/marketing/faq-list";
 import { CtaSection } from "@/components/marketing/cta-section";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   description:
-    "Subscriptly pricing: Free for up to 10 subscriptions, Pro $6/mo or $60/yr, Team $12 per user/mo. Example launch pricing — cancel anytime, export your data whenever you like.",
-};
+    "Subscriptly pricing: Free for up to 10 subscriptions, Pro $6/mo or $60/yr, Team $12 per user/mo. Cancel anytime; export your data whenever you like.",
+  path: "/pricing",
+});
 
 const COMPARISON: { label: string; free: string | boolean; pro: string | boolean; team: string | boolean }[] = [
   { label: "Subscriptions tracked", free: "Up to 10", pro: "Unlimited", team: "Unlimited" },

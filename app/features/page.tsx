@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Check } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -11,11 +12,12 @@ import { HowItWorks } from "@/components/marketing/how-it-works";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { FEATURES } from "@/components/marketing/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Features",
   description:
-    "Renewal reminders, spending analytics, price-increase alerts, multi-currency support, and import/export — everything Subscriptly does to keep subscriptions under control.",
-};
+    "Renewal reminders, spending analytics, price-increase alerts, multi-currency support and import/export — everything Subscriptly does for your subscriptions.",
+  path: "/features",
+});
 
 const DEEP_DIVES = [
   {

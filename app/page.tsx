@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -13,11 +14,12 @@ import { PricingTable } from "@/components/marketing/pricing-table";
 import { FaqList } from "@/components/marketing/faq-list";
 import { CtaSection } from "@/components/marketing/cta-section";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Every subscription, under control",
   description:
-    "Subscriptly tracks recurring subscriptions with renewal reminders, spending analytics, and price-increase alerts. Free for up to 10 subscriptions — no bank login required.",
-};
+    "Track every recurring subscription in one calm place — renewal reminders, spending analytics and price-increase alerts. Free for up to 10 subscriptions.",
+  path: "/",
+});
 
 export default async function HomePage() {
   const user = await getCurrentUser();

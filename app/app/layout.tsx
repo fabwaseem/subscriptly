@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Bell, Plus } from "@/components/icons";
@@ -13,6 +14,11 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { ensureDefaultCategories } from "@/lib/services/categories";
 import { getPreferences } from "@/lib/services/preferences";
+
+/** The signed-in app is private product surface — never indexed. */
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const user = await requireUser();

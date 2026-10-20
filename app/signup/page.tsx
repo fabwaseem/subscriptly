@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import { env } from "@/lib/env";
 import { SignupForm } from "./signup-form";
+
+export const metadata: Metadata = {
+  title: "Create your account",
+  description:
+    "Create a free Subscriptly account and track up to 10 subscriptions with renewal reminders.",
+  robots: { index: false, follow: false },
+};
 
 // Rendered per-request so the Google check reads the runtime environment.
 export const dynamic = "force-dynamic";

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/session";
@@ -8,11 +9,12 @@ import { SectionHeading } from "@/components/marketing/feature-grid";
 import { FaqList } from "@/components/marketing/faq-list";
 import { CtaSection } from "@/components/marketing/cta-section";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "FAQ",
   description:
     "Frequently asked questions about Subscriptly: bank connections, reminders, pricing, multi-currency, and data export.",
-};
+  path: "/faq",
+});
 
 export default async function FaqPage() {
   const user = await getCurrentUser();
