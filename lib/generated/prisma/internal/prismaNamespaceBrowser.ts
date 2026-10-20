@@ -60,6 +60,7 @@ export const ModelName = {
   Subscription: 'Subscription',
   Charge: 'Charge',
   PriceHistory: 'PriceHistory',
+  OneTimePayment: 'OneTimePayment',
   Notification: 'Notification',
   UserPreferences: 'UserPreferences',
   ImportJob: 'ImportJob',
@@ -224,6 +225,25 @@ export const PriceHistoryScalarFieldEnum = {
 } as const
 
 export type PriceHistoryScalarFieldEnum = (typeof PriceHistoryScalarFieldEnum)[keyof typeof PriceHistoryScalarFieldEnum]
+
+
+export const OneTimePaymentScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  vendor: 'vendor',
+  amountMinor: 'amountMinor',
+  currency: 'currency',
+  paidAt: 'paidAt',
+  notes: 'notes',
+  tags: 'tags',
+  categoryId: 'categoryId',
+  paymentMethodId: 'paymentMethodId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OneTimePaymentScalarFieldEnum = (typeof OneTimePaymentScalarFieldEnum)[keyof typeof OneTimePaymentScalarFieldEnum]
 
 
 export const NotificationScalarFieldEnum = {

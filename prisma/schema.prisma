@@ -30,6 +30,7 @@ model User {
   subscriptions   Subscription[]
   categories      Category[]
   paymentMethods  PaymentMethod[]
+  oneTimePayments OneTimePayment[]
   apiKeys         ApiKey[]
   charges         Charge[]
   priceHistory    PriceHistory[]
@@ -142,7 +143,8 @@ model Category {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  subscriptions Subscription[]
+  subscriptions   Subscription[]
+  oneTimePayments OneTimePayment[]
 
   @@unique([userId, name])
   @@index([userId])
@@ -163,7 +165,8 @@ model PaymentMethod {
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
 
-  subscriptions Subscription[]
+  subscriptions   Subscription[]
+  oneTimePayments OneTimePayment[]
 
   @@index([userId])
   @@map("payment_method")
@@ -245,6 +248,38 @@ model PriceHistory {
   @@index([subscriptionId, effectiveAt])
   @@index([userId])
   @@map("price_history")
+}
+
+// One-off charges that are not subscriptions: setup fees, domain purchases,
+// one-time licenses. Tracked separately so renewal math never sees them.
+model OneTimePayment {
+  id     String @id @default(uuid(7))
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name   String
+  vendor String?
+
+  // Money: integer minor units + ISO 4217 currency code, as everywhere else.
+  amountMinor Int
+  currency    String   @default("USD")
+  paidAt      DateTime
+
+  notes String?
+  tags  String[] @default([])
+
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  paymentMethodId String?
+  paymentMethod   PaymentMethod? @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, paidAt])
+  @@index([userId, categoryId])
+  @@map("one_time_payment")
 }
 
 model Notification {

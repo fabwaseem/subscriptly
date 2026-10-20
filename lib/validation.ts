@@ -94,6 +94,22 @@ export const chargeInputSchema = z.object({
 
 export type ChargeInput = z.infer<typeof chargeInputSchema>;
 
+export const oneTimePaymentInputSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(120),
+  vendor: optionalText(120),
+  /** Decimal string in major units, e.g. "19.00". Parsed against `currency`. */
+  amount: z.string().trim().min(1, "Amount is required"),
+  currency: z.string().trim().length(3).transform((v) => v.toUpperCase()),
+  /** ISO date (yyyy-mm-dd) the payment was made. */
+  paidAt: z.string().min(1, "Payment date is required"),
+  categoryId: z.string().optional().nullable(),
+  paymentMethodId: z.string().optional().nullable(),
+  notes: optionalText(2000),
+  tags: z.array(z.string().trim().min(1).max(40)).max(12).default([]),
+});
+
+export type OneTimePaymentInput = z.infer<typeof oneTimePaymentInputSchema>;
+
 export const apiKeyInputSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(60),
 });

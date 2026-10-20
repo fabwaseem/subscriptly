@@ -406,6 +406,7 @@ export const ModelName = {
   Subscription: 'Subscription',
   Charge: 'Charge',
   PriceHistory: 'PriceHistory',
+  OneTimePayment: 'OneTimePayment',
   Notification: 'Notification',
   UserPreferences: 'UserPreferences',
   ImportJob: 'ImportJob',
@@ -426,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "category" | "paymentMethod" | "subscription" | "charge" | "priceHistory" | "notification" | "userPreferences" | "importJob" | "activityLog" | "apiKey"
+    modelProps: "user" | "session" | "account" | "verification" | "category" | "paymentMethod" | "subscription" | "charge" | "priceHistory" | "oneTimePayment" | "notification" | "userPreferences" | "importJob" | "activityLog" | "apiKey"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1096,6 +1097,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    OneTimePayment: {
+      payload: Prisma.$OneTimePaymentPayload<ExtArgs>
+      fields: Prisma.OneTimePaymentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OneTimePaymentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OneTimePaymentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OneTimePaymentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OneTimePaymentPayload>
+        }
+        findFirst: {
+          args: Prisma.OneTimePaymentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OneTimePaymentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OneTimePaymentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OneTimePaymentPayload>
+        }
+        findMany: {
+          args: Prisma.OneTimePaymentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OneTimePaymentPayload>[]
+        }
+        create: {
+          args: Prisma.OneTimePaymentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OneTimePaymentPayload>
+        }
+        createMany: {
+          args: Prisma.OneTimePaymentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OneTimePaymentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OneTimePaymentPayload>[]
+        }
+        delete: {
+          args: Prisma.OneTimePaymentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OneTimePaymentPayload>
+        }
+        update: {
+          args: Prisma.OneTimePaymentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OneTimePaymentPayload>
+        }
+        deleteMany: {
+          args: Prisma.OneTimePaymentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OneTimePaymentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OneTimePaymentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OneTimePaymentPayload>[]
+        }
+        upsert: {
+          args: Prisma.OneTimePaymentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OneTimePaymentPayload>
+        }
+        aggregate: {
+          args: Prisma.OneTimePaymentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOneTimePayment>
+        }
+        groupBy: {
+          args: Prisma.OneTimePaymentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OneTimePaymentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OneTimePaymentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OneTimePaymentCountAggregateOutputType> | number
+        }
+      }
+    }
     Notification: {
       payload: Prisma.$NotificationPayload<ExtArgs>
       fields: Prisma.NotificationFieldRefs
@@ -1648,6 +1723,25 @@ export const PriceHistoryScalarFieldEnum = {
 export type PriceHistoryScalarFieldEnum = (typeof PriceHistoryScalarFieldEnum)[keyof typeof PriceHistoryScalarFieldEnum]
 
 
+export const OneTimePaymentScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  vendor: 'vendor',
+  amountMinor: 'amountMinor',
+  currency: 'currency',
+  paidAt: 'paidAt',
+  notes: 'notes',
+  tags: 'tags',
+  categoryId: 'categoryId',
+  paymentMethodId: 'paymentMethodId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OneTimePaymentScalarFieldEnum = (typeof OneTimePaymentScalarFieldEnum)[keyof typeof OneTimePaymentScalarFieldEnum]
+
+
 export const NotificationScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -2076,6 +2170,7 @@ export type GlobalOmitConfig = {
   subscription?: Prisma.SubscriptionOmit
   charge?: Prisma.ChargeOmit
   priceHistory?: Prisma.PriceHistoryOmit
+  oneTimePayment?: Prisma.OneTimePaymentOmit
   notification?: Prisma.NotificationOmit
   userPreferences?: Prisma.UserPreferencesOmit
   importJob?: Prisma.ImportJobOmit

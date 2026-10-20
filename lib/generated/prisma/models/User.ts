@@ -203,6 +203,7 @@ export type UserWhereInput = {
   subscriptions?: Prisma.SubscriptionListRelationFilter
   categories?: Prisma.CategoryListRelationFilter
   paymentMethods?: Prisma.PaymentMethodListRelationFilter
+  oneTimePayments?: Prisma.OneTimePaymentListRelationFilter
   apiKeys?: Prisma.ApiKeyListRelationFilter
   charges?: Prisma.ChargeListRelationFilter
   priceHistory?: Prisma.PriceHistoryListRelationFilter
@@ -225,6 +226,7 @@ export type UserOrderByWithRelationInput = {
   subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
   categories?: Prisma.CategoryOrderByRelationAggregateInput
   paymentMethods?: Prisma.PaymentMethodOrderByRelationAggregateInput
+  oneTimePayments?: Prisma.OneTimePaymentOrderByRelationAggregateInput
   apiKeys?: Prisma.ApiKeyOrderByRelationAggregateInput
   charges?: Prisma.ChargeOrderByRelationAggregateInput
   priceHistory?: Prisma.PriceHistoryOrderByRelationAggregateInput
@@ -250,6 +252,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   subscriptions?: Prisma.SubscriptionListRelationFilter
   categories?: Prisma.CategoryListRelationFilter
   paymentMethods?: Prisma.PaymentMethodListRelationFilter
+  oneTimePayments?: Prisma.OneTimePaymentListRelationFilter
   apiKeys?: Prisma.ApiKeyListRelationFilter
   charges?: Prisma.ChargeListRelationFilter
   priceHistory?: Prisma.PriceHistoryListRelationFilter
@@ -298,6 +301,7 @@ export type UserCreateInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
@@ -320,6 +324,7 @@ export type UserUncheckedCreateInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
@@ -342,6 +347,7 @@ export type UserUpdateInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
@@ -364,6 +370,7 @@ export type UserUncheckedUpdateInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
@@ -552,6 +559,20 @@ export type UserUpdateOneRequiredWithoutPriceHistoryNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPriceHistoryInput, Prisma.UserUpdateWithoutPriceHistoryInput>, Prisma.UserUncheckedUpdateWithoutPriceHistoryInput>
 }
 
+export type UserCreateNestedOneWithoutOneTimePaymentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOneTimePaymentsInput, Prisma.UserUncheckedCreateWithoutOneTimePaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOneTimePaymentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutOneTimePaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOneTimePaymentsInput, Prisma.UserUncheckedCreateWithoutOneTimePaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOneTimePaymentsInput
+  upsert?: Prisma.UserUpsertWithoutOneTimePaymentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOneTimePaymentsInput, Prisma.UserUpdateWithoutOneTimePaymentsInput>, Prisma.UserUncheckedUpdateWithoutOneTimePaymentsInput>
+}
+
 export type UserCreateNestedOneWithoutNotificationsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
@@ -634,6 +655,7 @@ export type UserCreateWithoutSessionsInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
@@ -655,6 +677,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
@@ -692,6 +715,7 @@ export type UserUpdateWithoutSessionsInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
@@ -713,6 +737,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
@@ -734,6 +759,7 @@ export type UserCreateWithoutAccountsInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
@@ -755,6 +781,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
@@ -792,6 +819,7 @@ export type UserUpdateWithoutAccountsInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
@@ -813,6 +841,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
@@ -834,6 +863,7 @@ export type UserCreateWithoutCategoriesInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
@@ -855,6 +885,7 @@ export type UserUncheckedCreateWithoutCategoriesInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
@@ -892,6 +923,7 @@ export type UserUpdateWithoutCategoriesInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
@@ -913,6 +945,7 @@ export type UserUncheckedUpdateWithoutCategoriesInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
@@ -934,6 +967,7 @@ export type UserCreateWithoutPaymentMethodsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
@@ -955,6 +989,7 @@ export type UserUncheckedCreateWithoutPaymentMethodsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
@@ -992,6 +1027,7 @@ export type UserUpdateWithoutPaymentMethodsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
@@ -1013,6 +1049,7 @@ export type UserUncheckedUpdateWithoutPaymentMethodsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
@@ -1034,6 +1071,7 @@ export type UserCreateWithoutSubscriptionsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
@@ -1055,6 +1093,7 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
@@ -1092,6 +1131,7 @@ export type UserUpdateWithoutSubscriptionsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
@@ -1113,6 +1153,7 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
@@ -1135,6 +1176,7 @@ export type UserCreateWithoutChargesInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -1156,6 +1198,7 @@ export type UserUncheckedCreateWithoutChargesInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -1193,6 +1236,7 @@ export type UserUpdateWithoutChargesInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -1214,6 +1258,7 @@ export type UserUncheckedUpdateWithoutChargesInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -1235,6 +1280,7 @@ export type UserCreateWithoutPriceHistoryInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -1256,6 +1302,7 @@ export type UserUncheckedCreateWithoutPriceHistoryInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -1293,6 +1340,7 @@ export type UserUpdateWithoutPriceHistoryInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -1314,8 +1362,113 @@ export type UserUncheckedUpdateWithoutPriceHistoryInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutOneTimePaymentsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
+  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
+  charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
+  priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  preferences?: Prisma.UserPreferencesCreateNestedOneWithoutUserInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutOneTimePaymentsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
+  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
+  charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
+  priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  preferences?: Prisma.UserPreferencesUncheckedCreateNestedOneWithoutUserInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutOneTimePaymentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOneTimePaymentsInput, Prisma.UserUncheckedCreateWithoutOneTimePaymentsInput>
+}
+
+export type UserUpsertWithoutOneTimePaymentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOneTimePaymentsInput, Prisma.UserUncheckedUpdateWithoutOneTimePaymentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOneTimePaymentsInput, Prisma.UserUncheckedCreateWithoutOneTimePaymentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOneTimePaymentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOneTimePaymentsInput, Prisma.UserUncheckedUpdateWithoutOneTimePaymentsInput>
+}
+
+export type UserUpdateWithoutOneTimePaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
+  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
+  charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
+  priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  preferences?: Prisma.UserPreferencesUpdateOneWithoutUserNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOneTimePaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
+  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
+  charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
+  priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput
   importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutUserNestedInput
@@ -1335,6 +1488,7 @@ export type UserCreateWithoutNotificationsInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
@@ -1356,6 +1510,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
@@ -1393,6 +1548,7 @@ export type UserUpdateWithoutNotificationsInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
@@ -1414,6 +1570,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
@@ -1435,6 +1592,7 @@ export type UserCreateWithoutPreferencesInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
@@ -1456,6 +1614,7 @@ export type UserUncheckedCreateWithoutPreferencesInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
@@ -1493,6 +1652,7 @@ export type UserUpdateWithoutPreferencesInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
@@ -1514,6 +1674,7 @@ export type UserUncheckedUpdateWithoutPreferencesInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
@@ -1535,6 +1696,7 @@ export type UserCreateWithoutImportJobsInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
@@ -1556,6 +1718,7 @@ export type UserUncheckedCreateWithoutImportJobsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
@@ -1593,6 +1756,7 @@ export type UserUpdateWithoutImportJobsInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
@@ -1614,6 +1778,7 @@ export type UserUncheckedUpdateWithoutImportJobsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
@@ -1635,6 +1800,7 @@ export type UserCreateWithoutActivityLogsInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
@@ -1656,6 +1822,7 @@ export type UserUncheckedCreateWithoutActivityLogsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
@@ -1693,6 +1860,7 @@ export type UserUpdateWithoutActivityLogsInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
@@ -1714,6 +1882,7 @@ export type UserUncheckedUpdateWithoutActivityLogsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
@@ -1735,6 +1904,7 @@ export type UserCreateWithoutApiKeysInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -1756,6 +1926,7 @@ export type UserUncheckedCreateWithoutApiKeysInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUserInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutUserInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutUserInput
   priceHistory?: Prisma.PriceHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -1793,6 +1964,7 @@ export type UserUpdateWithoutApiKeysInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -1814,6 +1986,7 @@ export type UserUncheckedUpdateWithoutApiKeysInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutUserNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutUserNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutUserNestedInput
   priceHistory?: Prisma.PriceHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -1833,6 +2006,7 @@ export type UserCountOutputType = {
   subscriptions: number
   categories: number
   paymentMethods: number
+  oneTimePayments: number
   apiKeys: number
   charges: number
   priceHistory: number
@@ -1847,6 +2021,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   subscriptions?: boolean | UserCountOutputTypeCountSubscriptionsArgs
   categories?: boolean | UserCountOutputTypeCountCategoriesArgs
   paymentMethods?: boolean | UserCountOutputTypeCountPaymentMethodsArgs
+  oneTimePayments?: boolean | UserCountOutputTypeCountOneTimePaymentsArgs
   apiKeys?: boolean | UserCountOutputTypeCountApiKeysArgs
   charges?: boolean | UserCountOutputTypeCountChargesArgs
   priceHistory?: boolean | UserCountOutputTypeCountPriceHistoryArgs
@@ -1898,6 +2073,13 @@ export type UserCountOutputTypeCountCategoriesArgs<ExtArgs extends runtime.Types
  */
 export type UserCountOutputTypeCountPaymentMethodsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PaymentMethodWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOneTimePaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OneTimePaymentWhereInput
 }
 
 /**
@@ -1956,6 +2138,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   subscriptions?: boolean | Prisma.User$subscriptionsArgs<ExtArgs>
   categories?: boolean | Prisma.User$categoriesArgs<ExtArgs>
   paymentMethods?: boolean | Prisma.User$paymentMethodsArgs<ExtArgs>
+  oneTimePayments?: boolean | Prisma.User$oneTimePaymentsArgs<ExtArgs>
   apiKeys?: boolean | Prisma.User$apiKeysArgs<ExtArgs>
   charges?: boolean | Prisma.User$chargesArgs<ExtArgs>
   priceHistory?: boolean | Prisma.User$priceHistoryArgs<ExtArgs>
@@ -2003,6 +2186,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   subscriptions?: boolean | Prisma.User$subscriptionsArgs<ExtArgs>
   categories?: boolean | Prisma.User$categoriesArgs<ExtArgs>
   paymentMethods?: boolean | Prisma.User$paymentMethodsArgs<ExtArgs>
+  oneTimePayments?: boolean | Prisma.User$oneTimePaymentsArgs<ExtArgs>
   apiKeys?: boolean | Prisma.User$apiKeysArgs<ExtArgs>
   charges?: boolean | Prisma.User$chargesArgs<ExtArgs>
   priceHistory?: boolean | Prisma.User$priceHistoryArgs<ExtArgs>
@@ -2023,6 +2207,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
     categories: Prisma.$CategoryPayload<ExtArgs>[]
     paymentMethods: Prisma.$PaymentMethodPayload<ExtArgs>[]
+    oneTimePayments: Prisma.$OneTimePaymentPayload<ExtArgs>[]
     apiKeys: Prisma.$ApiKeyPayload<ExtArgs>[]
     charges: Prisma.$ChargePayload<ExtArgs>[]
     priceHistory: Prisma.$PriceHistoryPayload<ExtArgs>[]
@@ -2438,6 +2623,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   subscriptions<T extends Prisma.User$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   categories<T extends Prisma.User$categoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   paymentMethods<T extends Prisma.User$paymentMethodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$paymentMethodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentMethodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  oneTimePayments<T extends Prisma.User$oneTimePaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$oneTimePaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OneTimePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   apiKeys<T extends Prisma.User$apiKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$apiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApiKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   charges<T extends Prisma.User$chargesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chargesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChargePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   priceHistory<T extends Prisma.User$priceHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$priceHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PriceHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2991,6 +3177,30 @@ export type User$paymentMethodsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.PaymentMethodScalarFieldEnum | Prisma.PaymentMethodScalarFieldEnum[]
+}
+
+/**
+ * User.oneTimePayments
+ */
+export type User$oneTimePaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OneTimePayment
+   */
+  select?: Prisma.OneTimePaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OneTimePayment
+   */
+  omit?: Prisma.OneTimePaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OneTimePaymentInclude<ExtArgs> | null
+  where?: Prisma.OneTimePaymentWhereInput
+  orderBy?: Prisma.OneTimePaymentOrderByWithRelationInput | Prisma.OneTimePaymentOrderByWithRelationInput[]
+  cursor?: Prisma.OneTimePaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OneTimePaymentScalarFieldEnum | Prisma.OneTimePaymentScalarFieldEnum[]
 }
 
 /**

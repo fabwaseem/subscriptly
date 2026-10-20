@@ -87,6 +87,11 @@ export type Charge = Prisma.ChargeModel
  */
 export type PriceHistory = Prisma.PriceHistoryModel
 /**
+ * Model OneTimePayment
+ * 
+ */
+export type OneTimePayment = Prisma.OneTimePaymentModel
+/**
  * Model Notification
  * 
  */

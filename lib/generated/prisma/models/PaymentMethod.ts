@@ -270,6 +270,7 @@ export type PaymentMethodWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"PaymentMethod"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   subscriptions?: Prisma.SubscriptionListRelationFilter
+  oneTimePayments?: Prisma.OneTimePaymentListRelationFilter
 }
 
 export type PaymentMethodOrderByWithRelationInput = {
@@ -286,6 +287,7 @@ export type PaymentMethodOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
+  oneTimePayments?: Prisma.OneTimePaymentOrderByRelationAggregateInput
 }
 
 export type PaymentMethodWhereUniqueInput = Prisma.AtLeast<{
@@ -305,6 +307,7 @@ export type PaymentMethodWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"PaymentMethod"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   subscriptions?: Prisma.SubscriptionListRelationFilter
+  oneTimePayments?: Prisma.OneTimePaymentListRelationFilter
 }, "id">
 
 export type PaymentMethodOrderByWithAggregationInput = {
@@ -356,6 +359,7 @@ export type PaymentMethodCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPaymentMethodsInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutPaymentMethodInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutPaymentMethodInput
 }
 
 export type PaymentMethodUncheckedCreateInput = {
@@ -371,6 +375,7 @@ export type PaymentMethodUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutPaymentMethodInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutPaymentMethodInput
 }
 
 export type PaymentMethodUpdateInput = {
@@ -386,6 +391,7 @@ export type PaymentMethodUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPaymentMethodsNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutPaymentMethodNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutPaymentMethodNestedInput
 }
 
 export type PaymentMethodUncheckedUpdateInput = {
@@ -401,6 +407,7 @@ export type PaymentMethodUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutPaymentMethodNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutPaymentMethodNestedInput
 }
 
 export type PaymentMethodCreateManyInput = {
@@ -581,6 +588,22 @@ export type PaymentMethodUpdateOneWithoutSubscriptionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PaymentMethodUpdateToOneWithWhereWithoutSubscriptionsInput, Prisma.PaymentMethodUpdateWithoutSubscriptionsInput>, Prisma.PaymentMethodUncheckedUpdateWithoutSubscriptionsInput>
 }
 
+export type PaymentMethodCreateNestedOneWithoutOneTimePaymentsInput = {
+  create?: Prisma.XOR<Prisma.PaymentMethodCreateWithoutOneTimePaymentsInput, Prisma.PaymentMethodUncheckedCreateWithoutOneTimePaymentsInput>
+  connectOrCreate?: Prisma.PaymentMethodCreateOrConnectWithoutOneTimePaymentsInput
+  connect?: Prisma.PaymentMethodWhereUniqueInput
+}
+
+export type PaymentMethodUpdateOneWithoutOneTimePaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.PaymentMethodCreateWithoutOneTimePaymentsInput, Prisma.PaymentMethodUncheckedCreateWithoutOneTimePaymentsInput>
+  connectOrCreate?: Prisma.PaymentMethodCreateOrConnectWithoutOneTimePaymentsInput
+  upsert?: Prisma.PaymentMethodUpsertWithoutOneTimePaymentsInput
+  disconnect?: Prisma.PaymentMethodWhereInput | boolean
+  delete?: Prisma.PaymentMethodWhereInput | boolean
+  connect?: Prisma.PaymentMethodWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PaymentMethodUpdateToOneWithWhereWithoutOneTimePaymentsInput, Prisma.PaymentMethodUpdateWithoutOneTimePaymentsInput>, Prisma.PaymentMethodUncheckedUpdateWithoutOneTimePaymentsInput>
+}
+
 export type PaymentMethodCreateWithoutUserInput = {
   id?: string
   name: string
@@ -593,6 +616,7 @@ export type PaymentMethodCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutPaymentMethodInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutPaymentMethodInput
 }
 
 export type PaymentMethodUncheckedCreateWithoutUserInput = {
@@ -607,6 +631,7 @@ export type PaymentMethodUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutPaymentMethodInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutPaymentMethodInput
 }
 
 export type PaymentMethodCreateOrConnectWithoutUserInput = {
@@ -664,6 +689,7 @@ export type PaymentMethodCreateWithoutSubscriptionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPaymentMethodsInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutPaymentMethodInput
 }
 
 export type PaymentMethodUncheckedCreateWithoutSubscriptionsInput = {
@@ -678,6 +704,7 @@ export type PaymentMethodUncheckedCreateWithoutSubscriptionsInput = {
   isDefault?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutPaymentMethodInput
 }
 
 export type PaymentMethodCreateOrConnectWithoutSubscriptionsInput = {
@@ -708,6 +735,7 @@ export type PaymentMethodUpdateWithoutSubscriptionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPaymentMethodsNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutPaymentMethodNestedInput
 }
 
 export type PaymentMethodUncheckedUpdateWithoutSubscriptionsInput = {
@@ -722,6 +750,83 @@ export type PaymentMethodUncheckedUpdateWithoutSubscriptionsInput = {
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutPaymentMethodNestedInput
+}
+
+export type PaymentMethodCreateWithoutOneTimePaymentsInput = {
+  id?: string
+  name: string
+  type?: $Enums.PaymentMethodType
+  brand?: string | null
+  last4?: string | null
+  expiryMonth?: number | null
+  expiryYear?: number | null
+  isDefault?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPaymentMethodsInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutPaymentMethodInput
+}
+
+export type PaymentMethodUncheckedCreateWithoutOneTimePaymentsInput = {
+  id?: string
+  userId: string
+  name: string
+  type?: $Enums.PaymentMethodType
+  brand?: string | null
+  last4?: string | null
+  expiryMonth?: number | null
+  expiryYear?: number | null
+  isDefault?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutPaymentMethodInput
+}
+
+export type PaymentMethodCreateOrConnectWithoutOneTimePaymentsInput = {
+  where: Prisma.PaymentMethodWhereUniqueInput
+  create: Prisma.XOR<Prisma.PaymentMethodCreateWithoutOneTimePaymentsInput, Prisma.PaymentMethodUncheckedCreateWithoutOneTimePaymentsInput>
+}
+
+export type PaymentMethodUpsertWithoutOneTimePaymentsInput = {
+  update: Prisma.XOR<Prisma.PaymentMethodUpdateWithoutOneTimePaymentsInput, Prisma.PaymentMethodUncheckedUpdateWithoutOneTimePaymentsInput>
+  create: Prisma.XOR<Prisma.PaymentMethodCreateWithoutOneTimePaymentsInput, Prisma.PaymentMethodUncheckedCreateWithoutOneTimePaymentsInput>
+  where?: Prisma.PaymentMethodWhereInput
+}
+
+export type PaymentMethodUpdateToOneWithWhereWithoutOneTimePaymentsInput = {
+  where?: Prisma.PaymentMethodWhereInput
+  data: Prisma.XOR<Prisma.PaymentMethodUpdateWithoutOneTimePaymentsInput, Prisma.PaymentMethodUncheckedUpdateWithoutOneTimePaymentsInput>
+}
+
+export type PaymentMethodUpdateWithoutOneTimePaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumPaymentMethodTypeFieldUpdateOperationsInput | $Enums.PaymentMethodType
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiryMonth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  expiryYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPaymentMethodsNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutPaymentMethodNestedInput
+}
+
+export type PaymentMethodUncheckedUpdateWithoutOneTimePaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumPaymentMethodTypeFieldUpdateOperationsInput | $Enums.PaymentMethodType
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiryMonth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  expiryYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutPaymentMethodNestedInput
 }
 
 export type PaymentMethodCreateManyUserInput = {
@@ -749,6 +854,7 @@ export type PaymentMethodUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutPaymentMethodNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutPaymentMethodNestedInput
 }
 
 export type PaymentMethodUncheckedUpdateWithoutUserInput = {
@@ -763,6 +869,7 @@ export type PaymentMethodUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutPaymentMethodNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutPaymentMethodNestedInput
 }
 
 export type PaymentMethodUncheckedUpdateManyWithoutUserInput = {
@@ -785,10 +892,12 @@ export type PaymentMethodUncheckedUpdateManyWithoutUserInput = {
 
 export type PaymentMethodCountOutputType = {
   subscriptions: number
+  oneTimePayments: number
 }
 
 export type PaymentMethodCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subscriptions?: boolean | PaymentMethodCountOutputTypeCountSubscriptionsArgs
+  oneTimePayments?: boolean | PaymentMethodCountOutputTypeCountOneTimePaymentsArgs
 }
 
 /**
@@ -808,6 +917,13 @@ export type PaymentMethodCountOutputTypeCountSubscriptionsArgs<ExtArgs extends r
   where?: Prisma.SubscriptionWhereInput
 }
 
+/**
+ * PaymentMethodCountOutputType without action
+ */
+export type PaymentMethodCountOutputTypeCountOneTimePaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OneTimePaymentWhereInput
+}
+
 
 export type PaymentMethodSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -823,6 +939,7 @@ export type PaymentMethodSelect<ExtArgs extends runtime.Types.Extensions.Interna
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   subscriptions?: boolean | Prisma.PaymentMethod$subscriptionsArgs<ExtArgs>
+  oneTimePayments?: boolean | Prisma.PaymentMethod$oneTimePaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.PaymentMethodCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["paymentMethod"]>
 
@@ -874,6 +991,7 @@ export type PaymentMethodOmit<ExtArgs extends runtime.Types.Extensions.InternalA
 export type PaymentMethodInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   subscriptions?: boolean | Prisma.PaymentMethod$subscriptionsArgs<ExtArgs>
+  oneTimePayments?: boolean | Prisma.PaymentMethod$oneTimePaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.PaymentMethodCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PaymentMethodIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -888,6 +1006,7 @@ export type $PaymentMethodPayload<ExtArgs extends runtime.Types.Extensions.Inter
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
+    oneTimePayments: Prisma.$OneTimePaymentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1297,6 +1416,7 @@ export interface Prisma__PaymentMethodClient<T, Null = never, ExtArgs extends ru
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   subscriptions<T extends Prisma.PaymentMethod$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PaymentMethod$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  oneTimePayments<T extends Prisma.PaymentMethod$oneTimePaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PaymentMethod$oneTimePaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OneTimePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1759,6 +1879,30 @@ export type PaymentMethod$subscriptionsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.SubscriptionScalarFieldEnum | Prisma.SubscriptionScalarFieldEnum[]
+}
+
+/**
+ * PaymentMethod.oneTimePayments
+ */
+export type PaymentMethod$oneTimePaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OneTimePayment
+   */
+  select?: Prisma.OneTimePaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OneTimePayment
+   */
+  omit?: Prisma.OneTimePaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OneTimePaymentInclude<ExtArgs> | null
+  where?: Prisma.OneTimePaymentWhereInput
+  orderBy?: Prisma.OneTimePaymentOrderByWithRelationInput | Prisma.OneTimePaymentOrderByWithRelationInput[]
+  cursor?: Prisma.OneTimePaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OneTimePaymentScalarFieldEnum | Prisma.OneTimePaymentScalarFieldEnum[]
 }
 
 /**

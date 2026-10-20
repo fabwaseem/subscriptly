@@ -208,6 +208,7 @@ export type CategoryWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   subscriptions?: Prisma.SubscriptionListRelationFilter
+  oneTimePayments?: Prisma.OneTimePaymentListRelationFilter
 }
 
 export type CategoryOrderByWithRelationInput = {
@@ -221,6 +222,7 @@ export type CategoryOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
+  oneTimePayments?: Prisma.OneTimePaymentOrderByRelationAggregateInput
 }
 
 export type CategoryWhereUniqueInput = Prisma.AtLeast<{
@@ -238,6 +240,7 @@ export type CategoryWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   subscriptions?: Prisma.SubscriptionListRelationFilter
+  oneTimePayments?: Prisma.OneTimePaymentListRelationFilter
 }, "id" | "userId_name">
 
 export type CategoryOrderByWithAggregationInput = {
@@ -278,6 +281,7 @@ export type CategoryCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCategoriesInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutCategoryInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateInput = {
@@ -290,6 +294,7 @@ export type CategoryUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutCategoryInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUpdateInput = {
@@ -302,6 +307,7 @@ export type CategoryUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutCategoryNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateInput = {
@@ -314,6 +320,7 @@ export type CategoryUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutCategoryNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryCreateManyInput = {
@@ -459,6 +466,22 @@ export type CategoryUpdateOneWithoutSubscriptionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutSubscriptionsInput, Prisma.CategoryUpdateWithoutSubscriptionsInput>, Prisma.CategoryUncheckedUpdateWithoutSubscriptionsInput>
 }
 
+export type CategoryCreateNestedOneWithoutOneTimePaymentsInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutOneTimePaymentsInput, Prisma.CategoryUncheckedCreateWithoutOneTimePaymentsInput>
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutOneTimePaymentsInput
+  connect?: Prisma.CategoryWhereUniqueInput
+}
+
+export type CategoryUpdateOneWithoutOneTimePaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutOneTimePaymentsInput, Prisma.CategoryUncheckedCreateWithoutOneTimePaymentsInput>
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutOneTimePaymentsInput
+  upsert?: Prisma.CategoryUpsertWithoutOneTimePaymentsInput
+  disconnect?: Prisma.CategoryWhereInput | boolean
+  delete?: Prisma.CategoryWhereInput | boolean
+  connect?: Prisma.CategoryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutOneTimePaymentsInput, Prisma.CategoryUpdateWithoutOneTimePaymentsInput>, Prisma.CategoryUncheckedUpdateWithoutOneTimePaymentsInput>
+}
+
 export type CategoryCreateWithoutUserInput = {
   id?: string
   name: string
@@ -468,6 +491,7 @@ export type CategoryCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutCategoryInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateWithoutUserInput = {
@@ -479,6 +503,7 @@ export type CategoryUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutCategoryInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryCreateOrConnectWithoutUserInput = {
@@ -530,6 +555,7 @@ export type CategoryCreateWithoutSubscriptionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCategoriesInput
+  oneTimePayments?: Prisma.OneTimePaymentCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateWithoutSubscriptionsInput = {
@@ -541,6 +567,7 @@ export type CategoryUncheckedCreateWithoutSubscriptionsInput = {
   isDefault?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryCreateOrConnectWithoutSubscriptionsInput = {
@@ -568,6 +595,7 @@ export type CategoryUpdateWithoutSubscriptionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateWithoutSubscriptionsInput = {
@@ -579,6 +607,71 @@ export type CategoryUncheckedUpdateWithoutSubscriptionsInput = {
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutCategoryNestedInput
+}
+
+export type CategoryCreateWithoutOneTimePaymentsInput = {
+  id?: string
+  name: string
+  color?: string
+  icon?: string | null
+  isDefault?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutCategoriesInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutCategoryInput
+}
+
+export type CategoryUncheckedCreateWithoutOneTimePaymentsInput = {
+  id?: string
+  userId: string
+  name: string
+  color?: string
+  icon?: string | null
+  isDefault?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutCategoryInput
+}
+
+export type CategoryCreateOrConnectWithoutOneTimePaymentsInput = {
+  where: Prisma.CategoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutOneTimePaymentsInput, Prisma.CategoryUncheckedCreateWithoutOneTimePaymentsInput>
+}
+
+export type CategoryUpsertWithoutOneTimePaymentsInput = {
+  update: Prisma.XOR<Prisma.CategoryUpdateWithoutOneTimePaymentsInput, Prisma.CategoryUncheckedUpdateWithoutOneTimePaymentsInput>
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutOneTimePaymentsInput, Prisma.CategoryUncheckedCreateWithoutOneTimePaymentsInput>
+  where?: Prisma.CategoryWhereInput
+}
+
+export type CategoryUpdateToOneWithWhereWithoutOneTimePaymentsInput = {
+  where?: Prisma.CategoryWhereInput
+  data: Prisma.XOR<Prisma.CategoryUpdateWithoutOneTimePaymentsInput, Prisma.CategoryUncheckedUpdateWithoutOneTimePaymentsInput>
+}
+
+export type CategoryUpdateWithoutOneTimePaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutCategoryNestedInput
+}
+
+export type CategoryUncheckedUpdateWithoutOneTimePaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryCreateManyUserInput = {
@@ -600,6 +693,7 @@ export type CategoryUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutCategoryNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateWithoutUserInput = {
@@ -611,6 +705,7 @@ export type CategoryUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutCategoryNestedInput
+  oneTimePayments?: Prisma.OneTimePaymentUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateManyWithoutUserInput = {
@@ -630,10 +725,12 @@ export type CategoryUncheckedUpdateManyWithoutUserInput = {
 
 export type CategoryCountOutputType = {
   subscriptions: number
+  oneTimePayments: number
 }
 
 export type CategoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subscriptions?: boolean | CategoryCountOutputTypeCountSubscriptionsArgs
+  oneTimePayments?: boolean | CategoryCountOutputTypeCountOneTimePaymentsArgs
 }
 
 /**
@@ -653,6 +750,13 @@ export type CategoryCountOutputTypeCountSubscriptionsArgs<ExtArgs extends runtim
   where?: Prisma.SubscriptionWhereInput
 }
 
+/**
+ * CategoryCountOutputType without action
+ */
+export type CategoryCountOutputTypeCountOneTimePaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OneTimePaymentWhereInput
+}
+
 
 export type CategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -665,6 +769,7 @@ export type CategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Category$subscriptionsArgs<ExtArgs>
+  oneTimePayments?: boolean | Prisma.Category$oneTimePaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["category"]>
 
@@ -707,6 +812,7 @@ export type CategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type CategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Category$subscriptionsArgs<ExtArgs>
+  oneTimePayments?: boolean | Prisma.Category$oneTimePaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CategoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -721,6 +827,7 @@ export type $CategoryPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
+    oneTimePayments: Prisma.$OneTimePaymentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1127,6 +1234,7 @@ export interface Prisma__CategoryClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   subscriptions<T extends Prisma.Category$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  oneTimePayments<T extends Prisma.Category$oneTimePaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$oneTimePaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OneTimePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1586,6 +1694,30 @@ export type Category$subscriptionsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.SubscriptionScalarFieldEnum | Prisma.SubscriptionScalarFieldEnum[]
+}
+
+/**
+ * Category.oneTimePayments
+ */
+export type Category$oneTimePaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OneTimePayment
+   */
+  select?: Prisma.OneTimePaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OneTimePayment
+   */
+  omit?: Prisma.OneTimePaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OneTimePaymentInclude<ExtArgs> | null
+  where?: Prisma.OneTimePaymentWhereInput
+  orderBy?: Prisma.OneTimePaymentOrderByWithRelationInput | Prisma.OneTimePaymentOrderByWithRelationInput[]
+  cursor?: Prisma.OneTimePaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OneTimePaymentScalarFieldEnum | Prisma.OneTimePaymentScalarFieldEnum[]
 }
 
 /**
