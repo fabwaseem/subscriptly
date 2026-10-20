@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { oneTimePaymentInputSchema } from "@/lib/validation";
+import {
+  buildConversionDefaults,
+  defaultNextBillingDate,
+} from "@/lib/convert-payment";
 
 // The service + agent layers transitively import the database client, and
 // lib/env validates at import time. Provide harmless local defaults — without
@@ -49,6 +53,51 @@ describe("one-time payment input schema", () => {
       oneTimePaymentInputSchema.safeParse({ name: "X", amount: "10", currency: "US", paidAt: "2026-10-01" })
         .success,
     ).toBe(false);
+  });
+});
+
+describe("conversion prefill (payment → subscription defaults)", () => {
+  const payment = {
+    name: "getsabbaq.com domain purchase",
+    vendor: "Cloudflare Registrar",
+    amountMinor: 1046,
+    currency: "USD",
+    paidAt: "2026-10-08T00:00:00.000Z",
+    notes: "Imported from Gmail",
+    tags: ["domains"],
+    category: { id: "cat-domains" },
+    paymentMethod: { id: "pm-sadapay" },
+  };
+
+  it("carries the payment's facts over and defaults to yearly renewal", () => {
+    const defaults = buildConversionDefaults(payment, "yearly");
+    expect(defaults.name).toBe("getsabbaq.com domain purchase");
+    expect(defaults.provider).toBe("Cloudflare Registrar");
+    expect(defaults.amount).toBe("10.46");
+    expect(defaults.currency).toBe("USD");
+    expect(defaults.categoryId).toBe("cat-domains");
+    expect(defaults.paymentMethodId).toBe("pm-sadapay");
+    expect(defaults.notes).toBe("Imported from Gmail");
+    expect(defaults.tags).toEqual(["domains"]);
+    expect(defaults.status).toBe("ACTIVE");
+    expect(defaults.intervalCount).toBe(1);
+    expect(defaults.intervalUnit).toBe("YEAR");
+    expect(defaults.startDate).toBe("2026-10-08");
+    // First renewal defaults to paidAt + interval.
+    expect(defaults.billingAnchor).toBe("2027-10-08");
+  });
+
+  it("monthly and quarterly presets shift the first renewal accordingly", () => {
+    expect(buildConversionDefaults(payment, "monthly").billingAnchor).toBe("2026-11-08");
+    const quarterly = buildConversionDefaults(payment, "quarterly");
+    expect(quarterly.intervalCount).toBe(3);
+    expect(quarterly.intervalUnit).toBe("MONTH");
+    expect(quarterly.billingAnchor).toBe("2027-01-08");
+  });
+
+  it("next-billing math clamps month ends", () => {
+    expect(defaultNextBillingDate("2026-01-31T00:00:00.000Z", 1, "MONTH")).toBe("2026-02-28");
+    expect(defaultNextBillingDate("2026-10-08T00:00:00.000Z", 1, "YEAR")).toBe("2027-10-08");
   });
 });
 
@@ -247,6 +296,107 @@ describe("database-backed one-time payments (guarded)", () => {
       expect(meta?.apiKeyName).toBe("OTP test key");
 
       await client.close();
+    } finally {
+      await prisma.user.deleteMany({ where: { id: { in: [userA, userB] } } });
+    }
+  });
+
+  it("converts a payment into a subscription via the standard path (guarded)", async () => {
+    const url = process.env.DATABASE_URL;
+    if (!url) {
+      expect(url).toBeUndefined();
+      return;
+    }
+    let reachable = false;
+    try {
+      const { prisma } = await import("@/lib/db");
+      await Promise.race([
+        prisma.$queryRaw`SELECT 1`,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 3000)),
+      ]);
+      reachable = true;
+    } catch {
+      reachable = false;
+    }
+    if (!reachable) {
+      expect(reachable).toBe(false);
+      return;
+    }
+
+    const { prisma } = await import("@/lib/db");
+    const svc = await import("@/lib/services/one-time-payments");
+    const { buildConversionDefaults } = await import("@/lib/convert-payment");
+
+    const suffix = Math.random().toString(36).slice(2, 10);
+    const userA = `otp-convert-a-${suffix}`;
+    const userB = `otp-convert-b-${suffix}`;
+
+    try {
+      await prisma.user.createMany({
+        data: [
+          { id: userA, name: "Convert A", email: `ca-${suffix}@example.test`, emailVerified: true },
+          { id: userB, name: "Convert B", email: `cb-${suffix}@example.test`, emailVerified: true },
+        ],
+      });
+
+      const payment = await svc.createOneTimePayment(userA, {
+        name: "Domain purchase",
+        vendor: "Cloudflare Registrar",
+        amount: "10.46",
+        currency: "USD",
+        paidAt: "2026-10-08",
+        categoryId: null,
+        paymentMethodId: null,
+        notes: null,
+        tags: [],
+      });
+
+      const defaults = buildConversionDefaults(
+        {
+          name: payment.name,
+          vendor: payment.vendor,
+          amountMinor: payment.amountMinor,
+          currency: payment.currency,
+          paidAt: payment.paidAt.toISOString(),
+          notes: payment.notes,
+          tags: payment.tags,
+          category: null,
+          paymentMethod: null,
+        },
+        "yearly",
+      );
+
+      // Another user cannot convert A's payment, and nothing is created.
+      await expect(
+        svc.convertOneTimePaymentToSubscription(userB, payment.id, defaults),
+      ).rejects.toThrow("One-time payment not found");
+      expect(await prisma.subscription.count({ where: { userId: userB } })).toBe(0);
+      expect(await svc.getOneTimePayment(userA, payment.id)).not.toBeNull();
+
+      const subscription = await svc.convertOneTimePaymentToSubscription(
+        userA,
+        payment.id,
+        defaults,
+      );
+      expect(subscription.name).toBe("Domain purchase");
+      expect(subscription.amountMinor).toBe(1046);
+      expect(subscription.intervalUnit).toBe("YEAR");
+      expect(subscription.billingAnchor.toISOString().slice(0, 10)).toBe("2027-10-08");
+
+      // Conversion, not copy: the payment is gone…
+      expect(await svc.getOneTimePayment(userA, payment.id)).toBeNull();
+      // …the subscription carries a price-history row from the standard path…
+      const history = await prisma.priceHistory.count({
+        where: { userId: userA, subscriptionId: subscription.id },
+      });
+      expect(history).toBe(1);
+      // …and both activity entries exist.
+      const actions = await prisma.activityLog.findMany({
+        where: { userId: userA },
+        select: { action: true },
+      });
+      expect(actions.map((a) => a.action)).toContain("subscription.created");
+      expect(actions.map((a) => a.action)).toContain("payment.deleted");
     } finally {
       await prisma.user.deleteMany({ where: { id: { in: [userA, userB] } } });
     }
