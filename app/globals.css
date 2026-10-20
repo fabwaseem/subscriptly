@@ -244,6 +244,14 @@
   animation: sidebar-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Icon mode: group labels collapse via margin/opacity (stock behavior).
+   The entrance animation's fill mode pins opacity at 1 and would defeat
+   the collapsed label styles, so the animation is disabled for labels
+   while the sidebar is collapsed. */
+.group[data-collapsible="icon"] [data-slot="sidebar-group-label"] {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .skeleton-shimmer::after,

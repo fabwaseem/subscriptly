@@ -96,7 +96,7 @@ function NavItem({
         isActive={active}
         tooltip={item.label}
         className={cn(
-          "relative transition-[width,height,padding,transform] duration-200 hover:bg-transparent active:bg-transparent data-active:bg-transparent motion-reduce:transition-none",
+          "relative transition-colors duration-200 hover:bg-transparent active:bg-transparent data-active:bg-transparent motion-reduce:transition-none",
           badge ? "pr-9" : undefined,
         )}
       >
@@ -179,7 +179,7 @@ export function AppSidebar({
       <SidebarHeader>
         <Link
           href="/app"
-          className="group/brand sidebar-enter flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+          className="group/brand sidebar-enter flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 outline-none group-data-[collapsible=icon]:px-0 focus-visible:ring-2 focus-visible:ring-sidebar-ring"
           style={{ animationDelay: "0ms" }}
         >
           <span className="relative shrink-0">
@@ -200,7 +200,7 @@ export function AppSidebar({
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel
-            className="sidebar-enter tracking-[0.14em] group-data-[collapsible=icon]:hidden"
+            className="sidebar-enter tracking-[0.14em]"
             style={{ animationDelay: "40ms" }}
           >
             Track
@@ -221,10 +221,10 @@ export function AppSidebar({
           {/* Icon mode: the hidden group label is replaced by a slim centered divider. */}
           <div
             aria-hidden="true"
-            className="mx-auto mb-2 hidden h-px w-6 bg-sidebar-border group-data-[collapsible=icon]:block"
+            className="mb-2 ml-1.5 hidden h-px w-6 bg-sidebar-border group-data-[collapsible=icon]:block"
           />
           <SidebarGroupLabel
-            className="sidebar-enter tracking-[0.14em] group-data-[collapsible=icon]:hidden"
+            className="sidebar-enter tracking-[0.14em]"
             style={{ animationDelay: "300ms" }}
           >
             Manage
@@ -256,7 +256,7 @@ export function AppSidebar({
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton
                   size="lg"
-                  className="w-full rounded-xl border border-sidebar-border shadow-[0_1px_2px_rgba(22,21,15,0.05),0_10px_30px_-18px_rgba(22,21,15,0.35)] transition-[width,height,padding,transform,background-color,border-color] duration-200 hover:bg-sidebar-accent/70 group-data-[collapsible=icon]:border-transparent group-data-[collapsible=icon]:shadow-none motion-reduce:transition-none"
+                  className="w-full rounded-xl border border-sidebar-border shadow-[0_1px_2px_rgba(22,21,15,0.05),0_10px_30px_-18px_rgba(22,21,15,0.35)] transition-colors duration-200 hover:bg-sidebar-accent/70 group-data-[collapsible=icon]:border-transparent group-data-[collapsible=icon]:shadow-none motion-reduce:transition-none"
                 >
                   <Avatar className="size-9">
                     <AvatarFallback
