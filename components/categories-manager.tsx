@@ -1,10 +1,29 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
-import { Pencil, Plus, Tag, Trash2 } from "@/components/icons";
+import {
+  Cloud,
+  Code,
+  Gamepad,
+  Globe,
+  HeartPulse,
+  IdCard,
+  Landmark,
+  Music,
+  Pencil,
+  Play,
+  Plug,
+  Plus,
+  Shapes,
+  Sparkles,
+  Tag,
+  Trash2,
+  type AppIcon,
+} from "@/components/icons";
 import { toast } from "sonner";
 import { errorMessage } from "@/lib/error-messages";
+import { formatMoney } from "@/lib/money";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,9 +34,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
 import { BrandDialogContent } from "@/components/signature";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -35,9 +52,35 @@ export interface CategoryItem {
   icon: string | null;
   isDefault: boolean;
   count: number;
+  /** Normalized monthly spend of live subscriptions (base currency, minor units). */
+  monthlyMinor: number;
+  /** Share of total monthly spend, 0..1. */
+  share: number;
 }
 
-export function CategoriesManager({ items }: { items: CategoryItem[] }) {
+/** Category `icon` values in the data are slug keys — resolve to Hugeicons. */
+const CATEGORY_ICONS: Record<string, AppIcon> = {
+  play: Play,
+  music: Music,
+  code: Code,
+  sparkles: Sparkles,
+  cloud: Cloud,
+  globe: Globe,
+  gamepad: Gamepad,
+  plug: Plug,
+  "id-card": IdCard,
+  landmark: Landmark,
+  "heart-pulse": HeartPulse,
+  shapes: Shapes,
+};
+
+export function CategoriesManager({
+  items,
+  currency,
+}: {
+  items: CategoryItem[];
+  currency: string;
+}) {
   const router = useRouter();
   const [, startTransition] = useTransition();
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -101,39 +144,129 @@ export function CategoriesManager({ items }: { items: CategoryItem[] }) {
         </Button>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item) => (
-          <Card key={item.id}>
-            <CardContent className="flex items-center gap-3 pt-5">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => {
+          const Icon = item.icon ? CATEGORY_ICONS[item.icon] : undefined;
+          const sharePct = Math.round(item.share * 100);
+          return (
+            <div
+              key={item.id}
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-card transition-[box-shadow,border-color] duration-300 hover:border-(--cat) hover:shadow-raised"
+              style={
+                {
+                  "--cat": item.color,
+                  backgroundImage: `linear-gradient(155deg, ${item.color}1f 0%, transparent 55%)`,
+                } as CSSProperties
+              }
+            >
+              {/* Color accent strip */}
               <span
-                className="flex size-11 shrink-0 items-center justify-center rounded-xl"
-                style={{ backgroundColor: `${item.color}1f`, color: item.color }}
                 aria-hidden="true"
-              >
-                <span className="font-display text-lg font-semibold">
-                  {item.name.charAt(0).toUpperCase()}
-                </span>
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-medium">
-                  {item.name}
-                  {item.isDefault && (
-                    <Badge variant="secondary" className="ml-2 font-normal">default</Badge>
+                className="absolute inset-x-0 top-0 h-[3px]"
+                style={{
+                  background: `linear-gradient(90deg, ${item.color}, ${item.color}33)`,
+                }}
+              />
+
+              <div className="flex items-start gap-3.5">
+                <span
+                  className="flex size-12 shrink-0 items-center justify-center rounded-2xl text-white"
+                  style={{
+                    backgroundColor: `color-mix(in srgb, ${item.color} 76%, black)`,
+                    boxShadow: `inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 20px -10px ${item.color}`,
+                  }}
+                  aria-hidden="true"
+                >
+                  {Icon ? (
+                    <Icon className="size-6" />
+                  ) : (
+                    <span className="font-display text-xl font-semibold">
+                      {item.name.charAt(0).toUpperCase()}
+                    </span>
                   )}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {item.count} subscription{item.count === 1 ? "" : "s"}
-                </p>
+                </span>
+                <div className="min-w-0 flex-1 pt-0.5">
+                  <p className="flex items-center gap-2 font-heading text-[15px] leading-snug font-semibold tracking-[-0.01em]">
+                    <span className="truncate">{item.name}</span>
+                    {item.isDefault && (
+                      <span
+                        className="shrink-0 rounded-full border px-1.5 py-px text-[10px] font-semibold tracking-[0.08em] uppercase"
+                        style={{
+                          borderColor: `${item.color}59`,
+                          backgroundColor: `${item.color}14`,
+                          color: `color-mix(in srgb, ${item.color} 72%, black)`,
+                        }}
+                      >
+                        default
+                      </span>
+                    )}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {item.count} subscription{item.count === 1 ? "" : "s"}
+                  </p>
+                </div>
+                <div className="-mt-1 -mr-2 flex shrink-0">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="size-8 text-muted-foreground hover:text-foreground"
+                    aria-label={`Edit ${item.name}`}
+                    onClick={() => openEdit(item)}
+                  >
+                    <Pencil className="size-4" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="size-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                    aria-label={`Delete ${item.name}`}
+                    onClick={() => setDeleting(item)}
+                  >
+                    <Trash2 className="size-4" />
+                  </Button>
+                </div>
               </div>
-              <Button variant="ghost" size="icon" aria-label={`Edit ${item.name}`} onClick={() => openEdit(item)}>
-                <Pencil className="size-4" />
-              </Button>
-              <Button variant="ghost" size="icon" aria-label={`Delete ${item.name}`} onClick={() => setDeleting(item)}>
-                <Trash2 className="size-4 text-destructive" />
-              </Button>
-            </CardContent>
-          </Card>
-        ))}
+
+              <div className="mt-auto flex min-h-[54px] flex-col justify-end pt-5">
+                {item.monthlyMinor > 0 ? (
+                  <div className="flex items-baseline justify-between gap-2">
+                    <p className="text-lg leading-none font-semibold tabular-nums">
+                      {formatMoney(item.monthlyMinor, currency)}
+                      <span className="ml-1 text-xs font-normal text-muted-foreground">/mo</span>
+                    </p>
+                    <p
+                      className="text-xs font-semibold tabular-nums"
+                      style={{ color: `color-mix(in srgb, ${item.color} 78%, black)` }}
+                    >
+                      {sharePct}% of spend
+                    </p>
+                  </div>
+                ) : (
+                  <p className="text-sm text-muted-foreground">No monthly spend yet</p>
+                )}
+                <div
+                  className="mt-2.5 h-1.5 overflow-hidden rounded-full"
+                  style={{ backgroundColor: `${item.color}26` }}
+                  role="img"
+                  aria-label={
+                    item.monthlyMinor > 0
+                      ? `${sharePct}% of monthly spend`
+                      : "No monthly spend"
+                  }
+                >
+                  <div
+                    className="h-full rounded-full transition-[width] duration-500"
+                    style={{
+                      width:
+                        item.monthlyMinor > 0 ? `${Math.max(item.share * 100, 3)}%` : "0%",
+                      backgroundColor: item.color,
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        })}
         {items.length === 0 && (
           <p className="text-sm text-muted-foreground">No categories yet — create your first one.</p>
         )}

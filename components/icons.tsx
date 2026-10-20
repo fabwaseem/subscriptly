@@ -24,6 +24,8 @@ import {
   CheckmarkCircle01Icon,
   CheckmarkCircle02Icon,
   Clock01Icon,
+  CloudIcon,
+  CodeIcon,
   Copy01Icon,
   CreditCardIcon,
   Delete02Icon,
@@ -31,9 +33,12 @@ import {
   ExternalLinkIcon,
   FileBracesIcon,
   FileSpreadsheetIcon,
+  Gamepad01Icon,
   GlobeIcon,
   GridViewIcon,
+  HeartPulseIcon,
   Home01Icon,
+  IdentityCardIcon,
   InformationCircleIcon,
   LandmarkIcon,
   Layers01Icon,
@@ -44,6 +49,7 @@ import {
   MinusSignIcon,
   Moon02Icon,
   MoreHorizontalIcon,
+  MusicNote01Icon,
   Notification03Icon,
   OctagonXIcon as OctagonXDataIcon,
   PauseIcon,
@@ -51,11 +57,13 @@ import {
   PieChart01Icon,
   PiggyBankIcon,
   PlayIcon,
+  Plug01Icon,
   PlusSignIcon,
   ReceiptDollarIcon,
   ReceiptTextIcon,
   Search01Icon,
   Settings01Icon,
+  ShapesIcon,
   ShieldCheckIcon,
   SidebarLeftIcon,
   SparklesIcon,
@@ -121,6 +129,8 @@ export const ChevronUpIcon = makeIcon(ArrowUp01Icon);
 export const CircleAlert = makeIcon(AlertCircleIcon);
 export const CircleCheckIcon = makeIcon(CheckmarkCircle02Icon);
 export const Clock = makeIcon(Clock01Icon);
+export const Cloud = makeIcon(CloudIcon);
+export const Code = makeIcon(CodeIcon);
 export const Copy = makeIcon(Copy01Icon);
 export const CreditCard = makeIcon(CreditCardIcon);
 export const Download = makeIcon(Download01Icon);
@@ -128,8 +138,11 @@ export const ExternalLink = makeIcon(ExternalLinkIcon);
 export const FileJson = makeIcon(FileBracesIcon);
 export const FileSpreadsheet = makeIcon(FileSpreadsheetIcon);
 export const FlaskConical = makeIcon(TestTube01Icon);
+export const Gamepad = makeIcon(Gamepad01Icon);
 export const Globe = makeIcon(GlobeIcon);
+export const HeartPulse = makeIcon(HeartPulseIcon);
 export const Home = makeIcon(Home01Icon);
+export const IdCard = makeIcon(IdentityCardIcon);
 export const InfoIcon = makeIcon(InformationCircleIcon);
 export const Landmark = makeIcon(LandmarkIcon);
 export const Layers = makeIcon(Layers01Icon);
@@ -141,18 +154,21 @@ export const MailCheck = makeIcon(MailCheckIcon);
 export const Minus = makeIcon(MinusSignIcon);
 export const Moon = makeIcon(Moon02Icon);
 export const MoreHorizontal = makeIcon(MoreHorizontalIcon);
+export const Music = makeIcon(MusicNote01Icon);
 export const OctagonXIcon = makeIcon(OctagonXDataIcon);
 export const PanelLeftIcon = makeIcon(SidebarLeftIcon);
 export const Pause = makeIcon(PauseIcon);
 export const Pencil = makeIcon(PencilEdit02Icon);
 export const PiggyBank = makeIcon(PiggyBankIcon);
 export const Play = makeIcon(PlayIcon);
+export const Plug = makeIcon(Plug01Icon);
 export const Plus = makeIcon(PlusSignIcon);
 export const Receipt = makeIcon(ReceiptDollarIcon);
 export const ReceiptText = makeIcon(ReceiptTextIcon);
 export const Search = makeIcon(Search01Icon);
 export const SearchIcon = makeIcon(Search01Icon);
 export const Settings = makeIcon(Settings01Icon);
+export const Shapes = makeIcon(ShapesIcon);
 export const ShieldCheck = makeIcon(ShieldCheckIcon);
 export const Sparkles = makeIcon(SparklesIcon);
 export const Sun = makeIcon(Sun03Icon);
