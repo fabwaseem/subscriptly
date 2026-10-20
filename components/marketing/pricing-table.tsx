@@ -2,12 +2,24 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, type Variants } from "motion/react";
 import { Check } from "@/components/icons";
+import { EASE_OUT } from "@/components/motion-primitives";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { PRICING_PLANS } from "./data";
 import { cn } from "@/lib/utils";
+
+const grid: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08 } },
+};
+
+const cardReveal: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT } },
+};
 
 export function PricingTable({ compact = false }: { compact?: boolean }) {
   const [annual, setAnnual] = useState(true);
@@ -25,26 +37,38 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
             onClick={() => setAnnual(false)}
             aria-pressed={!annual}
             className={cn(
-              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
-              !annual
-                ? "bg-foreground text-background shadow-xs"
-                : "text-muted-foreground hover:text-foreground",
+              "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              !annual ? "text-background" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            Monthly
+            {!annual && (
+              <motion.span
+                layoutId="billing-period-pill"
+                className="absolute inset-0 rounded-full bg-foreground shadow-xs"
+                transition={{ type: "spring", stiffness: 480, damping: 38, mass: 0.7 }}
+              />
+            )}
+            <span className="relative">Monthly</span>
           </button>
           <button
             type="button"
             onClick={() => setAnnual(true)}
             aria-pressed={annual}
             className={cn(
-              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
-              annual
-                ? "bg-foreground text-background shadow-xs"
-                : "text-muted-foreground hover:text-foreground",
+              "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              annual ? "text-background" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            Annual <span className="ml-1 text-xs text-primary">Save ~17%</span>
+            {annual && (
+              <motion.span
+                layoutId="billing-period-pill"
+                className="absolute inset-0 rounded-full bg-foreground shadow-xs"
+                transition={{ type: "spring", stiffness: 480, damping: 38, mass: 0.7 }}
+              />
+            )}
+            <span className="relative">
+              Annual <span className="ml-1 text-xs text-primary">Save ~17%</span>
+            </span>
           </button>
         </div>
         <p className="text-xs text-muted-foreground">
@@ -52,7 +76,13 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
         </p>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <motion.div
+        className="grid gap-4 lg:grid-cols-3"
+        variants={grid}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "-64px" }}
+      >
         {PRICING_PLANS.map((plan) => {
           const isFree = plan.monthlyPrice === 0;
           const displayPrice = isFree
@@ -65,8 +95,8 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
             : `$${Number.isInteger(displayPrice) ? displayPrice : displayPrice.toFixed(2)}`;
           const featured = plan.featured;
           return (
+            <motion.div key={plan.name} variants={cardReveal} className="h-full">
             <Card
-              key={plan.name}
               className={cn(
                 "flex h-full flex-col",
                 featured &&
@@ -82,30 +112,40 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
                   {plan.blurb}
                 </CardDescription>
                 <div className="pt-5">
-                  <span className="font-display text-5xl font-semibold tracking-[-0.02em] tabular-nums">
-                    {priceLabel}
-                  </span>
-                  <span
-                    className={cn(
-                      "ml-1.5 text-sm",
-                      featured ? "text-background/60" : "text-muted-foreground",
-                    )}
-                  >
-                    {isFree ? "/ forever" : annual ? "/ mo, billed annually" : "/ mo, billed monthly"}
-                  </span>
-                  {!isFree && (
-                    <p
-                      className={cn(
-                        "mt-1.5 text-xs",
-                        featured ? "text-background/60" : "text-muted-foreground",
-                      )}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={annual ? "annual" : "monthly"}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.22, ease: EASE_OUT }}
                     >
-                      {annual
-                        ? `$${plan.annualPrice} per year${plan.name === "Team" ? " per user" : ""}`
-                        : `$${plan.monthlyPrice} per month${plan.name === "Team" ? " per user" : ""}`}
-                      {plan.name === "Team" && annual ? " (rounded)" : ""}
-                    </p>
-                  )}
+                      <span className="font-display text-5xl font-semibold tracking-[-0.02em] tabular-nums">
+                        {priceLabel}
+                      </span>
+                      <span
+                        className={cn(
+                          "ml-1.5 text-sm",
+                          featured ? "text-background/60" : "text-muted-foreground",
+                        )}
+                      >
+                        {isFree ? "/ forever" : annual ? "/ mo, billed annually" : "/ mo, billed monthly"}
+                      </span>
+                      {!isFree && (
+                        <p
+                          className={cn(
+                            "mt-1.5 text-xs",
+                            featured ? "text-background/60" : "text-muted-foreground",
+                          )}
+                        >
+                          {annual
+                            ? `$${plan.annualPrice} per year${plan.name === "Team" ? " per user" : ""}`
+                            : `$${plan.monthlyPrice} per month${plan.name === "Team" ? " per user" : ""}`}
+                          {plan.name === "Team" && annual ? " (rounded)" : ""}
+                        </p>
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               </CardHeader>
               <CardContent className="flex-1">
@@ -133,9 +173,10 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
                 </Button>
               </CardFooter>
             </Card>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
 
       <p className="mt-6 text-center text-xs text-muted-foreground">
         All plans include CSV export, data portability, and the ability to downgrade without losing

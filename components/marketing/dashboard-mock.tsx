@@ -1,5 +1,9 @@
+"use client";
+
+import { motion } from "motion/react";
 import { ProviderChip } from "@/components/provider-chip";
 import { Bell, PiggyBank, TrendingDown, TriangleAlert } from "@/components/icons";
+import { AnimatedNumber, EASE_OUT, Float } from "@/components/motion-primitives";
 import { cn } from "@/lib/utils";
 
 const ROWS = [
@@ -9,11 +13,42 @@ const ROWS = [
   { name: "iCloud+", category: "Storage", amount: "$2.99", cycle: "Monthly", next: "Nov 09" },
 ];
 
-const STATS = [
-  { label: "Monthly spend", value: "$187.42", note: "8.2% less than Sept", good: true },
-  { label: "Yearly forecast", value: "$2,248", note: "Across 14 services", good: false },
-  { label: "Potential saving", value: "$312/yr", note: "2 suggestions found", good: true, accent: true },
+const STATS: {
+  label: string;
+  value: number;
+  format: (v: number) => string;
+  suffix?: string;
+  note: string;
+  good: boolean;
+  accent?: boolean;
+}[] = [
+  {
+    label: "Monthly spend",
+    value: 187.42,
+    format: (v) => `$${v.toFixed(2)}`,
+    note: "8.2% less than Sept",
+    good: true,
+  },
+  {
+    label: "Yearly forecast",
+    value: 2248,
+    format: (v) => `$${Math.round(v).toLocaleString("en-US")}`,
+    note: "Across 14 services",
+    good: false,
+  },
+  {
+    label: "Potential saving",
+    value: 312,
+    format: (v) => `$${Math.round(v).toLocaleString("en-US")}`,
+    suffix: "/yr",
+    note: "2 suggestions found",
+    good: true,
+    accent: true,
+  },
 ];
+
+const BARS = [42, 58, 51, 66, 61, 78];
+const MONTHS = ["May", "Jun", "Jul", "Aug", "Sep", "Oct"];
 
 /**
  * Hand-built product preview: a miniature dashboard rendered in JSX (no
@@ -52,7 +87,8 @@ export function DashboardMock() {
                     stat.accent && "text-primary",
                   )}
                 >
-                  {stat.value}
+                  <AnimatedNumber value={stat.value} format={stat.format} />
+                  {stat.suffix}
                 </p>
                 <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
                   {stat.good && stat.label === "Monthly spend" && (
@@ -64,22 +100,24 @@ export function DashboardMock() {
             ))}
           </div>
 
-          {/* Mini bar chart — pure CSS */}
+          {/* Mini bar chart — pure CSS heights, grown in with Motion */}
           <div>
             <div className="mb-2 flex items-center justify-between text-xs">
               <span className="font-medium">Spend by month</span>
               <span className="text-muted-foreground">Last 6 months</span>
             </div>
             <div className="flex h-20 items-end gap-2">
-              {[42, 58, 51, 66, 61, 78].map((h, i) => (
-                <div key={i} className="flex flex-1 flex-col items-center gap-1.5">
-                  <div
-                    className={`w-full rounded-t-md ${i === 5 ? "bg-primary" : "bg-primary/25"}`}
+              {BARS.map((h, i) => (
+                <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+                  <motion.div
+                    className={`w-full origin-bottom rounded-t-md ${i === 5 ? "bg-primary" : "bg-primary/25"}`}
                     style={{ height: `${h}%` }}
+                    initial={{ scaleY: 0 }}
+                    whileInView={{ scaleY: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.55, delay: 0.35 + i * 0.06, ease: EASE_OUT }}
                   />
-                  <span className="text-[10px] text-muted-foreground">
-                    {["May", "Jun", "Jul", "Aug", "Sep", "Oct"][i]}
-                  </span>
+                  <span className="text-[10px] text-muted-foreground">{MONTHS[i]}</span>
                 </div>
               ))}
             </div>
@@ -114,22 +152,28 @@ export function DashboardMock() {
       </div>
 
       {/* Floating savings card */}
-      <div className="absolute -right-2 -bottom-0 w-52 rounded-2xl border border-border bg-card p-4 shadow-raised sm:-right-5 sm:w-60">
-        <div className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-            <PiggyBank className="size-[18px]" />
-          </span>
-          <p className="text-xs font-semibold tracking-[0.06em] text-muted-foreground uppercase">
-            Savings found
+      <Float
+        className="absolute -right-2 -bottom-0 w-52 sm:-right-5 sm:w-60"
+        amplitude={6}
+        duration={6}
+      >
+        <div className="rounded-2xl border border-border bg-card p-4 shadow-raised">
+          <div className="flex items-center gap-2">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <PiggyBank className="size-[18px]" />
+            </span>
+            <p className="text-xs font-semibold tracking-[0.06em] text-muted-foreground uppercase">
+              Savings found
+            </p>
+          </div>
+          <p className="mt-2.5 font-display text-2xl font-semibold tracking-[-0.01em] tabular-nums">
+            $26<span className="text-sm font-medium text-muted-foreground">/mo</span>
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Switch Notion to annual billing and drop a duplicate storage plan.
           </p>
         </div>
-        <p className="mt-2.5 font-display text-2xl font-semibold tracking-[-0.01em] tabular-nums">
-          $26<span className="text-sm font-medium text-muted-foreground">/mo</span>
-        </p>
-        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-          Switch Notion to annual billing and drop a duplicate storage plan.
-        </p>
-      </div>
+      </Float>
     </div>
   );
 }

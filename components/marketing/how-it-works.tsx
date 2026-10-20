@@ -1,5 +1,9 @@
+"use client";
+
+import { motion, type Variants } from "motion/react";
 import { Download, Bell, PiggyBank } from "@/components/icons";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { EASE_OUT } from "@/components/motion-primitives";
 
 const STEPS = [
   {
@@ -25,29 +29,47 @@ const STEPS = [
   },
 ];
 
+const grid: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09 } },
+};
+
+const card: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE_OUT } },
+};
+
 export function HowItWorks() {
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <motion.div
+      className="grid gap-4 md:grid-cols-3"
+      variants={grid}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-64px" }}
+    >
       {STEPS.map((item) => {
         const Icon = item.icon;
         return (
-          <Card key={item.title} className="h-full">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                  <Icon className="size-7" />
+          <motion.div key={item.title} variants={card} className="h-full">
+            <Card className="h-full">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <div className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                    <Icon className="size-7" />
+                  </div>
+                  <span className="font-display text-5xl font-semibold tracking-[-0.02em] text-foreground/15">
+                    {item.step}
+                  </span>
                 </div>
-                <span className="font-display text-5xl font-semibold tracking-[-0.02em] text-foreground/15">
-                  {item.step}
-                </span>
-              </div>
-              <CardTitle className="pt-3 font-display text-xl">{item.title}</CardTitle>
-              <CardDescription className="leading-relaxed">{item.description}</CardDescription>
-            </CardHeader>
-            <CardContent />
-          </Card>
+                <CardTitle className="pt-3 font-display text-xl">{item.title}</CardTitle>
+                <CardDescription className="leading-relaxed">{item.description}</CardDescription>
+              </CardHeader>
+              <CardContent />
+            </Card>
+          </motion.div>
         );
       })}
-    </div>
+    </motion.div>
   );
 }
