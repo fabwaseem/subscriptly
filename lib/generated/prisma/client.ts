@@ -106,3 +106,8 @@ export type ImportJob = Prisma.ImportJobModel
  * 
  */
 export type ActivityLog = Prisma.ActivityLogModel
+/**
+ * Model ApiKey
+ * 
+ */
+export type ApiKey = Prisma.ApiKeyModel

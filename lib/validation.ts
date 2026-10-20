@@ -93,3 +93,9 @@ export const chargeInputSchema = z.object({
 });
 
 export type ChargeInput = z.infer<typeof chargeInputSchema>;
+
+export const apiKeyInputSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(60),
+});
+
+export type ApiKeyInput = z.infer<typeof apiKeyInputSchema>;

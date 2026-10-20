@@ -30,6 +30,7 @@ model User {
   subscriptions   Subscription[]
   categories      Category[]
   paymentMethods  PaymentMethod[]
+  apiKeys         ApiKey[]
   charges         Charge[]
   priceHistory    PriceHistory[]
   notifications   Notification[]
@@ -309,4 +310,25 @@ model ActivityLog {
 
   @@index([userId, createdAt])
   @@map("activity_log")
+}
+
+// ---------------------------------------------------------------------------
+// API keys — let users connect their own AI agents (MCP / REST). Only the
+// SHA-256 hash of a key is stored; the full key is shown once at creation.
+// ---------------------------------------------------------------------------
+
+model ApiKey {
+  id         String    @id @default(uuid(7))
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  keyHash    String    @unique
+  keyPrefix  String
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("api_key")
 }
