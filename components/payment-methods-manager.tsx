@@ -183,6 +183,17 @@ function BankCard({ item }: { item: PaymentMethodItem }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),inset_0_0_0_1px_rgba(255,255,255,0.10)]"
       />
+      {/* Decorative provider watermark: kept fully inside the card with
+          positive offsets only (top-4 right-4 — it never crosses the rounded
+          border / overflow-hidden edge, so its silhouette can't be clipped
+          by the corner radius), softened with a radial mask fade and a
+          slight rotate, and layered beneath the printed details (the
+          content wrapper below is relative, so number / holder / expiry
+          always paint above it). */}
+      <TypeIcon
+        aria-hidden="true"
+        className="pointer-events-none absolute top-4 right-4 size-24 rotate-12 text-white/10 [mask-image:radial-gradient(circle_at_center,black_40%,transparent_72%)] [-webkit-mask-image:radial-gradient(circle_at_center,black_40%,transparent_72%)]"
+      />
       <div className="relative flex h-full flex-col p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <p className="min-w-0 truncate font-heading text-base font-semibold tracking-[0.04em] sm:text-lg">

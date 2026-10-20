@@ -256,7 +256,7 @@ export function AppSidebar({
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton
                   size="lg"
-                  className="w-full rounded-xl border border-sidebar-border shadow-[0_1px_2px_rgba(22,21,15,0.05),0_10px_30px_-18px_rgba(22,21,15,0.35)] transition-colors duration-200 hover:bg-sidebar-accent/70 group-data-[collapsible=icon]:border-transparent group-data-[collapsible=icon]:shadow-none motion-reduce:transition-none"
+                  className="w-full rounded-xl border border-sidebar-border shadow-[0_1px_2px_rgba(22,21,15,0.05),0_10px_30px_-18px_rgba(22,21,15,0.35)] transition-colors duration-200 hover:bg-sidebar-accent/50 active:bg-sidebar-accent/50 data-open:bg-transparent data-open:hover:bg-sidebar-accent/50 group-data-[collapsible=icon]:border-transparent group-data-[collapsible=icon]:shadow-none motion-reduce:transition-none"
                 >
                   <Avatar className="size-9">
                     <AvatarFallback
@@ -272,7 +272,11 @@ export function AppSidebar({
                       {user.email}
                     </span>
                   </span>
-                  <ArrowUpDown className="ml-auto size-4 shrink-0 text-muted-foreground group-data-[collapsible=icon]:hidden" />
+                  {/* Plain switcher chevron: no filled box / badge behind it —
+                      it sits directly on the row, muted and centered. All
+                      hover/open feedback lives on the full row above
+                      (soft tint, color-only). */}
+                  <ArrowUpDown className="ml-auto size-4 shrink-0 self-center bg-transparent text-muted-foreground/80 group-data-[collapsible=icon]:hidden" />
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent side="top" align="start" className="w-60 rounded-xl shadow-lg">
