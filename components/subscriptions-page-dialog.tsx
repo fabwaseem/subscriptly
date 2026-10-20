@@ -48,7 +48,7 @@ export function SubscriptionsPageDialog({ mode, formKey, subscriptionName, data 
       title={mode === "create" ? "Add subscription" : `Edit ${subscriptionName ?? "subscription"}`}
       description={
         mode === "create"
-          ? "Enter what you pay and when. Subscriptly normalizes every interval to monthly and yearly costs and projects future renewals from the billing date you give."
+          ? "Enter what you pay and when it renews."
           : "Changing the amount records a price-history entry automatically."
       }
       formKey={formKey}
