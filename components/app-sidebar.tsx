@@ -28,7 +28,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarRail,
 } from "@/components/ui/sidebar";
 import {
   DropdownMenu,
@@ -201,7 +200,7 @@ export function AppSidebar({
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel
-            className="sidebar-enter tracking-[0.14em]"
+            className="sidebar-enter tracking-[0.14em] group-data-[collapsible=icon]:hidden"
             style={{ animationDelay: "40ms" }}
           >
             Track
@@ -219,8 +218,13 @@ export function AppSidebar({
           </SidebarMenu>
         </SidebarGroup>
         <SidebarGroup>
+          {/* Icon mode: the hidden group label is replaced by a slim centered divider. */}
+          <div
+            aria-hidden="true"
+            className="mx-auto mb-2 hidden h-px w-6 bg-sidebar-border group-data-[collapsible=icon]:block"
+          />
           <SidebarGroupLabel
-            className="sidebar-enter tracking-[0.14em]"
+            className="sidebar-enter tracking-[0.14em] group-data-[collapsible=icon]:hidden"
             style={{ animationDelay: "300ms" }}
           >
             Manage
@@ -292,7 +296,6 @@ export function AppSidebar({
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
-      <SidebarRail />
     </Sidebar>
   );
 }

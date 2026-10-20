@@ -244,11 +244,6 @@
   animation: sidebar-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Soft depth along the app sidebar's right edge (desktop rail). */
-[data-slot="sidebar-container"] {
-  box-shadow: 24px 0 48px -32px rgba(0, 0, 0, 0.3);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .skeleton-shimmer::after,
