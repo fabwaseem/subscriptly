@@ -30,7 +30,8 @@ RUN npx prisma generate && npm run build
 
 FROM node:24-bookworm-slim AS runner
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates \
+# curl is required at runtime by Coolify's in-container healthcheck.
+RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates curl \
   && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
