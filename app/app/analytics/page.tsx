@@ -10,6 +10,7 @@ import {
 import { ActualsChart } from "@/components/analytics/actuals-chart";
 import { GrowthChart } from "@/components/analytics/growth-chart";
 import { YearlyCostTable, type YearlyRow } from "@/components/analytics/yearly-table";
+import { AnimatedMoney, Float } from "@/components/motion-primitives";
 import { PageHeader } from "@/components/page-header";
 import { ProviderChip } from "@/components/provider-chip";
 import { Badge } from "@/components/ui/badge";
@@ -119,9 +120,11 @@ export default async function AnalyticsPage() {
   if (allSubs.length === 0) {
     return (
       <div className="mx-auto max-w-xl py-16 text-center">
-        <span className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-          <BarChart3 className="size-8" />
-        </span>
+        <Float className="mx-auto mb-5 w-fit" amplitude={4} duration={5}>
+          <span className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <BarChart3 className="size-8" />
+          </span>
+        </Float>
         <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em] sm:text-3xl">Analytics</h1>
         <p className="mt-2 leading-relaxed text-muted-foreground">
           Add a subscription and record charges, and this page will break down your actual spending,
@@ -267,7 +270,7 @@ export default async function AnalyticsPage() {
           </CardHeader>
           <CardContent>
             <p className="font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
-              {formatMoney(monthlyRunRate, currency)}
+              <AnimatedMoney minor={monthlyRunRate} currency={currency} />
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
               Estimate: live subscriptions normalized to a monthly cost
@@ -283,7 +286,7 @@ export default async function AnalyticsPage() {
           </CardHeader>
           <CardContent>
             <p className="font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
-              {formatMoney(yearlyRunRate, currency)}
+              <AnimatedMoney minor={yearlyRunRate} currency={currency} />
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
               Estimate across {inCurrency.length} live subscription{inCurrency.length === 1 ? "" : "s"} in {currency}
@@ -299,7 +302,7 @@ export default async function AnalyticsPage() {
           </CardHeader>
           <CardContent>
             <p className="font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
-              {formatMoney(actualsTotal12, currency)}
+              <AnimatedMoney minor={actualsTotal12} currency={currency} />
             </p>
             <p className="mt-2 text-xs text-muted-foreground">Recorded charges only — no projections</p>
           </CardContent>
@@ -313,7 +316,7 @@ export default async function AnalyticsPage() {
           </CardHeader>
           <CardContent>
             <p className="font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
-              {formatMoney(avgMonthlyPerSub, currency)}
+              <AnimatedMoney minor={avgMonthlyPerSub} currency={currency} />
               <span className="text-sm font-normal text-muted-foreground"> /mo</span>
             </p>
             <p className="mt-2 flex items-center gap-1 text-xs text-muted-foreground">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CheckCircle, PiggyBank } from "@/components/icons";
+import { AnimatedCount, AnimatedMoney, Float } from "@/components/motion-primitives";
 import { PageHeader } from "@/components/page-header";
 import { InsightCard, KIND_META } from "@/components/savings/insight-card";
 import { Button } from "@/components/ui/button";
@@ -82,13 +83,15 @@ export default async function SavingsPage() {
       {insights.length === 0 ? (
         <Card>
           <CardContent className="py-14 text-center">
-            <span className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-primary/10">
-              {liveCount === 0 ? (
-                <PiggyBank className="size-8 text-muted-foreground" />
-              ) : (
-                <CheckCircle className="size-8 text-primary" />
-              )}
-            </span>
+            <Float className="mx-auto mb-4 w-fit" amplitude={4} duration={5}>
+              <span className="flex size-16 items-center justify-center rounded-2xl bg-primary/10">
+                {liveCount === 0 ? (
+                  <PiggyBank className="size-8 text-muted-foreground" />
+                ) : (
+                  <CheckCircle className="size-8 text-primary" />
+                )}
+              </span>
+            </Float>
             <p className="font-display text-lg font-semibold">
               {liveCount === 0 ? "No subscriptions to analyze yet" : "No savings opportunities found"}
             </p>
@@ -115,7 +118,7 @@ export default async function SavingsPage() {
                     key={currencyCode}
                     className="mt-1 font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums"
                   >
-                    {formatMoney(total, currencyCode)}
+                    <AnimatedMoney minor={total} currency={currencyCode} />
                     <span className="text-sm font-normal text-muted-foreground">
                       {" "}
                       /mo{totals.length > 1 ? ` in ${currencyCode}` : ""}
@@ -123,7 +126,8 @@ export default async function SavingsPage() {
                   </p>
                 ))}
                 <p className="mt-2 text-xs text-muted-foreground">
-                  Across {insights.length} insight{insights.length === 1 ? "" : "s"}
+                  Across <AnimatedCount value={insights.length} /> insight
+                  {insights.length === 1 ? "" : "s"}
                   {totals.length > 1 ? " — totals are per currency and never combined" : ""}. Acting on
                   one insight can change others (e.g. cancelling removes its annual-billing tip).
                 </p>
@@ -135,7 +139,9 @@ export default async function SavingsPage() {
                   <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                     <meta.icon className="size-3.5" /> {meta.title}
                   </p>
-                  <p className="mt-1 font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">{items.length}</p>
+                  <p className="mt-1 font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
+                    <AnimatedCount value={items.length} />
+                  </p>
                   <p className="mt-2 text-xs text-muted-foreground">
                     {[...new Set(items.map((i) => i.currency))]
                       .map(

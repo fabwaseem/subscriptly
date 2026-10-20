@@ -39,7 +39,15 @@ export function ActualsChart({
         <ChartTooltip
           content={<ChartTooltipContent formatter={(value) => formatMoney(Number(value), currency)} />}
         />
-        <Bar dataKey="totalMinor" fill="var(--color-totalMinor)" radius={[4, 4, 0, 0]} maxBarSize={42} />
+        <Bar
+          dataKey="totalMinor"
+          fill="var(--color-totalMinor)"
+          radius={[4, 4, 0, 0]}
+          maxBarSize={42}
+          isAnimationActive
+          animationDuration={800}
+          animationEasing="ease-out"
+        />
       </BarChart>
     </ChartContainer>
   );

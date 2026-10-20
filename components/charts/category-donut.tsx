@@ -38,6 +38,9 @@ export function CategoryDonut({ data, currency }: { data: CategorySlice[]; curre
           outerRadius={88}
           paddingAngle={2}
           strokeWidth={0}
+          isAnimationActive
+          animationDuration={800}
+          animationEasing="ease-out"
         >
           {data.map((entry) => (
             <Cell key={entry.name} fill={entry.color} />

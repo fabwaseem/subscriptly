@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { CalendarDays, ChartPie, Home, PiggyBank, ReceiptText } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
@@ -33,12 +34,20 @@ export function MobileNav() {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-1 py-1.5 text-[10px] font-medium transition-colors",
+                "relative flex min-h-14 flex-col items-center justify-center gap-1 py-1.5 text-[10px] font-medium transition-colors",
                 active ? "text-primary" : "text-muted-foreground hover:text-foreground",
               )}
             >
-              <Icon className="size-[22px]" />
-              {item.label}
+              {active && (
+                <motion.span
+                  aria-hidden="true"
+                  layoutId="mobile-nav-pill"
+                  className="absolute inset-x-3 top-1.5 bottom-1.5 rounded-full bg-primary/10"
+                  transition={{ type: "spring", stiffness: 500, damping: 40, mass: 0.8 }}
+                />
+              )}
+              <Icon className="relative size-[22px]" />
+              <span className="relative">{item.label}</span>
             </Link>
           );
         })}

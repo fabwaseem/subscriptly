@@ -29,13 +29,24 @@ export function GrowthChart({
         <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} interval="preserveStartEnd" />
         <YAxis tickLine={false} axisLine={false} width={36} allowDecimals={false} />
         <ChartTooltip content={<ChartTooltipContent />} />
-        <Bar dataKey="created" fill="var(--color-created)" radius={[4, 4, 0, 0]} maxBarSize={42} />
+        <Bar
+          dataKey="created"
+          fill="var(--color-created)"
+          radius={[4, 4, 0, 0]}
+          maxBarSize={42}
+          isAnimationActive
+          animationDuration={800}
+          animationEasing="ease-out"
+        />
         <Line
           type="monotone"
           dataKey="cumulative"
           stroke="var(--color-cumulative)"
           strokeWidth={2}
           dot={false}
+          isAnimationActive
+          animationDuration={800}
+          animationEasing="ease-out"
         />
       </ComposedChart>
     </ChartContainer>

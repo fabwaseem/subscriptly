@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { motion } from "motion/react";
 import {
   Bell,
   CalendarDays,
@@ -95,10 +96,23 @@ export function AppSidebar({ user }: { user: { name: string; email: string } }) 
           <SidebarMenu>
             {NAV_MAIN.map((item) => (
               <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton asChild isActive={isActive(item.href)} tooltip={item.label}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={isActive(item.href)}
+                  tooltip={item.label}
+                  className="relative data-active:bg-transparent"
+                >
                   <Link href={item.href}>
-                    <item.icon />
-                    <span>{item.label}</span>
+                    {isActive(item.href) && (
+                      <motion.span
+                        aria-hidden="true"
+                        layoutId="sidebar-active-pill"
+                        className="absolute inset-0 rounded-lg bg-sidebar-accent"
+                        transition={{ type: "spring", stiffness: 500, damping: 40, mass: 0.8 }}
+                      />
+                    )}
+                    <item.icon className="relative" />
+                    <span className="relative">{item.label}</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -110,10 +124,23 @@ export function AppSidebar({ user }: { user: { name: string; email: string } }) 
           <SidebarMenu>
             {NAV_MANAGE.map((item) => (
               <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton asChild isActive={isActive(item.href)} tooltip={item.label}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={isActive(item.href)}
+                  tooltip={item.label}
+                  className="relative data-active:bg-transparent"
+                >
                   <Link href={item.href}>
-                    <item.icon />
-                    <span>{item.label}</span>
+                    {isActive(item.href) && (
+                      <motion.span
+                        aria-hidden="true"
+                        layoutId="sidebar-active-pill"
+                        className="absolute inset-0 rounded-lg bg-sidebar-accent"
+                        transition={{ type: "spring", stiffness: 500, damping: 40, mass: 0.8 }}
+                      />
+                    )}
+                    <item.icon className="relative" />
+                    <span className="relative">{item.label}</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

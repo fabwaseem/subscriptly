@@ -13,6 +13,7 @@ import {
 } from "@/components/icons";
 import { CategoryDonut } from "@/components/charts/category-donut";
 import { SpendingTrendChart } from "@/components/charts/spending-trend";
+import { AnimatedCount, AnimatedMoney, Float } from "@/components/motion-primitives";
 import { PageHeader } from "@/components/page-header";
 import { ProviderChip } from "@/components/provider-chip";
 import { Badge } from "@/components/ui/badge";
@@ -52,9 +53,11 @@ export default async function DashboardPage() {
   if (data.totalCount === 0) {
     return (
       <div className="mx-auto max-w-xl py-16 text-center">
-        <span className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-          <Sparkles className="size-8" />
-        </span>
+        <Float className="mx-auto mb-5 w-fit" amplitude={4} duration={5}>
+          <span className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <Sparkles className="size-8" />
+          </span>
+        </Float>
         <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em] sm:text-3xl">
           Welcome to Subscriptly, {user.name.split(" ")[0]}
         </h1>
@@ -86,7 +89,7 @@ export default async function DashboardPage() {
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card>
+        <Card className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-raised">
           <CardHeader className="flex flex-row items-start justify-between pb-0">
             <CardTitle className="text-sm font-medium text-muted-foreground">Monthly spend</CardTitle>
             <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -95,14 +98,14 @@ export default async function DashboardPage() {
           </CardHeader>
           <CardContent>
             <p className="font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
-              {formatMoney(data.monthlyTotalMinor, cur)}
+              <AnimatedMoney minor={data.monthlyTotalMinor} currency={cur} />
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
               Recorded charges last month: {formatMoney(data.previousMonthTotalMinor, cur)}
             </p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-raised">
           <CardHeader className="flex flex-row items-start justify-between pb-0">
             <CardTitle className="text-sm font-medium text-muted-foreground">Yearly estimate</CardTitle>
             <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -111,12 +114,12 @@ export default async function DashboardPage() {
           </CardHeader>
           <CardContent>
             <p className="font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
-              {formatMoney(data.yearlyTotalMinor, cur)}
+              <AnimatedMoney minor={data.yearlyTotalMinor} currency={cur} />
             </p>
             <p className="mt-2 text-xs text-muted-foreground">Normalized across all billing intervals</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-raised">
           <CardHeader className="flex flex-row items-start justify-between pb-0">
             <CardTitle className="text-sm font-medium text-muted-foreground">Active subscriptions</CardTitle>
             <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -125,14 +128,14 @@ export default async function DashboardPage() {
           </CardHeader>
           <CardContent>
             <p className="font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
-              {data.activeCount}
+              <AnimatedCount value={data.activeCount} />
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
               {data.trialCount > 0 ? `${data.trialCount} on free trial` : `${data.totalCount} tracked in total`}
             </p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-raised">
           <CardHeader className="flex flex-row items-start justify-between pb-0">
             <CardTitle className="text-sm font-medium text-muted-foreground">Due in next 7 days</CardTitle>
             <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -141,7 +144,7 @@ export default async function DashboardPage() {
           </CardHeader>
           <CardContent>
             <p className="font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
-              {formatMoney(data.dueNext7DaysMinor, cur)}
+              <AnimatedMoney minor={data.dueNext7DaysMinor} currency={cur} />
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
               {data.upcoming.filter((u) => u.daysUntil <= 7).length} payment(s) coming up
@@ -272,7 +275,7 @@ export default async function DashboardPage() {
             </CardHeader>
             <CardContent>
               <p className="font-display text-[28px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
-                {formatMoney(data.savingsMonthlyMinor, cur)}
+                <AnimatedMoney minor={data.savingsMonthlyMinor} currency={cur} />
                 <span className="text-sm font-normal text-muted-foreground"> /mo</span>
               </p>
               <p className="mt-2 text-xs text-muted-foreground">

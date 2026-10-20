@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, CalendarClock, Layers, PiggyBank, Tag, TrendingDown } from "@/components/icons";
+import { AnimatedMoney } from "@/components/motion-primitives";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { formatMoney } from "@/lib/money";
 import type { SavingsInsight, SavingsKind } from "@/lib/services/savings";
 
 export const KIND_META: Record<
@@ -74,7 +74,7 @@ export function InsightCard({
         </div>
         <CardDescription className="flex items-baseline gap-1.5">
           <span className="font-display text-xl font-semibold tracking-[-0.01em] text-foreground tabular-nums">
-            {formatMoney(insight.potentialMonthlySavingMinor, insight.currency)}
+            <AnimatedMoney minor={insight.potentialMonthlySavingMinor} currency={insight.currency} />
           </span>
           <span className="text-xs">potential / month</span>
         </CardDescription>

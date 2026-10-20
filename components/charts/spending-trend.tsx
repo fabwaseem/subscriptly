@@ -59,6 +59,9 @@ export function SpendingTrendChart({
           stroke="var(--color-totalMinor)"
           strokeWidth={2}
           fill="url(#trendFill)"
+          isAnimationActive
+          animationDuration={900}
+          animationEasing="ease-out"
         />
       </AreaChart>
     </ChartContainer>
