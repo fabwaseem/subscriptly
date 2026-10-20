@@ -74,9 +74,9 @@ function initials(name: string) {
 
 /**
  * One nav row. The active item keeps the gliding layout pill, gains a slim
- * green accent bar + soft glow, and its icon scales up in brand green.
- * Inactive rows get a left-to-right background sweep on hover, a nudging
- * icon and a firmer label. Everything is transform/opacity only.
+ * green accent bar + soft glow, and its icon turns brand green. Items never
+ * scale or shift on hover/press (user preference) — hover feedback is a
+ * quiet background fade and a firmer label only.
  */
 function NavItem({
   item,
@@ -97,7 +97,7 @@ function NavItem({
         isActive={active}
         tooltip={item.label}
         className={cn(
-          "relative transition-[width,height,padding,transform] duration-200 hover:bg-transparent active:scale-[0.98] active:bg-transparent data-active:bg-transparent motion-reduce:transition-none",
+          "relative transition-[width,height,padding,transform] duration-200 hover:bg-transparent active:bg-transparent data-active:bg-transparent motion-reduce:transition-none",
           badge ? "pr-9" : undefined,
         )}
       >
@@ -121,13 +121,13 @@ function NavItem({
           {!active && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-lg bg-sidebar-accent/60 opacity-0 transition-[transform,opacity] duration-300 ease-out group-hover/menu-button:scale-x-100 group-hover/menu-button:opacity-100 motion-reduce:transition-none"
+              className="pointer-events-none absolute inset-0 rounded-lg bg-sidebar-accent/60 opacity-0 transition-opacity duration-300 ease-out group-hover/menu-button:opacity-100 motion-reduce:transition-none"
             />
           )}
           <span
             className={cn(
-              "relative flex shrink-0 transition-[transform,color] duration-200 ease-out group-hover/menu-button:translate-x-0.5 motion-reduce:transition-none",
-              active && "scale-110 text-primary",
+              "relative flex shrink-0 transition-colors duration-200 ease-out motion-reduce:transition-none",
+              active && "text-primary",
             )}
           >
             <Icon />
@@ -149,15 +149,7 @@ function NavItem({
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 right-2 flex h-[18px] min-w-[18px] -translate-y-1/2 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground tabular-nums group-data-[collapsible=icon]:hidden"
         >
-          <motion.span
-            key={badge}
-            initial={{ scale: 0.4, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 600, damping: 22 }}
-            className="tabular-nums"
-          >
-            {badge > 9 ? "9+" : badge}
-          </motion.span>
+          <span className="tabular-nums">{badge > 9 ? "9+" : badge}</span>
         </span>
       ) : null}
     </SidebarMenuItem>
@@ -260,7 +252,7 @@ export function AppSidebar({
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton
                   size="lg"
-                  className="w-full rounded-xl border border-sidebar-border shadow-[0_1px_2px_rgba(22,21,15,0.05),0_10px_30px_-18px_rgba(22,21,15,0.35)] transition-[width,height,padding,transform,background-color,border-color] duration-200 hover:bg-sidebar-accent/70 active:scale-[0.99] group-data-[collapsible=icon]:border-transparent group-data-[collapsible=icon]:shadow-none motion-reduce:transition-none"
+                  className="w-full rounded-xl border border-sidebar-border shadow-[0_1px_2px_rgba(22,21,15,0.05),0_10px_30px_-18px_rgba(22,21,15,0.35)] transition-[width,height,padding,transform,background-color,border-color] duration-200 hover:bg-sidebar-accent/70 group-data-[collapsible=icon]:border-transparent group-data-[collapsible=icon]:shadow-none motion-reduce:transition-none"
                 >
                   <Avatar className="size-9">
                     <AvatarFallback
