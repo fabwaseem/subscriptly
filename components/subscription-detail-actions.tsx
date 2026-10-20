@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Archive,
@@ -52,6 +51,9 @@ import {
   setSubscriptionArchivedAction,
   setSubscriptionStatusAction,
 } from "@/app/app/subscriptions/actions";
+import { SubscriptionFormDialog } from "@/components/subscription-form-dialog";
+import type { SelectOption } from "@/components/subscription-form";
+import type { SubscriptionInput } from "@/lib/validation";
 import type { SubscriptionStatus } from "@/lib/generated/prisma/enums";
 
 interface Props {
@@ -60,11 +62,20 @@ interface Props {
   status: SubscriptionStatus;
   archived: boolean;
   defaultChargeAmount: string;
+  /** Edit-form data + bound update action, supplied by the detail page so
+   *  Edit opens as a modal over this page instead of a separate route. */
+  edit: {
+    defaults: SubscriptionInput;
+    categories: SelectOption[];
+    paymentMethods: SelectOption[];
+    onSubmit: (values: SubscriptionInput) => Promise<{ id: string }>;
+  };
 }
 
-export function SubscriptionDetailActions({ id, name, status, archived, defaultChargeAmount }: Props) {
+export function SubscriptionDetailActions({ id, name, status, archived, defaultChargeAmount, edit }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const [editOpen, setEditOpen] = useState(false);
   const [chargeOpen, setChargeOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [chargeAmount, setChargeAmount] = useState(defaultChargeAmount);
@@ -86,10 +97,8 @@ export function SubscriptionDetailActions({ id, name, status, archived, defaultC
 
   return (
     <div className="flex items-center gap-2">
-      <Button asChild variant="outline" size="sm">
-        <Link href={`/app/subscriptions/${id}/edit`}>
-          <Pencil className="mr-1 size-4" /> Edit
-        </Link>
+      <Button variant="outline" size="sm" onClick={() => setEditOpen(true)}>
+        <Pencil className="mr-1 size-4" /> Edit
       </Button>
       <Button size="sm" variant="outline" onClick={() => setChargeOpen(true)}>
         <Receipt className="mr-1 size-4" /> Record charge
@@ -141,6 +150,19 @@ export function SubscriptionDetailActions({ id, name, status, archived, defaultC
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+
+      <SubscriptionFormDialog
+        open={editOpen}
+        onOpenChange={setEditOpen}
+        title={`Edit ${name}`}
+        description="Changing the amount records a price-history entry automatically."
+        formKey={id}
+        defaults={edit.defaults}
+        categories={edit.categories}
+        paymentMethods={edit.paymentMethods}
+        submitLabel="Save changes"
+        onSubmit={edit.onSubmit}
+      />
 
       <Dialog open={chargeOpen} onOpenChange={setChargeOpen}>
         <DialogContent>

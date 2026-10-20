@@ -131,7 +131,7 @@ export default async function AnalyticsPage() {
           run-rate and price history.
         </p>
         <Button asChild size="lg" className="mt-6">
-          <Link href="/app/subscriptions/new">Add your first subscription</Link>
+          <Link href="/app/subscriptions?new=1">Add your first subscription</Link>
         </Button>
       </div>
     );

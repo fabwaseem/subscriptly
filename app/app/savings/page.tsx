@@ -102,7 +102,7 @@ export default async function SavingsPage() {
             </p>
             {liveCount === 0 && (
               <Button asChild className="mt-5">
-                <Link href="/app/subscriptions/new">Add a subscription</Link>
+                <Link href="/app/subscriptions?new=1">Add a subscription</Link>
               </Button>
             )}
           </CardContent>

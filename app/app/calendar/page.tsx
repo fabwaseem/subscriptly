@@ -378,7 +378,7 @@ export default async function CalendarPage({
               Once you add a subscription, its projected charges and trial endings will appear here.
             </p>
             <Button asChild className="mt-5">
-              <Link href="/app/subscriptions/new">Add a subscription</Link>
+              <Link href="/app/subscriptions?new=1">Add a subscription</Link>
             </Button>
           </CardContent>
         </Card>

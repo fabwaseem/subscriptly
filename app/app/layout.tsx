@@ -37,12 +37,12 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <CommandMenu />
             <Button asChild size="sm" className="hidden h-9 sm:inline-flex">
-              <Link href="/app/subscriptions/new">
+              <Link href="/app/subscriptions?new=1">
                 <Plus className="mr-1 size-4" /> Add subscription
               </Link>
             </Button>
             <Button asChild size="icon-sm" className="sm:hidden" aria-label="Add subscription">
-              <Link href="/app/subscriptions/new">
+              <Link href="/app/subscriptions?new=1">
                 <Plus className="size-4" />
               </Link>
             </Button>

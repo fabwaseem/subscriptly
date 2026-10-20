@@ -169,7 +169,7 @@ export function GettingStarted({
               variant={hasPaymentMethod ? "default" : "outline"}
               className={cn("mt-4", hasPaymentMethod && "shadow-raised")}
             >
-              <Link href="/app/subscriptions/new">
+              <Link href="/app/subscriptions?new=1">
                 <Plus className="mr-1 size-4" /> Add your first subscription
               </Link>
             </Button>

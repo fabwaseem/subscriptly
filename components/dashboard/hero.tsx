@@ -190,7 +190,7 @@ export function DashboardHero({
           )}
           <div className="flex flex-wrap items-center gap-2">
             <Button asChild size="lg" className="shadow-raised">
-              <Link href="/app/subscriptions/new">
+              <Link href="/app/subscriptions?new=1">
                 <Plus className="mr-1 size-4" /> Add subscription
               </Link>
             </Button>

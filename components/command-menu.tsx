@@ -80,7 +80,7 @@ export function CommandMenu() {
             <CommandGroup heading="Actions">
               <CommandItem
                 value="Add subscription"
-                onSelect={() => go("/app/subscriptions/new")}
+                onSelect={() => go("/app/subscriptions?new=1")}
                 className="min-h-10"
               >
                 Add a subscription

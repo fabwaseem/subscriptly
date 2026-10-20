@@ -17,11 +17,16 @@ import {
 import { describeInterval } from "@/lib/billing-adapter";
 import { formatMoney, minorToDecimalString } from "@/lib/money";
 import { requireUser } from "@/lib/session";
+import { listCategories } from "@/lib/services/categories";
+import { listPaymentMethods } from "@/lib/services/payment-methods";
 import {
   getSubscription,
   listCharges,
   listPriceHistory,
 } from "@/lib/services/subscriptions";
+import type { SubscriptionInput } from "@/lib/validation";
+import { updateSubscriptionAction } from "../actions";
+import { subscriptionToFormDefaults } from "../form-data";
 
 export default async function SubscriptionDetailPage({
   params,
@@ -33,10 +38,17 @@ export default async function SubscriptionDetailPage({
   const sub = await getSubscription(user.id, id);
   if (!sub) notFound();
 
-  const [charges, priceHistory] = await Promise.all([
+  const [charges, priceHistory, categories, paymentMethods] = await Promise.all([
     listCharges(user.id, id),
     listPriceHistory(user.id, id),
+    listCategories(user.id),
+    listPaymentMethods(user.id),
   ]);
+
+  async function submitEdit(values: SubscriptionInput) {
+    "use server";
+    return updateSubscriptionAction(id, values);
+  }
 
   const stats = [
     { label: "Charge", value: `${formatMoney(sub.amountMinor, sub.currency)} · ${describeInterval(sub.intervalCount, sub.intervalUnit).toLowerCase()}` },
@@ -96,6 +108,12 @@ export default async function SubscriptionDetailPage({
           status={sub.status}
           archived={sub.archivedAt !== null}
           defaultChargeAmount={minorToDecimalString(sub.amountMinor, sub.currency)}
+          edit={{
+            defaults: subscriptionToFormDefaults(sub),
+            categories: categories.map((c) => ({ id: c.id, name: c.name })),
+            paymentMethods: paymentMethods.map((p) => ({ id: p.id, name: p.name })),
+            onSubmit: submitEdit,
+          }}
         />
       </div>
 

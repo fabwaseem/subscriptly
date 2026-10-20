@@ -12,6 +12,7 @@ import {
   CreditCard,
   LayoutGrid,
   List,
+  Pencil,
   Play,
   ReceiptText,
   Search,
@@ -283,7 +284,7 @@ export function SubscriptionsExplorer({
             {items.length === 0 && !showArchived && (
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                 <Button asChild>
-                  <Link href="/app/subscriptions/new">Add your first subscription</Link>
+                  <Link href="/app/subscriptions?new=1">Add your first subscription</Link>
                 </Button>
                 <Button variant="outline" onClick={() => setAddCardOpen(true)}>
                   <CreditCard className="mr-1 size-4" /> Add a card first
@@ -321,6 +322,17 @@ export function SubscriptionsExplorer({
                     <Badge variant="outline" className={STATUS_STYLES[item.status]}>
                       {item.status.charAt(0) + item.status.slice(1).toLowerCase()}
                     </Badge>
+                    <Button
+                      asChild
+                      variant="ghost"
+                      size="icon"
+                      className="size-8 shrink-0"
+                      aria-label={`Edit ${item.name}`}
+                    >
+                      <Link href={`/app/subscriptions?edit=${item.id}`}>
+                        <Pencil className="size-4" />
+                      </Link>
+                    </Button>
                   </div>
                   <div className="mt-3 flex items-end justify-between border-t border-border pt-3">
                     <p className="font-display text-xl font-semibold tracking-[-0.01em] tabular-nums">
@@ -356,6 +368,9 @@ export function SubscriptionsExplorer({
                 <TableHead className="hidden lg:table-cell">Next billing</TableHead>
                 <TableHead className="text-right">Per month</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
+                <TableHead className="w-12">
+                  <span className="sr-only">Actions</span>
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -413,6 +428,19 @@ export function SubscriptionsExplorer({
                   <TableCell className="text-right text-muted-foreground tabular-nums">
                     {formatMoney(item.amountMinor, item.currency)}
                   </TableCell>
+                  <TableCell>
+                    <Button
+                      asChild
+                      variant="ghost"
+                      size="icon"
+                      className="size-8"
+                      aria-label={`Edit ${item.name}`}
+                    >
+                      <Link href={`/app/subscriptions?edit=${item.id}`}>
+                        <Pencil className="size-4" />
+                      </Link>
+                    </Button>
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -444,6 +472,17 @@ export function SubscriptionsExplorer({
                   <Badge variant="outline" className={STATUS_STYLES[item.status]}>
                     {item.status.charAt(0) + item.status.slice(1).toLowerCase()}
                   </Badge>
+                  <Button
+                    asChild
+                    variant="ghost"
+                    size="icon"
+                    className="size-8 shrink-0"
+                    aria-label={`Edit ${item.name}`}
+                  >
+                    <Link href={`/app/subscriptions?edit=${item.id}`}>
+                      <Pencil className="size-4" />
+                    </Link>
+                  </Button>
                 </div>
                 <div className="flex items-end justify-between">
                   <div>

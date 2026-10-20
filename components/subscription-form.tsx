@@ -36,7 +36,12 @@ interface Props {
   paymentMethods: SelectOption[];
   submitLabel: string;
   onSubmit: (values: SubscriptionInput) => Promise<{ id: string }>;
-  cancelHref: string;
+  /** Called instead of navigating away when the user cancels (modal host). */
+  onCancel?: () => void;
+  /** Called with the saved id after a successful submit (modal host closes + refreshes). */
+  onSaved?: (id: string) => void;
+  /** Offer a "View" action on the success toast that opens the detail page (create mode). */
+  showViewAction?: boolean;
 }
 
 const NONE = "__none";
@@ -47,7 +52,9 @@ export function SubscriptionForm({
   paymentMethods,
   submitLabel,
   onSubmit,
-  cancelHref,
+  onCancel,
+  onSaved,
+  showViewAction = false,
 }: Props) {
   const router = useRouter();
   const [tagsText, setTagsText] = useState(defaults.tags.join(", "));
@@ -82,9 +89,19 @@ export function SubscriptionForm({
         notes: values.notes || null,
       };
       const { id } = await onSubmit(payload);
-      toast.success("Subscription saved");
-      router.push(`/app/subscriptions/${id}`);
-      router.refresh();
+      toast.success(
+        "Subscription saved",
+        showViewAction
+          ? {
+              action: {
+                label: "View",
+                onClick: () => router.push(`/app/subscriptions/${id}`),
+              },
+            }
+          : undefined,
+      );
+      setSubmitting(false);
+      onSaved?.(id);
     } catch (error) {
       toast.error(errorMessage(error, "Could not save the subscription"));
       setSubmitting(false);
@@ -301,7 +318,7 @@ export function SubscriptionForm({
           <Button type="submit" disabled={submitting}>
             {submitting ? "Saving…" : submitLabel}
           </Button>
-          <Button type="button" variant="ghost" onClick={() => router.push(cancelHref)}>
+          <Button type="button" variant="ghost" onClick={() => onCancel?.()}>
             Cancel
           </Button>
         </div>
