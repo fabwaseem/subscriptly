@@ -1,5 +1,6 @@
 import { formatMoney, minorToDecimalString } from "../money";
 import type { getDashboardData } from "../services/dashboard";
+import type { OneTimePaymentRow } from "../services/one-time-payments";
 import type { SubscriptionView } from "../services/subscriptions";
 
 /**
@@ -98,6 +99,28 @@ export function serializePaymentMethod(row: PaymentMethodRow) {
     createdAt: iso(row.createdAt),
   };
 }
+
+export function serializeOneTimePayment(row: OneTimePaymentRow) {
+  return {
+    id: row.id,
+    name: row.name,
+    vendor: row.vendor,
+    amount: minorToDecimalString(row.amountMinor, row.currency),
+    amountMinor: row.amountMinor,
+    currency: row.currency,
+    paidAt: iso(row.paidAt),
+    notes: row.notes,
+    tags: row.tags,
+    category: row.category ? { id: row.category.id, name: row.category.name } : null,
+    paymentMethod: row.paymentMethod
+      ? { id: row.paymentMethod.id, name: row.paymentMethod.name }
+      : null,
+    createdAt: iso(row.createdAt),
+    updatedAt: iso(row.updatedAt),
+  };
+}
+
+export type SerializedOneTimePayment = ReturnType<typeof serializeOneTimePayment>;
 
 type DashboardData = Awaited<ReturnType<typeof getDashboardData>>;
 

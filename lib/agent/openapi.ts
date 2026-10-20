@@ -76,6 +76,58 @@ const subscriptionSchema = {
   },
 } as const;
 
+const oneTimePaymentProperties = {
+  name: { type: "string", maxLength: 120 },
+  vendor: { type: ["string", "null"], maxLength: 120 },
+  amount: {
+    description: "Amount in major units, e.g. 19.00 (a JSON number also works).",
+    anyOf: [{ type: "string" }, { type: "number" }],
+  },
+  currency: { type: "string", minLength: 3, maxLength: 3, example: "USD" },
+  paidAt: {
+    type: "string",
+    description: "ISO date the payment was made.",
+    example: "2026-10-17",
+  },
+  notes: { type: ["string", "null"], maxLength: 2000 },
+  tags: { type: "array", items: { type: "string" }, maxItems: 12 },
+  categoryId: { type: ["string", "null"] },
+  categoryName: {
+    type: ["string", "null"],
+    description: "Alternative to categoryId: the exact name of one of the user's categories.",
+  },
+  paymentMethodId: { type: ["string", "null"] },
+  paymentMethodName: {
+    type: ["string", "null"],
+    description: "Alternative to paymentMethodId: the exact name of one of the user's payment methods.",
+  },
+} as const;
+
+const oneTimePaymentSchema = {
+  type: "object",
+  properties: {
+    id: { type: "string" },
+    name: { type: "string" },
+    vendor: { type: ["string", "null"] },
+    amount: { type: "string", description: "Decimal string in major units." },
+    amountMinor: { type: "integer" },
+    currency: { type: "string" },
+    paidAt: { type: ["string", "null"] },
+    notes: { type: ["string", "null"] },
+    tags: { type: "array", items: { type: "string" } },
+    category: {
+      type: ["object", "null"],
+      properties: { id: { type: "string" }, name: { type: "string" } },
+    },
+    paymentMethod: {
+      type: ["object", "null"],
+      properties: { id: { type: "string" }, name: { type: "string" } },
+    },
+    createdAt: { type: ["string", "null"] },
+    updatedAt: { type: ["string", "null"] },
+  },
+} as const;
+
 function jsonResponse(description: string, schema: unknown) {
   return { description, content: { "application/json": { schema } } };
 }
@@ -104,7 +156,7 @@ export function buildOpenApiDocument(baseUrl: string) {
       title: "Subscriptly Agent API",
       version: "1.0.0",
       description:
-        "Let an AI agent manage the API-key owner's Subscriptly subscriptions: list, create, update, archive, cancel and delete subscriptions; manage categories and payment methods; read dashboard totals and upcoming renewals. Every call is authenticated with the owner's API key and scoped to their account only. Every change an agent makes is recorded in the account's activity log with the key's name. The same operations are also available over MCP at /mcp.",
+        "Let an AI agent manage the API-key owner's Subscriptly subscriptions: list, create, update, archive, cancel and delete subscriptions; record one-time (non-recurring) payments; manage categories and payment methods; read dashboard totals and upcoming renewals. Every call is authenticated with the owner's API key and scoped to their account only. Every change an agent makes is recorded in the account's activity log with the key's name. The same operations are also available over MCP at /mcp.",
     },
     servers: [{ url: baseUrl }],
     security: [{ bearerAuth: [] }],
@@ -347,6 +399,114 @@ export function buildOpenApiDocument(baseUrl: string) {
             }),
             "400": errorResponse,
             "401": errorResponse,
+          },
+        },
+      },
+      "/api/v1/payments": {
+        get: {
+          operationId: "listOneTimePayments",
+          summary: "List one-time payments",
+          description:
+            "List the user's one-time (non-recurring) payments, newest first. Optional month filter in yyyy-mm form.",
+          parameters: [
+            {
+              name: "month",
+              in: "query",
+              schema: { type: "string", pattern: "^\\d{4}-\\d{2}$" },
+              description: "Calendar month, e.g. 2026-10.",
+            },
+          ],
+          responses: {
+            "200": jsonResponse("The one-time payments.", {
+              type: "object",
+              properties: {
+                payments: { type: "array", items: oneTimePaymentSchema },
+                count: { type: "integer" },
+              },
+            }),
+            "401": errorResponse,
+            "429": errorResponse,
+          },
+        },
+        post: {
+          operationId: "createOneTimePayment",
+          summary: "Create a one-time payment",
+          description:
+            "Record a one-off charge that is not a subscription (it never renews). Only name and amount are required; defaults are USD and paidAt today.",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["name", "amount"],
+                  properties: oneTimePaymentProperties,
+                },
+              },
+            },
+          },
+          responses: {
+            "201": jsonResponse("The created one-time payment.", {
+              type: "object",
+              properties: { payment: oneTimePaymentSchema },
+            }),
+            "400": errorResponse,
+            "401": errorResponse,
+            "429": errorResponse,
+          },
+        },
+      },
+      "/api/v1/payments/{id}": {
+        patch: {
+          operationId: "updateOneTimePayment",
+          summary: "Update a one-time payment",
+          description: "Partial update — only the provided fields change.",
+          parameters: [
+            {
+              name: "id",
+              in: "path",
+              required: true,
+              schema: { type: "string" },
+              description: "The one-time payment id.",
+            },
+          ],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: { type: "object", properties: oneTimePaymentProperties },
+              },
+            },
+          },
+          responses: {
+            "200": jsonResponse("The updated one-time payment.", {
+              type: "object",
+              properties: { payment: oneTimePaymentSchema },
+            }),
+            "400": errorResponse,
+            "401": errorResponse,
+            "404": errorResponse,
+          },
+        },
+        delete: {
+          operationId: "deleteOneTimePayment",
+          summary: "Delete a one-time payment permanently",
+          parameters: [
+            {
+              name: "id",
+              in: "path",
+              required: true,
+              schema: { type: "string" },
+              description: "The one-time payment id.",
+            },
+          ],
+          responses: {
+            "200": jsonResponse("Deleted.", {
+              type: "object",
+              properties: { deleted: { type: "boolean" }, id: { type: "string" } },
+            }),
+            "401": errorResponse,
+            "404": errorResponse,
           },
         },
       },

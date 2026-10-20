@@ -3,13 +3,22 @@ import { minorToDecimalString } from "../money";
 import {
   categoryInputSchema,
   intervalUnitSchema,
+  oneTimePaymentInputSchema,
   paymentMethodInputSchema,
   subscriptionInputSchema,
   subscriptionStatusSchema,
+  type OneTimePaymentInput,
   type SubscriptionInput,
 } from "../validation";
 import { listCategories, createCategory } from "../services/categories";
 import { getDashboardData } from "../services/dashboard";
+import {
+  createOneTimePayment,
+  deleteOneTimePayment,
+  getOneTimePayment,
+  listOneTimePayments,
+  updateOneTimePayment,
+} from "../services/one-time-payments";
 import { listPaymentMethods, createPaymentMethod } from "../services/payment-methods";
 import {
   createSubscription,
@@ -24,6 +33,7 @@ import type { AgentContext } from "./context";
 import {
   serializeCategory,
   serializeDashboardSummary,
+  serializeOneTimePayment,
   serializePaymentMethod,
   serializeSubscription,
 } from "./serialize";
@@ -360,6 +370,139 @@ export async function createPaymentMethodOp(ctx: AgentContext, rawArgs: unknown)
   });
   const created = await createPaymentMethod(ctx.userId, input);
   return { paymentMethod: serializePaymentMethod(created) };
+}
+
+// ---------------------------------------------------------------------------
+// One-time payments
+// ---------------------------------------------------------------------------
+
+/** Agent-friendly one-time payment fields (no zod defaults — ops apply them). */
+export const agentOneTimePaymentFields = {
+  name: z.string().trim().min(1).max(120),
+  amount: amountField,
+  currency: z.string().trim().length(3),
+  /** ISO date the payment was made, e.g. "2026-10-17". */
+  paidAt: z.string().min(1),
+  vendor: nullableText(120),
+  notes: nullableText(2000),
+  tags: z.array(z.string().trim().min(1).max(40)).max(12),
+  categoryId: z.string().optional().nullable(),
+  categoryName: z.string().trim().min(1).max(60).optional().nullable(),
+  paymentMethodId: z.string().optional().nullable(),
+  paymentMethodName: z.string().trim().min(1).max(80).optional().nullable(),
+};
+
+export const agentCreateOneTimePaymentSchema = z.object({
+  name: agentOneTimePaymentFields.name,
+  amount: agentOneTimePaymentFields.amount,
+  currency: agentOneTimePaymentFields.currency.optional(),
+  paidAt: agentOneTimePaymentFields.paidAt.optional(),
+  vendor: agentOneTimePaymentFields.vendor,
+  notes: agentOneTimePaymentFields.notes,
+  tags: agentOneTimePaymentFields.tags.optional(),
+  categoryId: agentOneTimePaymentFields.categoryId,
+  categoryName: agentOneTimePaymentFields.categoryName,
+  paymentMethodId: agentOneTimePaymentFields.paymentMethodId,
+  paymentMethodName: agentOneTimePaymentFields.paymentMethodName,
+});
+
+export const agentUpdateOneTimePaymentSchema = z.object({
+  name: agentOneTimePaymentFields.name.optional(),
+  amount: agentOneTimePaymentFields.amount.optional(),
+  currency: agentOneTimePaymentFields.currency.optional(),
+  paidAt: agentOneTimePaymentFields.paidAt.optional(),
+  vendor: agentOneTimePaymentFields.vendor,
+  notes: agentOneTimePaymentFields.notes,
+  tags: agentOneTimePaymentFields.tags.optional(),
+  categoryId: agentOneTimePaymentFields.categoryId,
+  categoryName: agentOneTimePaymentFields.categoryName,
+  paymentMethodId: agentOneTimePaymentFields.paymentMethodId,
+  paymentMethodName: agentOneTimePaymentFields.paymentMethodName,
+});
+
+type AgentOneTimePaymentPatch = z.infer<typeof agentUpdateOneTimePaymentSchema>;
+
+export const listOneTimePaymentsArgsSchema = z.object({
+  month: z
+    .string()
+    .regex(/^\d{4}-\d{2}$/, "Month must look like 2026-10")
+    .optional(),
+});
+
+export async function listOneTimePaymentsOp(ctx: AgentContext, rawArgs: unknown) {
+  const args = listOneTimePaymentsArgsSchema.parse(rawArgs ?? {});
+  const rows = await listOneTimePayments(ctx.userId, { month: args.month });
+  return { payments: rows.map(serializeOneTimePayment), count: rows.length };
+}
+
+export async function createOneTimePaymentOp(ctx: AgentContext, rawArgs: unknown) {
+  const args = agentCreateOneTimePaymentSchema.parse(rawArgs);
+  const categoryId = await resolveCategoryId(ctx.userId, args);
+  const paymentMethodId = await resolvePaymentMethodId(ctx.userId, args);
+  const input: OneTimePaymentInput = oneTimePaymentInputSchema.parse({
+    name: args.name,
+    amount: amountToString(args.amount),
+    currency: (args.currency ?? "USD").toUpperCase(),
+    paidAt: args.paidAt ?? new Date().toISOString().slice(0, 10),
+    vendor: args.vendor ?? null,
+    notes: args.notes ?? null,
+    tags: args.tags ?? [],
+    categoryId: categoryId ?? null,
+    paymentMethodId: paymentMethodId ?? null,
+  });
+  const created = await createOneTimePayment(ctx.userId, input);
+  return { payment: serializeOneTimePayment(created) };
+}
+
+export async function updateOneTimePaymentOp(ctx: AgentContext, rawArgs: unknown) {
+  const raw = (rawArgs ?? {}) as Record<string, unknown>;
+  const { id } = z.object({ id: z.string().min(1) }).parse(raw);
+  const patch: AgentOneTimePaymentPatch = agentUpdateOneTimePaymentSchema.parse(raw);
+
+  const existing = await getOneTimePayment(ctx.userId, id);
+  if (!existing) throw new AgentNotFoundError("One-time payment not found");
+
+  const categoryId = await resolveCategoryId(ctx.userId, patch);
+  const paymentMethodId = await resolvePaymentMethodId(ctx.userId, patch);
+
+  const merged: Record<string, unknown> = {
+    name: existing.name,
+    vendor: existing.vendor,
+    amount: minorToDecimalString(existing.amountMinor, existing.currency),
+    currency: existing.currency,
+    paidAt: existing.paidAt.toISOString(),
+    notes: existing.notes,
+    tags: existing.tags,
+    categoryId: existing.categoryId,
+    paymentMethodId: existing.paymentMethodId,
+  };
+
+  if (patch.name !== undefined) merged.name = patch.name;
+  if (patch.amount !== undefined) merged.amount = amountToString(patch.amount);
+  if (patch.currency !== undefined) merged.currency = patch.currency.toUpperCase();
+  if (patch.paidAt !== undefined) merged.paidAt = patch.paidAt;
+  if (patch.vendor !== undefined) merged.vendor = patch.vendor;
+  if (patch.notes !== undefined) merged.notes = patch.notes;
+  if (patch.tags !== undefined) merged.tags = patch.tags;
+  if (categoryId !== undefined) merged.categoryId = categoryId;
+  if (paymentMethodId !== undefined) merged.paymentMethodId = paymentMethodId;
+
+  const input = oneTimePaymentInputSchema.parse(merged);
+  const updated = await updateOneTimePayment(ctx.userId, id, input);
+  return { payment: serializeOneTimePayment(updated) };
+}
+
+export async function deleteOneTimePaymentOp(ctx: AgentContext, rawArgs: unknown) {
+  const { id } = z.object({ id: z.string().min(1) }).parse(rawArgs);
+  try {
+    await deleteOneTimePayment(ctx.userId, id);
+  } catch (error) {
+    if (error instanceof Error && /not found/i.test(error.message)) {
+      throw new AgentNotFoundError("One-time payment not found");
+    }
+    throw error;
+  }
+  return { deleted: true, id };
 }
 
 // ---------------------------------------------------------------------------

@@ -2,23 +2,30 @@ import { z } from "zod";
 import { categoryInputSchema } from "../validation";
 import type { AgentContext } from "./context";
 import {
+  agentCreateOneTimePaymentSchema,
   agentCreatePaymentMethodSchema,
   agentCreateSubscriptionSchema,
+  agentUpdateOneTimePaymentSchema,
   agentUpdateSubscriptionSchema,
   archiveSubscriptionOp,
   cancelSubscriptionOp,
   createCategoryOp,
+  createOneTimePaymentOp,
   createPaymentMethodOp,
   createSubscriptionOp,
   dashboardSummaryOp,
+  deleteOneTimePaymentOp,
   deleteSubscriptionOp,
   getSubscriptionOp,
   listCategoriesOp,
+  listOneTimePaymentsArgsSchema,
+  listOneTimePaymentsOp,
   listPaymentMethodsOp,
   listSubscriptionsArgsSchema,
   listSubscriptionsOp,
   listUpcomingRenewalsArgsSchema,
   listUpcomingRenewalsOp,
+  updateOneTimePaymentOp,
   updateSubscriptionOp,
 } from "./operations";
 
@@ -66,6 +73,19 @@ const paymentMethodOut = z.looseObject({
 });
 
 const idInput = z.object({ id: z.string().min(1).describe("The subscription id.") });
+
+const paymentOut = z.looseObject({
+  id: z.string(),
+  name: z.string(),
+  amount: z.string(),
+  amountMinor: z.number(),
+  currency: z.string(),
+  paidAt: z.string().nullable(),
+});
+
+const paymentIdInput = z.object({
+  id: z.string().min(1).describe("The one-time payment id."),
+});
 
 export const agentTools: AgentTool[] = [
   {
@@ -193,6 +213,49 @@ export const agentTools: AgentTool[] = [
     inputSchema: agentCreatePaymentMethodSchema,
     outputSchema: z.looseObject({ paymentMethod: paymentMethodOut }),
     run: (ctx, args) => createPaymentMethodOp(ctx, args),
+  },
+  {
+    name: "list_one_time_payments",
+    title: "List one-time payments",
+    description:
+      "List the user's one-time (non-recurring) payments — setup fees, domain purchases, one-off licenses — newest first. Optional month filter in yyyy-mm form (e.g. 2026-10).",
+    readOnly: true,
+    inputSchema: listOneTimePaymentsArgsSchema,
+    outputSchema: z.looseObject({
+      payments: z.array(paymentOut),
+      count: z.number(),
+    }),
+    run: (ctx, args) => listOneTimePaymentsOp(ctx, args),
+  },
+  {
+    name: "create_one_time_payment",
+    title: "Create a one-time payment",
+    description:
+      "Record a one-off charge that is NOT a subscription (it never renews). Required: name and amount (major units, e.g. 19 or \"19.00\"). Defaults: currency USD, paidAt today. Link a category or payment method by id, or by exact name via categoryName / paymentMethodName.",
+    readOnly: false,
+    inputSchema: agentCreateOneTimePaymentSchema,
+    outputSchema: z.looseObject({ payment: paymentOut }),
+    run: (ctx, args) => createOneTimePaymentOp(ctx, args),
+  },
+  {
+    name: "update_one_time_payment",
+    title: "Update a one-time payment",
+    description:
+      "Update fields of an existing one-time payment; only the fields provided change. Set categoryId or paymentMethodId to null to unlink.",
+    readOnly: false,
+    inputSchema: z.object({ id: z.string().min(1) }).extend(agentUpdateOneTimePaymentSchema.shape),
+    outputSchema: z.looseObject({ payment: paymentOut }),
+    run: (ctx, args) => updateOneTimePaymentOp(ctx, args),
+  },
+  {
+    name: "delete_one_time_payment",
+    title: "Delete a one-time payment",
+    description: "Permanently delete a one-time payment record. This cannot be undone.",
+    readOnly: false,
+    destructive: true,
+    inputSchema: paymentIdInput,
+    outputSchema: z.looseObject({ deleted: z.boolean(), id: z.string() }),
+    run: (ctx, args) => deleteOneTimePaymentOp(ctx, args),
   },
   {
     name: "get_dashboard_summary",
