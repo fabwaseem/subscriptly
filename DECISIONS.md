@@ -2,6 +2,21 @@
 
 Significant choices made during the build, newest first.
 
+- **Cache Components disabled.** create-next-app's Next 16 template ships
+  `cacheComponents: true`, which forces Suspense/`use cache` plumbing for any
+  route touching request data. For an auth-gated SaaS whose pages all derive
+  from the session, routes are dynamic by design — `next.config.ts` sets
+  `cacheComponents: false` deliberately.
+- **Client/server module boundary for import helpers.** The CSV wizard (client)
+  needs only field definitions + column mapping; those live in
+  `lib/import-fields.ts` (zero imports). The DB-backed `lib/services/import-export.ts`
+  imports and re-exports them, so server code keeps one API and the browser
+  bundle never pulls in Prisma/`pg`.
+- **Environment note (corrupt SWC).** This build machine's first scaffold install
+  was interrupted mid-download, leaving a truncated `@next/swc` native binary
+  (14 MB vs ~100 MB) that crashed every build with SIGBUS. A full clean
+  `node_modules` reinstall fixed it; worth remembering before suspecting code.
+
 - **Prisma 7 + driver adapter.** Prisma 7's client requires a driver adapter, so the
   app uses `@prisma/adapter-pg` with the client generated to `lib/generated/prisma`.
   The schema keeps Better Auth's CLI-generated model shape verbatim so the adapter

@@ -26,8 +26,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { parseCsv } from "@/lib/csv";
-import { autoGuessMapping, IMPORT_FIELDS, IMPORT_FIELD_LABELS } from "@/lib/services/import-export";
-import type { CsvPreview, ImportField } from "@/lib/services/import-export";
+import { autoGuessMapping, IMPORT_FIELDS, IMPORT_FIELD_LABELS } from "@/lib/import-fields";
+import type { CsvPreview, ImportField } from "@/lib/import-fields";
 import {
   confirmCsvImportAction,
   previewCsvImportAction,

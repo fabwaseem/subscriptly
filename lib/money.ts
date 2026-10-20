@@ -50,7 +50,7 @@ export function parseMoneyToMinor(input: string, currency: string): number | nul
 
   // Round half-up on the first discarded digit when the input has more
   // fractional digits than the currency supports.
-  let minorDigits = padded.slice(0, exponent);
+  const minorDigits = padded.slice(0, exponent);
   const roundDigit = padded[exponent];
   let minor = Number(whole) * 10 ** exponent + (exponent > 0 ? Number(minorDigits || "0") : 0);
   if (roundDigit && roundDigit >= "5") minor += 1;

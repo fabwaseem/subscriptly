@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -56,8 +56,8 @@ export function SubscriptionForm({
     resolver: zodResolver(subscriptionInputSchema),
     defaultValues: defaults,
   });
-  const { register, handleSubmit, control, watch, formState } = form;
-  const status = watch("status");
+  const { register, handleSubmit, control, formState } = form;
+  const status = useWatch({ control, name: "status" });
 
   async function submit(values: SubscriptionInput) {
     setSubmitting(true);

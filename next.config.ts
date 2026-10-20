@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  /* Auth-gated SaaS: routes render per request from the session, so Next 16's
+     cache-components prerendering is intentionally disabled. */
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {

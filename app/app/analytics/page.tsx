@@ -203,7 +203,7 @@ export default async function AnalyticsPage() {
     yearlyMinor: sub.yearlyMinor,
   }));
 
-  // ---- Price increases (each in the subscription's own currency) -----------
+  // ---- Price increases (each in the subscription&apos;s own currency) -----------
   const historyBySub = new Map<string, { amountMinor: number; effectiveAt: Date }[]>();
   for (const point of priceHistory) {
     const list = historyBySub.get(point.subscriptionId) ?? [];
@@ -332,7 +332,7 @@ export default async function AnalyticsPage() {
           <CardContent>
             {actualsTotal12 === 0 ? (
               <p className="py-10 text-center text-sm text-muted-foreground">
-                No charges recorded in the last 12 months. Record a charge from a subscription's
+                No charges recorded in the last 12 months. Record a charge from a subscription&apos;s
                 detail page and it will show up here.
               </p>
             ) : (
@@ -417,7 +417,7 @@ export default async function AnalyticsPage() {
           </CardTitle>
           <CardDescription>
             Subscriptions whose latest recorded price is higher than their first. Amounts are per
-            billing period, each in the subscription's own currency.
+            billing period, each in the subscription&apos;s own currency.
           </CardDescription>
         </CardHeader>
         <CardContent>
