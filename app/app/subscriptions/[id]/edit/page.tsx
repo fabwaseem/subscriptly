@@ -67,7 +67,6 @@ export default async function EditSubscriptionPage({
             paymentMethods={paymentMethods.map((p) => ({ id: p.id, name: p.name }))}
             submitLabel="Save changes"
             onSubmit={submit}
-            redirectTo={(savedId) => `/app/subscriptions/${savedId}`}
             cancelHref={`/app/subscriptions/${id}`}
           />
         </CardContent>

@@ -33,7 +33,6 @@ interface Props {
   paymentMethods: SelectOption[];
   submitLabel: string;
   onSubmit: (values: SubscriptionInput) => Promise<{ id: string }>;
-  redirectTo: (id: string) => string;
   cancelHref: string;
 }
 
@@ -45,7 +44,6 @@ export function SubscriptionForm({
   paymentMethods,
   submitLabel,
   onSubmit,
-  redirectTo,
   cancelHref,
 }: Props) {
   const router = useRouter();
@@ -80,7 +78,7 @@ export function SubscriptionForm({
       };
       const { id } = await onSubmit(payload);
       toast.success("Subscription saved");
-      router.push(redirectTo(id));
+      router.push(`/app/subscriptions/${id}`);
       router.refresh();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not save the subscription");

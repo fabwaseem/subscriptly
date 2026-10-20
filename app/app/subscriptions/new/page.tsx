@@ -54,7 +54,6 @@ export default async function NewSubscriptionPage() {
             paymentMethods={paymentMethods.map((p) => ({ id: p.id, name: p.name }))}
             submitLabel="Add subscription"
             onSubmit={createSubscriptionAction}
-            redirectTo={(id) => `/app/subscriptions/${id}`}
             cancelHref="/app/subscriptions"
           />
         </CardContent>
