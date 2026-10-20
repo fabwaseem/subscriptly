@@ -41,25 +41,29 @@ export default async function SettingsPage() {
   }));
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader icon={Settings} title="Settings" description="Your profile, preferences and account controls." />
 
-      <Card>
-        <CardContent className="flex items-center gap-4 pt-5">
-          <Avatar className="size-12">
-            <AvatarFallback className="bg-accent text-accent-foreground font-semibold">
+      <Card className="overflow-hidden">
+        <CardContent className="relative flex flex-wrap items-center gap-4 pt-5">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,var(--primary)_0%,transparent_55%)] opacity-[0.07]"
+          />
+          <Avatar className="relative size-14 ring-2 ring-primary/25">
+            <AvatarFallback className="bg-primary font-display text-lg font-semibold text-primary-foreground">
               {initials(user.name)}
             </AvatarFallback>
           </Avatar>
-          <div className="min-w-0">
-            <p className="truncate text-base font-semibold">{user.name}</p>
+          <div className="relative min-w-0 flex-1">
+            <p className="truncate font-display text-lg font-semibold tracking-[-0.01em]">{user.name}</p>
             <p className="truncate text-sm text-muted-foreground">{user.email}</p>
-            {record?.createdAt && (
-              <p className="text-xs text-muted-foreground">
-                Member since {format(record.createdAt, "MMMM d, yyyy")}
-              </p>
-            )}
           </div>
+          {record?.createdAt && (
+            <span className="relative shrink-0 rounded-full border border-primary/25 bg-primary/[0.06] px-3 py-1 text-xs font-medium text-primary">
+              Member since {format(record.createdAt, "MMMM yyyy")}
+            </span>
+          )}
         </CardContent>
       </Card>
 

@@ -4,12 +4,12 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Bell, Download, Settings } from "@/components/icons";
+import { Bell, ChevronRight, Download, Settings } from "@/components/icons";
 import { toast } from "sonner";
 import { errorMessage } from "@/lib/error-messages";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { CardHeading } from "@/components/signature";
+import { CardHeading, IconTile, SectionLabel } from "@/components/signature";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
@@ -60,7 +60,7 @@ export function SettingsForm({ initial }: { initial: PreferencesInput }) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <Card>
         <CardHeader>
           <CardHeading
@@ -71,6 +71,7 @@ export function SettingsForm({ initial }: { initial: PreferencesInput }) {
         </CardHeader>
         <CardContent>
           <FieldGroup>
+            <SectionLabel>Regional & appearance</SectionLabel>
             <div className="grid gap-4 sm:grid-cols-3">
               <Field>
                 <FieldLabel>Currency</FieldLabel>
@@ -107,6 +108,7 @@ export function SettingsForm({ initial }: { initial: PreferencesInput }) {
               </Field>
             </div>
 
+            <SectionLabel>Reminders</SectionLabel>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field>
                 <FieldLabel htmlFor="renewal-days">Renewal reminder (days before charge)</FieldLabel>
@@ -132,6 +134,7 @@ export function SettingsForm({ initial }: { initial: PreferencesInput }) {
               </Field>
             </div>
 
+            <SectionLabel>Notifications</SectionLabel>
             <div className="space-y-3">
               <label className="flex items-center justify-between gap-4 rounded-xl border bg-muted/30 px-3.5 py-3 transition-colors hover:border-primary/30">
                 <span>
@@ -162,17 +165,37 @@ export function SettingsForm({ initial }: { initial: PreferencesInput }) {
         <CardHeader>
           <CardHeading
             icon={Bell}
-            title="Notification preferences"
-            description="Reminder timing is controlled above; the notifications themselves live on the notifications page."
+            title="Your alerts & data"
+            description="Reminder timing is controlled above — these shortcuts take you to the alerts themselves and to your data export."
           />
         </CardHeader>
-        <CardContent className="flex flex-wrap gap-2">
-          <Button asChild variant="outline" size="sm">
-            <Link href="/app/notifications"><Bell className="mr-1 size-4" /> Open notifications</Link>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <Link href="/app/import-export"><Download className="mr-1 size-4" /> Download my data</Link>
-          </Button>
+        <CardContent className="space-y-2.5">
+          <Link
+            href="/app/notifications"
+            className="flex items-center gap-3.5 rounded-xl border bg-background px-4 py-3 transition-colors hover:border-primary/30 hover:bg-muted/30"
+          >
+            <IconTile icon={Bell} />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-medium">Open notifications</span>
+              <span className="block text-xs text-muted-foreground">
+                Renewal reminders, trial endings and price changes.
+              </span>
+            </span>
+            <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+          </Link>
+          <Link
+            href="/app/import-export"
+            className="flex items-center gap-3.5 rounded-xl border bg-background px-4 py-3 transition-colors hover:border-primary/30 hover:bg-muted/30"
+          >
+            <IconTile icon={Download} />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-medium">Download my data</span>
+              <span className="block text-xs text-muted-foreground">
+                Export everything, or restore from a backup file.
+              </span>
+            </span>
+            <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+          </Link>
         </CardContent>
       </Card>
     </div>

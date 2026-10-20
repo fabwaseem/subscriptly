@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import { toast } from "sonner";
 import { AlertCircle, Bot, Check, Copy, Key, Plus, ShieldCheck, Trash2 } from "@/components/icons";
 import { errorMessage } from "@/lib/error-messages";
+import { cn } from "@/lib/utils";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -22,7 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { CardHeading, SectionLabel } from "@/components/signature";
+import { CardHeading, IconTile, SectionLabel } from "@/components/signature";
 import {
   createApiKeyAction,
   revokeApiKeyAction,
@@ -81,14 +82,38 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   );
 }
 
-function Snippet({ title, code }: { title: string; code: string }) {
+/** Code panels scroll with a thin, tinted scrollbar — never the raw OS bar. */
+const CODE_SCROLL_CLASS =
+  "overflow-x-auto [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-foreground/20 [&::-webkit-scrollbar-track]:bg-transparent [scrollbar-width:thin] [scrollbar-color:color-mix(in_srgb,var(--foreground)_20%,transparent)_transparent]";
+
+type ClientTab = "claude" | "cursor" | "chatgpt";
+
+const CLIENT_TABS: { id: ClientTab; label: string; panelTitle: string }[] = [
+  { id: "claude", label: "Claude Code", panelTitle: "Claude Code — terminal" },
+  { id: "cursor", label: "Cursor", panelTitle: "Cursor — ~/.cursor/mcp.json" },
+  { id: "chatgpt", label: "ChatGPT", panelTitle: "ChatGPT — GPT Actions" },
+];
+
+function EndpointCard({
+  label,
+  value,
+  copyLabel,
+}: {
+  label: string;
+  value: string;
+  copyLabel: string;
+}) {
   return (
-    <div className="overflow-hidden rounded-xl border bg-muted/40">
-      <div className="flex items-center justify-between gap-2 border-b px-3 py-2">
-        <p className="text-xs font-medium text-muted-foreground">{title}</p>
-        <CopyButton text={code} label={`Copy ${title}`} />
+    <div className="min-w-0 rounded-xl border bg-background p-3.5">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+          {label}
+        </p>
+        <CopyButton text={value} label={copyLabel} />
       </div>
-      <pre className="overflow-x-auto p-3 font-mono text-xs leading-relaxed">{code}</pre>
+      <p className="mt-2 truncate font-mono text-xs" title={value}>
+        {value}
+      </p>
     </div>
   );
 }
@@ -108,6 +133,7 @@ export function ApiKeysSection({
   const [name, setName] = useState("");
   const [revealed, setRevealed] = useState<CreatedApiKey | null>(null);
   const [revoking, setRevoking] = useState<ApiKeyItem | null>(null);
+  const [clientTab, setClientTab] = useState<ClientTab>("claude");
 
   const claudeSnippet = `claude mcp add --transport http subscriptly ${mcpUrl} --header "Authorization: Bearer subk_YOUR_KEY"`;
   const cursorSnippet = `{
@@ -120,6 +146,13 @@ export function ApiKeysSection({
 }`;
   const chatGptSnippet = `OpenAPI schema URL: ${openApiUrl}
 Authentication: API key — paste your subk_… key when ChatGPT asks.`;
+
+  const snippets: Record<ClientTab, string> = {
+    claude: claudeSnippet,
+    cursor: cursorSnippet,
+    chatgpt: chatGptSnippet,
+  };
+  const activeTab = CLIENT_TABS.find((t) => t.id === clientTab) ?? CLIENT_TABS[0];
 
   function create() {
     const trimmed = name.trim();
@@ -180,51 +213,80 @@ Authentication: API key — paste your subk_… key when ChatGPT asks.`;
           description="Connect your own AI agent (Claude, ChatGPT, Cursor…) and let it manage subscriptions for you. Every change it makes shows up in your activity log with the key's name."
         />
       </CardHeader>
-      <CardContent className="space-y-6">
+      <CardContent className="space-y-7">
+        {/* -- Connect -------------------------------------------------- */}
         <div className="space-y-3">
           <SectionLabel>Connect an agent</SectionLabel>
-          <div className="space-y-2 text-sm">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="w-28 shrink-0 text-muted-foreground">MCP endpoint</span>
-              <code className="min-w-0 flex-1 truncate rounded-md bg-muted px-2 py-1 font-mono text-xs">
-                {mcpUrl}
-              </code>
-              <CopyButton text={mcpUrl} label="Copy MCP endpoint URL" />
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="w-28 shrink-0 text-muted-foreground">OpenAPI (ChatGPT)</span>
-              <code className="min-w-0 flex-1 truncate rounded-md bg-muted px-2 py-1 font-mono text-xs">
-                {openApiUrl}
-              </code>
-              <CopyButton text={openApiUrl} label="Copy OpenAPI schema URL" />
-            </div>
-            <p className="text-muted-foreground">
-              Full setup walkthroughs per client live on the{" "}
-              <Link href="/agents" className="font-medium text-primary underline-offset-4 hover:underline">
-                AI agents guide
-              </Link>
-              .
-            </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <EndpointCard label="MCP endpoint" value={mcpUrl} copyLabel="Copy MCP endpoint URL" />
+            <EndpointCard
+              label="OpenAPI (ChatGPT)"
+              value={openApiUrl}
+              copyLabel="Copy OpenAPI schema URL"
+            />
           </div>
-          <div className="grid gap-3 lg:grid-cols-3">
-            <Snippet title="Claude Code — terminal" code={claudeSnippet} />
-            <Snippet title="Cursor — ~/.cursor/mcp.json" code={cursorSnippet} />
-            <Snippet title="ChatGPT — GPT Actions" code={chatGptSnippet} />
+          <p className="text-sm text-muted-foreground">
+            Full setup walkthroughs per client live on the{" "}
+            <Link href="/agents" className="font-medium text-primary underline-offset-4 hover:underline">
+              AI agents guide
+            </Link>
+            .
+          </p>
+
+          {/* Segmented per-client setup: one snippet at a time. */}
+          <div
+            role="tablist"
+            aria-label="Client setup"
+            className="inline-flex max-w-full flex-wrap gap-1 rounded-full bg-muted p-1"
+          >
+            {CLIENT_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                role="tab"
+                aria-selected={clientTab === tab.id}
+                onClick={() => setClientTab(tab.id)}
+                className={cn(
+                  "rounded-full px-3.5 py-1.5 text-[13px] transition-colors",
+                  clientTab === tab.id
+                    ? "bg-background font-medium text-foreground shadow-card"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <div className="min-w-0 overflow-hidden rounded-xl border bg-muted/40">
+            <div className="flex items-center justify-between gap-2 border-b px-3.5 py-2">
+              <p className="truncate text-xs font-medium text-muted-foreground">
+                {activeTab.panelTitle}
+              </p>
+              <CopyButton text={snippets[clientTab]} label={`Copy ${activeTab.panelTitle}`} />
+            </div>
+            <pre className={cn(CODE_SCROLL_CLASS, "p-3.5 font-mono text-xs leading-relaxed")}>
+              {snippets[clientTab]}
+            </pre>
           </div>
         </div>
 
+        {/* -- Keys ----------------------------------------------------- */}
         <div className="space-y-3">
           <SectionLabel>Your keys</SectionLabel>
 
           {revealed && (
-            <div className="space-y-2 rounded-xl border border-warning/40 bg-warning-soft p-4">
+            <div className="space-y-2.5 rounded-xl border border-warning/40 bg-warning-soft p-4">
               <p className="flex items-start gap-2 text-sm font-medium">
                 <AlertCircle className="mt-0.5 size-4 shrink-0" />
                 Copy your new key now — for your security it is shown only once and can never be
                 recovered. Anyone with this key can manage your subscriptions.
               </p>
               <div className="flex flex-wrap items-center gap-2">
-                <code className="min-w-0 flex-1 overflow-x-auto rounded-md bg-background px-2 py-1.5 font-mono text-xs whitespace-nowrap">
+                <code
+                  className={cn(
+                    CODE_SCROLL_CLASS,
+                    "min-w-0 flex-1 rounded-md bg-background px-2.5 py-2 font-mono text-xs whitespace-nowrap",
+                  )}
+                >
                   {revealed.fullKey}
                 </code>
                 <CopyButton text={revealed.fullKey} label="Copy the new API key" />
@@ -235,35 +297,53 @@ Authentication: API key — paste your subk_… key when ChatGPT asks.`;
             </div>
           )}
 
-          <div className="flex flex-wrap items-end gap-2">
-            <Field className="min-w-52 flex-1">
-              <FieldLabel htmlFor="api-key-name">Key name</FieldLabel>
-              <Input
-                id="api-key-name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. My Claude agent"
-                maxLength={60}
-              />
-            </Field>
-            <Button type="button" onClick={create} disabled={pending}>
-              <Plus className="mr-1 size-4" /> Create key
-            </Button>
+          <div className="rounded-xl border bg-muted/30 p-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+              <Field className="min-w-0 flex-1">
+                <FieldLabel htmlFor="api-key-name">Key name</FieldLabel>
+                <Input
+                  id="api-key-name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. My Claude agent"
+                  maxLength={60}
+                />
+              </Field>
+              <Button type="button" onClick={create} disabled={pending} className="shrink-0">
+                <Plus className="mr-1 size-4" /> Create key
+              </Button>
+            </div>
+            <p className="mt-2.5 text-xs text-muted-foreground">
+              Name it after the agent or device that will use it — you can revoke it any time.
+            </p>
           </div>
 
           {keys.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              No keys yet. Create one, give it to your agent, and it can start adding subscriptions
-              for you.
-            </p>
+            <div className="rounded-xl border border-dashed border-border bg-card/60 px-6 py-7 text-center">
+              <IconTile icon={Key} size="lg" className="mx-auto" />
+              <p className="mt-3 font-display text-[15px] font-semibold">No API keys yet</p>
+              <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                Create one above, give it to your agent, and it can start adding subscriptions and
+                one-time payments for you.
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="mt-4"
+                onClick={() => document.getElementById("api-key-name")?.focus()}
+              >
+                <Plus className="mr-1 size-4" /> Create your first key
+              </Button>
+            </div>
           ) : (
-            <ul className="divide-y rounded-xl border">
+            <ul className="divide-y divide-border overflow-hidden rounded-xl border">
               {keys.map((key) => (
-                <li key={key.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
-                  <Key className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <li key={key.id} className="flex flex-wrap items-center gap-3 px-4 py-3.5">
+                  <IconTile icon={Key} tone="muted" />
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
-                      {key.name}
+                      <span className="truncate">{key.name}</span>
                       {key.revokedAt ? (
                         <Badge variant="secondary">Revoked</Badge>
                       ) : (
@@ -271,10 +351,12 @@ Authentication: API key — paste your subk_… key when ChatGPT asks.`;
                           Active
                         </Badge>
                       )}
+                      <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                        {key.keyPrefix}
+                      </span>
                     </p>
                     <p className="mt-0.5 text-xs text-muted-foreground">
-                      <span className="font-mono">{key.keyPrefix}</span> · created{" "}
-                      {format(new Date(key.createdAt), "MMM d, yyyy")} · last used{" "}
+                      Created {format(new Date(key.createdAt), "MMM d, yyyy")} · last used{" "}
                       {key.lastUsedAt
                         ? format(new Date(key.lastUsedAt), "MMM d, yyyy, h:mm a")
                         : "never"}
@@ -297,12 +379,17 @@ Authentication: API key — paste your subk_… key when ChatGPT asks.`;
             </ul>
           )}
 
-          <p className="flex items-start gap-2 text-xs text-muted-foreground">
-            <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
-            A key can only ever see and change your own account&apos;s data. Revoking a key cuts
-            its access instantly. Agent actions are recorded in your activity log with the
-            key&apos;s name, so you can always see who changed what.
-          </p>
+          <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/[0.04] px-4 py-3.5">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <ShieldCheck className="size-4.5" aria-hidden />
+            </span>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <span className="font-medium text-foreground">Keys are scoped to your account.</span>{" "}
+              A key can only ever see and change your own account&apos;s data. Revoking a key cuts
+              its access instantly, and agent actions are recorded in your activity log with the
+              key&apos;s name, so you can always see who changed what.
+            </p>
+          </div>
         </div>
       </CardContent>
 
