@@ -17,7 +17,8 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { CardHeading } from "@/components/signature";
 import { signOut } from "@/lib/auth-client";
 import { deleteAccountAction } from "@/app/app/settings/actions";
 
@@ -41,16 +42,14 @@ export function DangerZone() {
   }
 
   return (
-    <Card className="border-destructive/40">
+    <Card className="border-destructive/40 bg-destructive/[0.02]">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-destructive">
-          <TriangleAlert className="size-4" /> Danger zone
-        </CardTitle>
-        <CardDescription>
-          Deleting your account permanently removes your subscriptions, categories, payment methods,
-          charges, notifications and settings. This cannot be undone — download a backup first if you
-          might need the data.
-        </CardDescription>
+        <CardHeading
+          icon={TriangleAlert}
+          tone="destructive"
+          title={<span className="text-destructive">Danger zone</span>}
+          description="Deleting your account permanently removes your subscriptions, categories, payment methods, charges, notifications and settings. This cannot be undone — download a backup first if you might need the data."
+        />
       </CardHeader>
       <CardContent>
         <AlertDialog open={open} onOpenChange={setOpen}>

@@ -151,13 +151,19 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
 
       {unread.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Unread</h2>
+          <div className="flex items-center gap-2.5">
+            <h2 className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">Unread</h2>
+            <span aria-hidden="true" className="h-px flex-1 bg-border" />
+          </div>
           {unread.map(renderItem)}
         </section>
       )}
       {read.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Read</h2>
+          <div className="flex items-center gap-2.5">
+            <h2 className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">Read</h2>
+            <span aria-hidden="true" className="h-px flex-1 bg-border" />
+          </div>
           {read.map(renderItem)}
         </section>
       )}

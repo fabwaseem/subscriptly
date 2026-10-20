@@ -1,8 +1,9 @@
 import { format } from "date-fns";
-import { ArrowUpDown } from "@/components/icons";
+import { ArrowUpDown, Clock, Download, Upload } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
+import { CardHeading, IconTile } from "@/components/signature";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { CsvImportWizard } from "@/components/import-export/csv-import-wizard";
 import { ExportPanel } from "@/components/import-export/export-panel";
 import { JsonRestore } from "@/components/import-export/json-restore";
@@ -24,12 +25,16 @@ export default async function ImportExportPage() {
       />
 
       <section className="space-y-3">
-        <h2 className="font-display text-lg font-semibold tracking-[-0.01em]">Export</h2>
+        <h2 className="flex items-center gap-3 font-display text-lg font-semibold tracking-[-0.01em]">
+          <IconTile icon={Download} size="sm" /> Export
+        </h2>
         <ExportPanel />
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-display text-lg font-semibold tracking-[-0.01em]">Import</h2>
+        <h2 className="flex items-center gap-3 font-display text-lg font-semibold tracking-[-0.01em]">
+          <IconTile icon={Upload} size="sm" /> Import
+        </h2>
         <CsvImportWizard />
         <JsonRestore />
       </section>
@@ -37,7 +42,7 @@ export default async function ImportExportPage() {
       {jobs.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Recent imports</CardTitle>
+            <CardHeading icon={Clock} title="Recent imports" />
           </CardHeader>
           <CardContent>
             <ul className="divide-y">

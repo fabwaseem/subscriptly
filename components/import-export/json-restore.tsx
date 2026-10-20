@@ -6,7 +6,8 @@ import { FileJson, Upload } from "@/components/icons";
 import { toast } from "sonner";
 import { errorMessage } from "@/lib/error-messages";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { CardHeading } from "@/components/signature";
 import { Textarea } from "@/components/ui/textarea";
 import { restoreJsonBackupAction } from "@/app/app/import-export/actions";
 
@@ -44,14 +45,11 @@ export function JsonRestore() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <FileJson className="size-4" /> Restore from JSON backup
-        </CardTitle>
-        <CardDescription>
-          Paste or upload a Subscriptly backup. Categories and payment methods are reused by name
-          when they already exist, and subscriptions that already exist (same name + amount) are skipped.
-          Everything is restored under your account.
-        </CardDescription>
+        <CardHeading
+          icon={FileJson}
+          title="Restore from JSON backup"
+          description="Paste or upload a Subscriptly backup. Categories and payment methods are reused by name when they already exist, and subscriptions that already exist (same name + amount) are skipped. Everything is restored under your account."
+        />
       </CardHeader>
       <CardContent className="space-y-3">
         <Textarea

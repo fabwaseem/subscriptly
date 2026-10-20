@@ -7,7 +7,9 @@ import { toast } from "sonner";
 import { errorMessage } from "@/lib/error-messages";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { CardHeading } from "@/components/signature";
+import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import {
@@ -114,10 +116,19 @@ export function CsvImportWizard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Import subscriptions from CSV</CardTitle>
-        <CardDescription>
-          Step {step} of 3 — {step === 1 ? "paste or upload your CSV" : step === 2 ? "match columns to fields" : "review the preview, then confirm"}. Rows are validated before anything is saved, and imports are always recorded under your account.
-        </CardDescription>
+        <CardHeading
+          icon={Upload}
+          title="Import subscriptions from CSV"
+          description={`Step ${step} of 3 — ${step === 1 ? "paste or upload your CSV" : step === 2 ? "match columns to fields" : "review the preview, then confirm"}. Rows are validated before anything is saved, and imports are always recorded under your account.`}
+        />
+        <div className="flex gap-1.5 pt-1" aria-hidden="true">
+          {[1, 2, 3].map((n) => (
+            <span
+              key={n}
+              className={cn("h-1 flex-1 rounded-full transition-colors", n <= step ? "bg-primary" : "bg-muted")}
+            />
+          ))}
+        </div>
       </CardHeader>
       <CardContent className="space-y-4">
         {done ? (

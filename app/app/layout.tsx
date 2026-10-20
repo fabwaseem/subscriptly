@@ -27,7 +27,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <AppSidebar user={{ name: user.name, email: user.email }} unreadCount={unreadCount} />
       <SidebarInset>
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-border bg-background/85 px-4 backdrop-blur md:px-6">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-border bg-background/80 px-4 shadow-[0_1px_16px_-8px_rgb(22_21_15/0.18)] backdrop-blur-md md:px-6">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="mr-1 h-5" />
           <Link href="/app" className="flex items-center gap-2 md:hidden" aria-label="Subscriptly home">

@@ -5,7 +5,8 @@ import { Download, FileJson, FileSpreadsheet } from "@/components/icons";
 import { toast } from "sonner";
 import { errorMessage } from "@/lib/error-messages";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { CardHeading } from "@/components/signature";
 import {
   exportCsvDownloadAction,
   exportJsonBackupAction,
@@ -40,13 +41,11 @@ export function ExportPanel() {
     <div className="grid gap-4 md:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <FileSpreadsheet className="size-4" /> CSV export
-          </CardTitle>
-          <CardDescription>
-            All subscriptions as a spreadsheet-friendly CSV: name, amount, currency, billing
-            schedule, status, category, payment method, tags and notes.
-          </CardDescription>
+          <CardHeading
+            icon={FileSpreadsheet}
+            title="CSV export"
+            description="All subscriptions as a spreadsheet-friendly CSV: name, amount, currency, billing schedule, status, category, payment method, tags and notes."
+          />
         </CardHeader>
         <CardContent>
           <Button
@@ -59,13 +58,11 @@ export function ExportPanel() {
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <FileJson className="size-4" /> JSON backup
-          </CardTitle>
-          <CardDescription>
-            Full backup — subscriptions, categories, payment methods, charges and price history —
-            in one JSON file you can restore later on this page.
-          </CardDescription>
+          <CardHeading
+            icon={FileJson}
+            title="JSON backup"
+            description="Full backup — subscriptions, categories, payment methods, charges and price history — in one JSON file you can restore later on this page."
+          />
         </CardHeader>
         <CardContent>
           <Button

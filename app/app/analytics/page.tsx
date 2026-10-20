@@ -4,6 +4,8 @@ import {
   ArrowUpRight,
   BarChart3,
   ChartLine,
+  ChartPie,
+  Globe,
   ReceiptText,
   TrendingUp,
   Wallet,
@@ -16,7 +18,8 @@ import { PageHeader } from "@/components/page-header";
 import { ProviderChip } from "@/components/provider-chip";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardHeading } from "@/components/signature";
 import {
   Table,
   TableBody,
@@ -343,10 +346,11 @@ export default async function AnalyticsPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Actual charges — last 12 months</CardTitle>
-            <CardDescription>
-              Recorded charges in {currency}, grouped by month. These are actuals, not estimates.
-            </CardDescription>
+            <CardHeading
+              icon={ChartLine}
+              title="Actual charges — last 12 months"
+              description={`Recorded charges in ${currency}, grouped by month. These are actuals, not estimates.`}
+            />
           </CardHeader>
           <CardContent>
             {actualsTotal12 === 0 ? (
@@ -361,10 +365,11 @@ export default async function AnalyticsPage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Subscription growth</CardTitle>
-            <CardDescription>
-              New subscriptions added per month, and the running total tracked (including archived).
-            </CardDescription>
+            <CardHeading
+              icon={TrendingUp}
+              title="Subscription growth"
+              description="New subscriptions added per month, and the running total tracked (including archived)."
+            />
           </CardHeader>
           <CardContent>
             <GrowthChart data={growthData} />
@@ -374,10 +379,11 @@ export default async function AnalyticsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Spend by category</CardTitle>
-          <CardDescription>
-            Normalized monthly/yearly estimates for live subscriptions in {currency}.
-          </CardDescription>
+          <CardHeading
+            icon={ChartPie}
+            title="Spend by category"
+            description={`Normalized monthly/yearly estimates for live subscriptions in ${currency}.`}
+          />
         </CardHeader>
         <CardContent>
           {categoryRows.length === 0 ? (
@@ -418,11 +424,11 @@ export default async function AnalyticsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Cost per subscription</CardTitle>
-          <CardDescription>
-            Live subscriptions in {currency}, normalized across billing intervals. Click a column to
-            sort; yearly cost is the default.
-          </CardDescription>
+          <CardHeading
+            icon={ReceiptText}
+            title="Cost per subscription"
+            description={`Live subscriptions in ${currency}, normalized across billing intervals. Click a column to sort; yearly cost is the default.`}
+          />
         </CardHeader>
         <CardContent>
           <YearlyCostTable rows={yearlyRows} />
@@ -431,13 +437,12 @@ export default async function AnalyticsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="size-4 text-destructive" /> Price increases
-          </CardTitle>
-          <CardDescription>
-            Subscriptions whose latest recorded price is higher than their first. Amounts are per
-            billing period, each in the subscription&apos;s own currency.
-          </CardDescription>
+          <CardHeading
+            icon={TrendingUp}
+            tone="destructive"
+            title="Price increases"
+            description="Subscriptions whose latest recorded price is higher than their first. Amounts are per billing period, each in the subscription's own currency."
+          />
         </CardHeader>
         <CardContent>
           {priceIncreases.length === 0 ? (
@@ -479,10 +484,11 @@ export default async function AnalyticsPage() {
       {otherCurrencies.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Other currencies</CardTitle>
-            <CardDescription>
-              Tracked separately — never summed into the {currency} figures above.
-            </CardDescription>
+            <CardHeading
+              icon={Globe}
+              title="Other currencies"
+              description={`Tracked separately — never summed into the ${currency} figures above.`}
+            />
           </CardHeader>
           <CardContent>
             <ul className="divide-y">

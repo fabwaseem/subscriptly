@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarClock, Layers, PiggyBank, Tag, TrendingDown } from "@/components/icons";
 import { AnimatedMoney } from "@/components/motion-primitives";
 import { Badge } from "@/components/ui/badge";
+import { IconTile } from "@/components/signature";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { SavingsInsight, SavingsKind } from "@/lib/services/savings";
@@ -66,11 +67,14 @@ export function InsightCard({
   return (
     <Card>
       <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-3">
-          <CardTitle className="text-base leading-snug">{insight.title}</CardTitle>
-          <Badge variant={sev.variant} className={cn("shrink-0", sev.className)}>
-            {sev.label}
-          </Badge>
+        <div className="flex items-start gap-3">
+          <IconTile icon={KIND_META[insight.kind].icon} size="sm" className="mt-0.5" />
+          <div className="flex min-w-0 flex-1 items-start justify-between gap-3">
+            <CardTitle className="text-base leading-snug">{insight.title}</CardTitle>
+            <Badge variant={sev.variant} className={cn("shrink-0", sev.className)}>
+              {sev.label}
+            </Badge>
+          </div>
         </div>
         <CardDescription className="flex items-baseline gap-1.5">
           <span className="font-display text-xl font-semibold tracking-[-0.01em] text-foreground tabular-nums">

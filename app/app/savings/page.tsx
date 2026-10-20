@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CheckCircle, PiggyBank } from "@/components/icons";
 import { AnimatedCount, AnimatedMoney, Float } from "@/components/motion-primitives";
 import { PageHeader } from "@/components/page-header";
+import { IconTile } from "@/components/signature";
 import { InsightCard, KIND_META } from "@/components/savings/insight-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -113,7 +114,10 @@ export default async function SavingsPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Card className="border-primary/25 bg-primary/[0.05]">
               <CardContent className="pt-1">
-                <p className="text-xs font-medium text-muted-foreground">Potential monthly saving</p>
+                <div className="flex items-start justify-between gap-2">
+                  <p className="pt-1.5 text-xs font-medium text-muted-foreground">Potential monthly saving</p>
+                  <IconTile icon={PiggyBank} size="sm" />
+                </div>
                 {totals.map(([currencyCode, total]) => (
                   <p
                     key={currencyCode}
@@ -137,9 +141,10 @@ export default async function SavingsPage() {
             {grouped.map(({ kind, meta, items }) => (
               <Card key={kind}>
                 <CardContent className="pt-1">
-                  <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                    <meta.icon className="size-3.5" /> {meta.title}
-                  </p>
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="pt-1.5 text-xs font-medium text-muted-foreground">{meta.title}</p>
+                    <IconTile icon={meta.icon} size="sm" />
+                  </div>
                   <p className="mt-1 font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
                     <AnimatedCount value={items.length} />
                   </p>
@@ -164,8 +169,8 @@ export default async function SavingsPage() {
           {grouped.map(({ kind, meta, items }) => (
             <section key={kind} aria-label={meta.title} className="space-y-3">
               <div>
-                <h2 className="flex items-center gap-2 font-display text-xl font-semibold tracking-[-0.01em]">
-                  <meta.icon className="size-5 text-primary" />
+                <h2 className="flex items-center gap-3 font-display text-xl font-semibold tracking-[-0.01em]">
+                  <IconTile icon={meta.icon} size="sm" />
                   {meta.title}
                   <span className="text-sm font-normal text-muted-foreground">
                     {items.length} insight{items.length === 1 ? "" : "s"}

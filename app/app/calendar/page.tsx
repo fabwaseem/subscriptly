@@ -320,8 +320,8 @@ export default async function CalendarPage({
             className={cn(
               "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
               statusFilter === f.value
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-card hover:bg-muted",
+                ? "border-primary bg-primary text-primary-foreground shadow-xs"
+                : "border-border bg-card hover:border-primary/40 hover:bg-accent/60",
             )}
           >
             {f.label}
@@ -333,8 +333,8 @@ export default async function CalendarPage({
           className={cn(
             "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
             categoryFilter === null
-              ? "border-foreground bg-foreground text-background"
-              : "border-border bg-card hover:bg-muted",
+              ? "border-primary bg-primary text-primary-foreground shadow-xs"
+              : "border-border bg-card hover:border-primary/40 hover:bg-accent/60",
           )}
         >
           All categories
@@ -346,8 +346,8 @@ export default async function CalendarPage({
             className={cn(
               "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
               categoryFilter === id
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-card hover:bg-muted",
+                ? "border-primary bg-primary text-primary-foreground shadow-xs"
+                : "border-border bg-card hover:border-primary/40 hover:bg-accent/60",
             )}
           >
             {name}
@@ -359,8 +359,8 @@ export default async function CalendarPage({
             className={cn(
               "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
               categoryFilter === "none"
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-card hover:bg-muted",
+                ? "border-primary bg-primary text-primary-foreground shadow-xs"
+                : "border-border bg-card hover:border-primary/40 hover:bg-accent/60",
             )}
           >
             Uncategorized

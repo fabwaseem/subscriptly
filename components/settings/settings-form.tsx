@@ -4,11 +4,12 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Bell, Download } from "@/components/icons";
+import { Bell, Download, Settings } from "@/components/icons";
 import { toast } from "sonner";
 import { errorMessage } from "@/lib/error-messages";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { CardHeading } from "@/components/signature";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
@@ -62,8 +63,11 @@ export function SettingsForm({ initial }: { initial: PreferencesInput }) {
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle>Preferences</CardTitle>
-          <CardDescription>Currency, timezone, appearance and reminder timing.</CardDescription>
+          <CardHeading
+            icon={Settings}
+            title="Preferences"
+            description="Currency, timezone, appearance and reminder timing."
+          />
         </CardHeader>
         <CardContent>
           <FieldGroup>
@@ -129,14 +133,14 @@ export function SettingsForm({ initial }: { initial: PreferencesInput }) {
             </div>
 
             <div className="space-y-3">
-              <label className="flex items-center justify-between gap-4 rounded-lg border px-3 py-2.5">
+              <label className="flex items-center justify-between gap-4 rounded-xl border bg-muted/30 px-3.5 py-3 transition-colors hover:border-primary/30">
                 <span>
                   <span className="block text-sm font-medium">Weekly summary</span>
                   <span className="block text-xs text-muted-foreground">Include a weekly digest in your in-app notifications.</span>
                 </span>
                 <Switch checked={weeklySummaryEnabled} onCheckedChange={setWeeklySummaryEnabled} />
               </label>
-              <label className="flex items-center justify-between gap-4 rounded-lg border px-3 py-2.5">
+              <label className="flex items-center justify-between gap-4 rounded-xl border bg-muted/30 px-3.5 py-3 transition-colors hover:border-primary/30">
                 <span>
                   <span className="block text-sm font-medium">Email notifications</span>
                   <span className="block text-xs text-muted-foreground">Allow reminder emails when email delivery is configured. In-app notifications are always on.</span>
@@ -156,10 +160,11 @@ export function SettingsForm({ initial }: { initial: PreferencesInput }) {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Bell className="size-4" /> Notification preferences</CardTitle>
-          <CardDescription>
-            Reminder timing is controlled above; the notifications themselves live on the notifications page.
-          </CardDescription>
+          <CardHeading
+            icon={Bell}
+            title="Notification preferences"
+            description="Reminder timing is controlled above; the notifications themselves live on the notifications page."
+          />
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
           <Button asChild variant="outline" size="sm">

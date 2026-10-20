@@ -17,7 +17,7 @@ function EventRow({ event }: { event: CalendarEventItem }) {
   return (
     <Link
       href={`/app/subscriptions/${event.subscriptionId}`}
-      className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-muted/60"
+      className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-accent/70"
     >
       <ProviderChip name={event.provider ?? event.name} size="sm" />
       <span className="min-w-0 flex-1">
@@ -56,14 +56,17 @@ export function CalendarAgenda({
   return (
     <div className="space-y-6">
       <section aria-label="Selected day">
-        <h2 className="text-sm font-semibold tracking-tight">
-          {selectedLabel}
-          <span className="ml-2 font-normal text-muted-foreground">
+        <div className="flex items-center gap-2.5">
+          <h2 className="text-[11px] font-semibold tracking-[0.14em] whitespace-nowrap text-muted-foreground uppercase">
+            {selectedLabel}
+          </h2>
+          <span className="text-xs whitespace-nowrap text-muted-foreground">
             {selectedEvents.length === 0
               ? "nothing scheduled"
               : `${selectedEvents.length} event${selectedEvents.length === 1 ? "" : "s"}`}
           </span>
-        </h2>
+          <span aria-hidden="true" className="h-px flex-1 bg-border" />
+        </div>
         <div className="mt-2 divide-y divide-border/60">
           {selectedIsEmpty ? (
             <p className="py-4 text-sm text-muted-foreground">
@@ -78,7 +81,12 @@ export function CalendarAgenda({
       </section>
 
       <section aria-label="Month overview">
-        <h2 className="text-sm font-semibold tracking-tight">This month</h2>
+        <div className="flex items-center gap-2.5">
+          <h2 className="text-[11px] font-semibold tracking-[0.14em] whitespace-nowrap text-muted-foreground uppercase">
+            This month
+          </h2>
+          <span aria-hidden="true" className="h-px flex-1 bg-border" />
+        </div>
         {monthAgenda.length === 0 ? (
           <p className="py-4 text-sm text-muted-foreground">No scheduled charges this month.</p>
         ) : (
@@ -86,7 +94,7 @@ export function CalendarAgenda({
             {monthAgenda.map((entry) => (
               <li key={entry.dayKey}>
                 <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                  <CalendarDays className="size-3.5" />
+                  <CalendarDays className="size-3.5 text-primary" />
                   {entry.dayLabel}
                 </p>
                 <div className="mt-1 divide-y divide-border/60">
