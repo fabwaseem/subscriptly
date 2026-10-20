@@ -44,8 +44,9 @@
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
   --color-warning-border: var(--warning-border);
-  --shadow-card: 0 1px 2px rgb(20 20 16 / 0.04);
-  --shadow-raised: 0 1px 2px rgb(20 20 16 / 0.04), 0 8px 24px rgb(20 20 16 / 0.06);
+  --shadow-card: var(--elev-card);
+  --shadow-raised: var(--elev-raised);
+  --shadow-pop: var(--elev-pop);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -85,6 +86,15 @@
   --chart-4: #a3532f;
   --chart-5: #4c6444;
   --radius: 0.5625rem;
+  /* Layered elevation: soft ambient drop + a 1px top light line, so surfaces
+     read as printed ledger cards rather than flat gray boxes. */
+  --elev-card:
+    0 1px 2px rgb(22 21 15 / 0.05), 0 10px 30px -14px rgb(22 21 15 / 0.16),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.6);
+  --elev-raised:
+    0 1px 2px rgb(22 21 15 / 0.05), 0 20px 44px -16px rgb(22 21 15 / 0.22),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.6);
+  --elev-pop: 0 2px 4px rgb(22 21 15 / 0.06), 0 28px 64px -16px rgb(22 21 15 / 0.3);
   --sidebar: #f4f1e9;
   --sidebar-foreground: #16150f;
   --sidebar-primary: #0c7a43;
@@ -124,6 +134,13 @@
   --chart-3: #8f8b7e;
   --chart-4: #c77b52;
   --chart-5: #8fa98a;
+  --elev-card:
+    0 1px 2px rgb(0 0 0 / 0.35), 0 12px 30px -14px rgb(0 0 0 / 0.55),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.05);
+  --elev-raised:
+    0 1px 2px rgb(0 0 0 / 0.4), 0 22px 48px -16px rgb(0 0 0 / 0.65),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.06);
+  --elev-pop: 0 2px 6px rgb(0 0 0 / 0.45), 0 30px 70px -16px rgb(0 0 0 / 0.7);
   --sidebar: #161510;
   --sidebar-foreground: #f2f0e9;
   --sidebar-primary: #3dbe7c;
