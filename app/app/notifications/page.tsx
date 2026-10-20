@@ -13,7 +13,7 @@ export default async function NotificationsPage() {
   const rows = await notifications.listNotifications(user.id);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
+    <div className="space-y-5">
       <PageHeader
         icon={Bell}
         title="Notifications"

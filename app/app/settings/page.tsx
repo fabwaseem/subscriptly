@@ -41,7 +41,7 @@ export default async function SettingsPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
+    <div className="space-y-5">
       <PageHeader icon={Settings} title="Settings" description="Your profile, preferences and account controls." />
 
       <Card>

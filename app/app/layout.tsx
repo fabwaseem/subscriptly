@@ -59,6 +59,12 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
             <ThemeToggle />
           </div>
         </header>
+        {/*
+          THE app-wide content width lives here and only here: every page in
+          /app renders inside this container (max-w-[1440px], same padding
+          rhythm as the overview). Pages must not add their own max-w caps —
+          that's what made widths drift apart before the 2026-10-20 unify.
+        */}
         <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 pb-24 md:px-6 md:pt-8 md:pb-10 lg:px-10">
           {children}
         </main>
