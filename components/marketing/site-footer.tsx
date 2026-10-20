@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Wallet } from "@/components/icons";
+import { BrandLockup } from "@/components/brand-mark";
 import { Separator } from "@/components/ui/separator";
 
 const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
@@ -31,16 +31,11 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-muted/30">
-      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="border-t border-border bg-muted/40">
+      <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <Wallet className="size-4" />
-              </span>
-              <span className="text-[17px] font-semibold tracking-tight">Subscriptly</span>
-            </Link>
+            <BrandLockup />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Every subscription, under control. Renewal reminders, clear analytics, and honest
               savings suggestions — without connecting your bank.
@@ -51,7 +46,7 @@ export function SiteFooter() {
           </div>
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="text-sm font-semibold">{col.title}</h3>
+              <h3 className="font-display text-sm font-semibold tracking-[-0.01em]">{col.title}</h3>
               <ul className="mt-3 space-y-2.5">
                 {col.links.map((link) => (
                   <li key={link.href + link.label}>

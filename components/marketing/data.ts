@@ -178,12 +178,12 @@ export const PRICING_PLANS: PricingPlan[] = [
 ];
 
 export const COMPANIES_STRIP = [
-  "Northwind",
-  "Helio Labs",
-  "Framecast",
-  "Loopwork",
-  "Atelier Co",
-  "Meridian",
-  "Petal & Post",
-  "Stackline",
+  "Netflix",
+  "Spotify",
+  "GitHub",
+  "ChatGPT",
+  "Notion",
+  "Figma",
+  "Vercel",
+  "iCloud+",
 ];

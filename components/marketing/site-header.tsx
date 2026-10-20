@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Wallet } from "@/components/icons";
+import { BrandLockup } from "@/components/brand-mark";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -11,20 +11,19 @@ const NAV = [
 
 export function SiteHeader({ isAuthenticated = false }: { isAuthenticated?: boolean }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Subscriptly home">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Wallet className="size-4" />
-          </span>
-          <span className="text-[17px] font-semibold tracking-tight">Subscriptly</span>
-        </Link>
+        <BrandLockup />
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
           {NAV.map((item) => (
-            <Button key={item.href} variant="ghost" size="sm" asChild>
-              <Link href={item.href}>{item.label}</Link>
-            </Button>
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {item.label}
+            </Link>
           ))}
         </nav>
 
@@ -52,11 +51,15 @@ export function SiteHeader({ isAuthenticated = false }: { isAuthenticated?: bool
         </div>
       </div>
       {/* Mobile nav — simple second row, no JS needed */}
-      <nav className="flex items-center gap-1 border-t border-border/60 px-4 py-1.5 md:hidden" aria-label="Mobile">
+      <nav className="flex items-center gap-5 border-t border-border/70 px-4 py-2 md:hidden" aria-label="Mobile">
         {NAV.map((item) => (
-          <Button key={item.href} variant="ghost" size="sm" asChild>
-            <Link href={item.href}>{item.label}</Link>
-          </Button>
+          <Link
+            key={item.href}
+            href={item.href}
+            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {item.label}
+          </Link>
         ))}
       </nav>
     </header>

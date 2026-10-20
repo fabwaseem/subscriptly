@@ -8,16 +8,21 @@ export function FeatureGrid({ limit }: { limit?: number }) {
       {items.map((feature) => {
         const Icon = feature.icon;
         return (
-          <Card key={feature.title} className="h-full transition-shadow hover:shadow-md">
+          <Card
+            key={feature.title}
+            className="h-full transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-raised"
+          >
             <CardHeader>
-              <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Icon className="size-5" />
+              <div className="mb-3 flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                <Icon className="size-7" />
               </div>
-              <CardTitle>{feature.title}</CardTitle>
+              <CardTitle className="font-display text-xl">{feature.title}</CardTitle>
               <CardDescription className="leading-relaxed">{feature.description}</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-xs font-medium text-muted-foreground">{feature.detail}</p>
+              <p className="border-t border-border pt-3 text-xs font-medium text-muted-foreground">
+                {feature.detail}
+              </p>
             </CardContent>
           </Card>
         );
@@ -40,9 +45,16 @@ export function SectionHeading({
   const alignClass = align === "center" ? "mx-auto text-center items-center" : "text-left items-start";
   return (
     <div className={`flex max-w-2xl flex-col ${alignClass}`}>
-      <p className="text-xs font-semibold tracking-widest text-primary uppercase">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
-      {description ? <p className="mt-4 text-base leading-relaxed text-muted-foreground">{description}</p> : null}
+      <p className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.16em] text-primary uppercase">
+        <span className="size-1.5 rounded-[2px] bg-primary" aria-hidden="true" />
+        {eyebrow}
+      </p>
+      <h2 className="mt-4 font-display text-4xl font-semibold tracking-[-0.02em] text-balance sm:text-5xl">
+        {title}
+      </h2>
+      {description ? (
+        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{description}</p>
+      ) : null}
     </div>
   );
 }

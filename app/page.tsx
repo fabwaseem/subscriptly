@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/session";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { Hero } from "@/components/marketing/hero";
+import { Reveal } from "@/components/marketing/reveal";
 import { FeatureGrid, SectionHeading } from "@/components/marketing/feature-grid";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { PricingTable } from "@/components/marketing/pricing-table";
@@ -35,10 +36,10 @@ export default async function HomePage() {
             title="Built to end renewal surprises"
             description="Everything revolves around one job: making sure a recurring charge never catches you off guard — and that you can see, at a glance, whether it is still worth paying for."
           />
-          <div className="mt-10">
+          <Reveal className="mt-12">
             <FeatureGrid />
-          </div>
-          <div className="mt-8 text-center">
+          </Reveal>
+          <div className="mt-10 text-center">
             <Button variant="ghost" asChild>
               <Link href="/features">
                 Explore all features <ArrowRight className="size-4" />
@@ -48,16 +49,16 @@ export default async function HomePage() {
         </section>
 
         {/* How it works */}
-        <section className="border-y bg-muted/30">
+        <section className="border-y border-border bg-muted/50">
           <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
             <SectionHeading
               eyebrow="How it works"
               title="Set up once. Stay in control after."
               description="No bank connection, no lengthy onboarding. Add your subscriptions, choose your reminders, and let Subscriptly keep watch."
             />
-            <div className="mt-10">
+            <Reveal className="mt-12">
               <HowItWorks />
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -68,9 +69,9 @@ export default async function HomePage() {
             title="Start free. Upgrade when it pays for itself."
             description="Free covers up to 10 subscriptions forever. Pro pays for itself the first time it catches a renewal you meant to cancel."
           />
-          <div className="mt-10">
+          <Reveal className="mt-12">
             <PricingTable compact />
-          </div>
+          </Reveal>
           <p className="mt-4 text-center text-sm text-muted-foreground">
             Need detail?{" "}
             <Link href="/pricing" className="font-medium text-primary underline-offset-4 hover:underline">
@@ -80,16 +81,16 @@ export default async function HomePage() {
         </section>
 
         {/* FAQ teaser */}
-        <section className="border-t bg-muted/30">
+        <section className="border-t border-border bg-muted/50">
           <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
             <SectionHeading
               eyebrow="Questions"
               title="Common questions, straight answers"
             />
-            <div className="mt-10">
+            <Reveal className="mt-12">
               <FaqList limit={4} />
-            </div>
-            <div className="mt-6 text-center">
+            </Reveal>
+            <div className="mt-8 text-center">
               <Button variant="outline" asChild>
                 <Link href="/faq">
                   View all FAQs <ArrowRight className="size-4" />
@@ -101,7 +102,9 @@ export default async function HomePage() {
 
         {/* Final CTA */}
         <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <CtaSection isAuthenticated={isAuthenticated} />
+          <Reveal>
+            <CtaSection isAuthenticated={isAuthenticated} />
+          </Reveal>
         </section>
       </main>
       <SiteFooter />

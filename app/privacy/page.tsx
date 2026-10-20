@@ -58,12 +58,12 @@ export default async function PrivacyPage() {
           <Badge variant="destructive" className="mb-4">
             DRAFT — placeholder document, not legal advice
           </Badge>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Privacy Policy</h1>
+          <h1 className="font-display text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">Privacy Policy</h1>
           <p className="mt-3 text-sm text-muted-foreground">
             Draft last updated: October 20, 2026. This is a placeholder for product review and does
             not constitute legal advice or a binding privacy policy.
           </p>
-          <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+          <div className="mt-6 rounded-xl border border-warning-border bg-warning-soft p-4 text-sm leading-relaxed">
             <strong>Please note:</strong> This page is a clearly labelled draft. Do not rely on it
             as a final legal document. A reviewed policy will be published before launch.
           </div>

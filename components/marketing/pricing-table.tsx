@@ -14,9 +14,9 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
 
   return (
     <div>
-      <div className="mb-8 flex flex-col items-center gap-3">
+      <div className="mb-10 flex flex-col items-center gap-3">
         <div
-          className="inline-flex items-center rounded-full border bg-muted/50 p-1"
+          className="inline-flex items-center rounded-full border border-border bg-card p-1 shadow-xs"
           role="group"
           aria-label="Billing period"
         >
@@ -25,8 +25,10 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
             onClick={() => setAnnual(false)}
             aria-pressed={!annual}
             className={cn(
-              "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
-              !annual ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground",
+              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              !annual
+                ? "bg-foreground text-background shadow-xs"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             Monthly
@@ -36,8 +38,10 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
             onClick={() => setAnnual(true)}
             aria-pressed={annual}
             className={cn(
-              "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
-              annual ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground",
+              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              annual
+                ? "bg-foreground text-background shadow-xs"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             Annual <span className="ml-1 text-xs text-primary">Save ~17%</span>
@@ -59,27 +63,43 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
           const priceLabel = isFree
             ? "$0"
             : `$${Number.isInteger(displayPrice) ? displayPrice : displayPrice.toFixed(2)}`;
+          const featured = plan.featured;
           return (
             <Card
               key={plan.name}
               className={cn(
                 "flex h-full flex-col",
-                plan.featured && "border-primary/40 shadow-lg shadow-primary/5 ring-1 ring-primary/20",
+                featured &&
+                  "border-foreground bg-foreground text-background shadow-raised lg:-translate-y-2",
               )}
             >
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">{plan.name}</CardTitle>
-                  {plan.featured && <Badge>Most popular</Badge>}
+                  <CardTitle className="font-display text-xl">{plan.name}</CardTitle>
+                  {featured && <Badge className="border-transparent bg-primary text-primary-foreground">Most popular</Badge>}
                 </div>
-                <CardDescription>{plan.blurb}</CardDescription>
-                <div className="pt-4">
-                  <span className="text-4xl font-semibold tracking-tight">{priceLabel}</span>
-                  <span className="ml-1.5 text-sm text-muted-foreground">
+                <CardDescription className={featured ? "text-background/60" : undefined}>
+                  {plan.blurb}
+                </CardDescription>
+                <div className="pt-5">
+                  <span className="font-display text-5xl font-semibold tracking-[-0.02em] tabular-nums">
+                    {priceLabel}
+                  </span>
+                  <span
+                    className={cn(
+                      "ml-1.5 text-sm",
+                      featured ? "text-background/60" : "text-muted-foreground",
+                    )}
+                  >
                     {isFree ? "/ forever" : annual ? "/ mo, billed annually" : "/ mo, billed monthly"}
                   </span>
                   {!isFree && (
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <p
+                      className={cn(
+                        "mt-1.5 text-xs",
+                        featured ? "text-background/60" : "text-muted-foreground",
+                      )}
+                    >
                       {annual
                         ? `$${plan.annualPrice} per year${plan.name === "Team" ? " per user" : ""}`
                         : `$${plan.monthlyPrice} per month${plan.name === "Team" ? " per user" : ""}`}
@@ -98,10 +118,15 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
                   ))}
                 </ul>
               </CardContent>
-              <CardFooter className="mt-auto">
+              <CardFooter
+                className={cn(
+                  "mt-auto",
+                  featured && "border-white/10 bg-white/5",
+                )}
+              >
                 <Button
                   className="w-full"
-                  variant={plan.featured ? "default" : "outline"}
+                  variant={featured ? "default" : "outline"}
                   asChild
                 >
                   <Link href="/signup">{plan.cta}</Link>

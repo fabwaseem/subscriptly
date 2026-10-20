@@ -68,7 +68,7 @@ export default async function FeaturesPage() {
           <FeatureGrid />
         </section>
 
-        <section className="border-y bg-muted/30">
+        <section className="border-y border-border bg-muted/50">
           <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-16 sm:px-6 lg:px-8">
             <SectionHeading
               align="left"
@@ -79,7 +79,7 @@ export default async function FeaturesPage() {
               {DEEP_DIVES.map((dive) => (
                 <Card key={dive.title} className="h-full">
                   <CardHeader>
-                    <CardTitle>{dive.title}</CardTitle>
+                    <CardTitle className="font-display">{dive.title}</CardTitle>
                     <CardDescription className="leading-relaxed">{dive.body}</CardDescription>
                   </CardHeader>
                   <CardContent>
