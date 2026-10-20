@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/session";
-import { oneTimePaymentInputSchema } from "@/lib/validation";
+import { oneTimePaymentInputSchema, subscriptionInputSchema } from "@/lib/validation";
 import * as payments from "@/lib/services/one-time-payments";
 
 export async function createOneTimePaymentAction(raw: unknown) {
@@ -27,4 +27,14 @@ export async function deleteOneTimePaymentAction(id: string) {
   await payments.deleteOneTimePayment(user.id, id);
   revalidatePath("/app/payments");
   revalidatePath("/app");
+}
+
+export async function convertOneTimePaymentAction(paymentId: string, raw: unknown) {
+  const user = await requireUser();
+  const input = subscriptionInputSchema.parse(raw);
+  const created = await payments.convertOneTimePaymentToSubscription(user.id, paymentId, input);
+  revalidatePath("/app/payments");
+  revalidatePath("/app/subscriptions");
+  revalidatePath("/app");
+  return { id: created.id };
 }

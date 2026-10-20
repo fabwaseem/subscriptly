@@ -40,6 +40,7 @@ export default async function PaymentsPage() {
           currency: p.currency,
           paidAt: p.paidAt.toISOString(),
           notes: p.notes,
+          tags: p.tags,
           category: p.category
             ? {
                 id: p.category.id,

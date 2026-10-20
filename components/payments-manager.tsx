@@ -11,9 +11,11 @@ import {
   Pencil,
   Plus,
   Receipt,
+  Repeat,
   Trash2,
   Wallet,
 } from "@/components/icons";
+import { ConvertPaymentDialog } from "@/components/convert-payment-dialog";
 import { CATEGORY_ICONS } from "@/components/categories-manager";
 import { errorMessage } from "@/lib/error-messages";
 import { formatMoney, minorToDecimalString } from "@/lib/money";
@@ -58,6 +60,7 @@ export interface PaymentItem {
   /** ISO timestamp. */
   paidAt: string;
   notes: string | null;
+  tags: string[];
   category: { id: string; name: string; color: string; icon: string | null } | null;
   paymentMethod: { id: string; name: string; last4: string | null } | null;
 }
@@ -124,6 +127,7 @@ export function PaymentsManager({
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<PaymentItem | null>(null);
   const [deleting, setDeleting] = useState<PaymentItem | null>(null);
+  const [converting, setConverting] = useState<PaymentItem | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>({
     name: "",
@@ -360,6 +364,15 @@ export function PaymentsManager({
                         <Button
                           variant="ghost"
                           size="icon"
+                          aria-label={`Convert ${item.name} to a subscription`}
+                          title="Convert to subscription"
+                          onClick={() => setConverting(item)}
+                        >
+                          <Repeat className="size-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           aria-label={`Edit ${item.name}`}
                           onClick={() => openEdit(item)}
                         >
@@ -512,6 +525,16 @@ export function PaymentsManager({
           )}
         </BrandDialogContent>
       </Dialog>
+
+      {converting && (
+        <ConvertPaymentDialog
+          payment={converting}
+          categories={categories}
+          paymentMethods={paymentMethods.map((m) => ({ id: m.id, name: m.name }))}
+          open={converting !== null}
+          onOpenChange={(open) => !open && setConverting(null)}
+        />
+      )}
 
       <AlertDialog open={deleting !== null} onOpenChange={(open) => !open && setDeleting(null)}>
         <AlertDialogContent>

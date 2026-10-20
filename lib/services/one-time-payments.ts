@@ -1,9 +1,10 @@
 import { prisma } from "../db";
 import { parseMoneyToMinor } from "../money";
 import type { Prisma } from "../generated/prisma/client";
-import type { OneTimePaymentInput } from "../validation";
+import type { OneTimePaymentInput, SubscriptionInput } from "../validation";
 import { logActivity } from "./activity";
 import { getPreferences } from "./preferences";
+import { createSubscription } from "./subscriptions";
 
 /**
  * One-time payments service — one-off charges (setup fees, domain buys,
@@ -127,6 +128,25 @@ export async function deleteOneTimePayment(userId: string, id: string) {
   const result = await prisma.oneTimePayment.deleteMany({ where: { id, userId } });
   if (result.count === 0) throw new Error("One-time payment not found");
   await logActivity(userId, "payment.deleted", "one-time-payment", id);
+}
+
+/**
+ * Convert a one-time payment into a subscription: the subscription is
+ * created through the standard create path (price history + activity
+ * exactly like a manual create), then the payment is deleted — a
+ * conversion, not a copy, so nothing is ever double-counted. If creating
+ * the subscription fails, the payment stays untouched.
+ */
+export async function convertOneTimePaymentToSubscription(
+  userId: string,
+  paymentId: string,
+  input: SubscriptionInput,
+) {
+  const payment = await getOneTimePayment(userId, paymentId);
+  if (!payment) throw new Error("One-time payment not found");
+  const subscription = await createSubscription(userId, input);
+  await deleteOneTimePayment(userId, paymentId);
+  return subscription;
 }
 
 export interface OneTimePaymentSummary {

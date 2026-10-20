@@ -35,6 +35,8 @@ interface Props {
   categories: SelectOption[];
   paymentMethods: SelectOption[];
   submitLabel: string;
+  /** Success toast text — hosts like the convert flow override the default. */
+  successMessage?: string;
   onSubmit: (values: SubscriptionInput) => Promise<{ id: string }>;
   /** Called instead of navigating away when the user cancels (modal host). */
   onCancel?: () => void;
@@ -63,6 +65,7 @@ export function SubscriptionForm({
   categories,
   paymentMethods,
   submitLabel,
+  successMessage = "Subscription saved",
   onSubmit,
   onCancel,
   onSaved,
@@ -102,7 +105,7 @@ export function SubscriptionForm({
       };
       const { id } = await onSubmit(payload);
       toast.success(
-        "Subscription saved",
+        successMessage,
         showViewAction
           ? {
               action: {

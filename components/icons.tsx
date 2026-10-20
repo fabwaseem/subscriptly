@@ -63,6 +63,7 @@ import {
   PlusSignIcon,
   ReceiptDollarIcon,
   ReceiptTextIcon,
+  RepeatIcon,
   Search01Icon,
   Settings01Icon,
   ShapesIcon,
@@ -169,6 +170,7 @@ export const Plug = makeIcon(Plug01Icon);
 export const Plus = makeIcon(PlusSignIcon);
 export const Receipt = makeIcon(ReceiptDollarIcon);
 export const ReceiptText = makeIcon(ReceiptTextIcon);
+export const Repeat = makeIcon(RepeatIcon);
 export const Search = makeIcon(Search01Icon);
 export const SearchIcon = makeIcon(Search01Icon);
 export const Settings = makeIcon(Settings01Icon);
