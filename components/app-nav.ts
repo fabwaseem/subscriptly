@@ -7,6 +7,7 @@ import {
   Home,
   Layers,
   PiggyBank,
+  Receipt,
   ReceiptText,
   Settings,
   type AppIcon,
@@ -18,6 +19,7 @@ export type AppNavItem = { href: string; label: string; icon: AppIcon; exact?: b
 export const APP_NAV_ITEMS: AppNavItem[] = [
   { href: "/app", label: "Overview", icon: Home, exact: true },
   { href: "/app/subscriptions", label: "Subscriptions", icon: ReceiptText },
+  { href: "/app/payments", label: "One-time payments", icon: Receipt },
   { href: "/app/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/app/analytics", label: "Analytics", icon: ChartPie },
   { href: "/app/savings", label: "Savings assistant", icon: PiggyBank },

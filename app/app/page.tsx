@@ -10,6 +10,7 @@ import {
   ReceiptText,
   Sparkles,
   TrendingUp,
+  Wallet,
 } from "@/components/icons";
 import { CategoryDonut } from "@/components/charts/category-donut";
 import { SpendingTrendChart } from "@/components/charts/spending-trend";
@@ -30,6 +31,7 @@ import { describeInterval, nextBillingFor } from "@/lib/billing-adapter";
 import { formatMoney } from "@/lib/money";
 import { requireUser } from "@/lib/session";
 import { getDashboardData } from "@/lib/services/dashboard";
+import { getOneTimePaymentSummary } from "@/lib/services/one-time-payments";
 import { listPaymentMethods } from "@/lib/services/payment-methods";
 import { getPreferences } from "@/lib/services/preferences";
 
@@ -47,6 +49,9 @@ function actionLabel(action: string): string {
     "subscription.status.active": "Reactivated",
     "subscription.status.paused": "Paused",
     "charge.recorded": "Charge recorded",
+    "payment.created": "One-time payment added",
+    "payment.updated": "One-time payment updated",
+    "payment.deleted": "One-time payment deleted",
     "category.created": "Category created",
     "payment_method.created": "Payment method added",
     "import.completed": "Data imported",
@@ -99,6 +104,7 @@ export default async function DashboardPage() {
   const user = await requireUser();
   const data = await getDashboardData(user.id);
   const prefs = await getPreferences(user.id);
+  const oneTime = await getOneTimePaymentSummary(user.id);
   const cur = data.currency;
 
   const firstName = user.name?.trim().split(/\s+/)[0] || null;
@@ -356,6 +362,23 @@ export default async function DashboardPage() {
                   </p>
                 </div>
               </div>
+              <Link
+                href="/app/payments"
+                className="flex items-center gap-3.5 border-t border-border pt-5 transition-colors hover:text-foreground"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Wallet className="size-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-muted-foreground">One-time this month</p>
+                  <p className="font-display text-[24px] leading-tight font-semibold tracking-[-0.02em] tabular-nums">
+                    <AnimatedMoney minor={oneTime.thisMonthMinor} currency={cur} />
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {oneTime.thisMonthCount} one-off charge{oneTime.thisMonthCount === 1 ? "" : "s"} — view all
+                  </p>
+                </div>
+              </Link>
             </CardContent>
           </Card>
         </StaggerItem>

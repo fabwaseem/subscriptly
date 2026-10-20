@@ -59,7 +59,7 @@ export interface CategoryItem {
 }
 
 /** Category `icon` values in the data are slug keys — resolve to Hugeicons. */
-const CATEGORY_ICONS: Record<string, AppIcon> = {
+export const CATEGORY_ICONS: Record<string, AppIcon> = {
   play: Play,
   music: Music,
   code: Code,
