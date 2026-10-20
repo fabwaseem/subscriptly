@@ -23,7 +23,7 @@ export function MonthGrid({
   extraQuery: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-xl ring-1 ring-foreground/10">
+    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
       <div className="grid grid-cols-7 border-b bg-muted/40">
         {WEEKDAYS.map((d) => (
           <div
@@ -65,7 +65,7 @@ export function MonthGrid({
                 {trials.length > 0 && (
                   <span
                     title="Trial ending"
-                    className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-600 dark:text-amber-400"
+                    className="rounded-full bg-warning-soft px-1.5 py-0.5 text-[10px] font-semibold text-warning"
                   >
                     Trial
                   </span>
@@ -78,14 +78,14 @@ export function MonthGrid({
                     className={cn(
                       "flex items-center gap-1 truncate rounded px-1 py-0.5 text-[11px] leading-tight",
                       event.kind === "trial"
-                        ? "bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                        ? "bg-warning-soft text-warning"
                         : "bg-primary/10 text-foreground",
                     )}
                   >
                     <span
                       className={cn(
                         "size-1.5 shrink-0 rounded-full",
-                        event.kind === "trial" ? "bg-amber-500" : "bg-primary",
+                        event.kind === "trial" ? "bg-warning" : "bg-primary",
                       )}
                     />
                     <span className="truncate">{event.name}</span>

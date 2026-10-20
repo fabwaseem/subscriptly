@@ -109,7 +109,15 @@ export function CategoriesManager({ items }: { items: CategoryItem[] }) {
         {items.map((item) => (
           <Card key={item.id}>
             <CardContent className="flex items-center gap-3 pt-5">
-              <span className="size-4 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
+              <span
+                className="flex size-11 shrink-0 items-center justify-center rounded-xl"
+                style={{ backgroundColor: `${item.color}1f`, color: item.color }}
+                aria-hidden="true"
+              >
+                <span className="font-display text-lg font-semibold">
+                  {item.name.charAt(0).toUpperCase()}
+                </span>
+              </span>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">
                   {item.name}

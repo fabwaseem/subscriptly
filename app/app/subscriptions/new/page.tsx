@@ -41,7 +41,7 @@ export default async function NewSubscriptionPage() {
     <div className="mx-auto max-w-2xl">
       <Card>
         <CardHeader>
-          <CardTitle>Add subscription</CardTitle>
+          <CardTitle className="font-display text-[22px]">Add subscription</CardTitle>
           <CardDescription>
             Enter what you pay and when. Subscriptly normalizes every interval to monthly and yearly
             costs and projects future renewals from the billing date you give.

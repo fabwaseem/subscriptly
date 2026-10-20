@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CsvImportWizard } from "@/components/import-export/csv-import-wizard";
@@ -15,21 +16,18 @@ export default async function ImportExportPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Import &amp; export</h1>
-        <p className="text-sm text-muted-foreground">
-          Your data, in and out. Exports are generated from your account only; imports are always
-          saved under your account, whatever the file says.
-        </p>
-      </div>
+      <PageHeader
+        title="Import & export"
+        description="Your data, in and out. Exports are generated from your account only; imports are always saved under your account, whatever the file says."
+      />
 
       <section className="space-y-3">
-        <h2 className="text-base font-semibold">Export</h2>
+        <h2 className="font-display text-lg font-semibold tracking-[-0.01em]">Export</h2>
         <ExportPanel />
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-semibold">Import</h2>
+        <h2 className="font-display text-lg font-semibold tracking-[-0.01em]">Import</h2>
         <CsvImportWizard />
         <JsonRestore />
       </section>

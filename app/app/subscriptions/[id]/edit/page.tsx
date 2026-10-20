@@ -55,7 +55,7 @@ export default async function EditSubscriptionPage({
     <div className="mx-auto max-w-2xl">
       <Card>
         <CardHeader>
-          <CardTitle>Edit {sub.name}</CardTitle>
+          <CardTitle className="font-display text-[22px]">Edit {sub.name}</CardTitle>
           <CardDescription>
             Changing the amount records a price-history entry automatically.
           </CardDescription>

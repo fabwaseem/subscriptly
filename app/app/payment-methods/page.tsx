@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/page-header";
 import { PaymentMethodsManager } from "@/components/payment-methods-manager";
 import { requireUser } from "@/lib/session";
 import { listPaymentMethods } from "@/lib/services/payment-methods";
@@ -10,12 +11,10 @@ export default async function PaymentMethodsPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Payment methods</h1>
-        <p className="text-sm text-muted-foreground">
-          Track which card or account each subscription charges — metadata only, no real payment details.
-        </p>
-      </div>
+      <PageHeader
+        title="Payment methods"
+        description="Track which card or account each subscription charges — metadata only, no real payment details."
+      />
       <PaymentMethodsManager
         items={methods.map((m) => ({
           id: m.id,

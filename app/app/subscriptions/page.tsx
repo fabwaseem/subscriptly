@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Plus } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/page-header";
 import {
   SubscriptionsExplorer,
   type SubItem,
@@ -41,19 +42,17 @@ export default async function SubscriptionsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Subscriptions</h1>
-          <p className="text-sm text-muted-foreground">
-            {items.filter((i) => !i.archived).length} tracked · click a row for details, charges and price history.
-          </p>
-        </div>
-        <Button asChild>
-          <Link href="/app/subscriptions/new">
-            <Plus className="mr-1 size-4" /> Add subscription
-          </Link>
-        </Button>
-      </div>
+      <PageHeader
+        title="Subscriptions"
+        description={`${items.filter((i) => !i.archived).length} tracked · click a row for details, charges and price history.`}
+        actions={
+          <Button asChild>
+            <Link href="/app/subscriptions/new">
+              <Plus className="mr-1 size-4" /> Add subscription
+            </Link>
+          </Button>
+        }
+      />
       <SubscriptionsExplorer
         items={items}
         categories={categories.map((c) => ({ id: c.id, name: c.name }))}

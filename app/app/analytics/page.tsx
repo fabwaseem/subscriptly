@@ -10,6 +10,7 @@ import {
 import { ActualsChart } from "@/components/analytics/actuals-chart";
 import { GrowthChart } from "@/components/analytics/growth-chart";
 import { YearlyCostTable, type YearlyRow } from "@/components/analytics/yearly-table";
+import { PageHeader } from "@/components/page-header";
 import { ProviderChip } from "@/components/provider-chip";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -118,15 +119,15 @@ export default async function AnalyticsPage() {
   if (allSubs.length === 0) {
     return (
       <div className="mx-auto max-w-xl py-16 text-center">
-        <span className="mx-auto mb-5 flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-          <BarChart3 className="size-7" />
+        <span className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+          <BarChart3 className="size-8" />
         </span>
-        <h1 className="text-2xl font-bold tracking-tight">Analytics</h1>
-        <p className="mt-2 text-muted-foreground">
+        <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em] sm:text-3xl">Analytics</h1>
+        <p className="mt-2 leading-relaxed text-muted-foreground">
           Add a subscription and record charges, and this page will break down your actual spending,
           run-rate and price history.
         </p>
-        <Button asChild className="mt-6">
+        <Button asChild size="lg" className="mt-6">
           <Link href="/app/subscriptions/new">Add your first subscription</Link>
         </Button>
       </div>
@@ -247,62 +248,75 @@ export default async function AnalyticsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Analytics</h1>
-        <p className="text-sm text-muted-foreground">
-          Actual recorded charges vs normalized run-rate estimates, in {currency}. Months are calendar
-          months in {timeZone}.
-          {otherCurrencies.length > 0 &&
-            ` Subscriptions in ${otherCurrencies.join(", ")} are listed separately below and never mixed into these totals.`}
-        </p>
-      </div>
+      <PageHeader
+        title="Analytics"
+        description={`Actual recorded charges vs normalized run-rate estimates, in ${currency}. Months are calendar months in ${timeZone}.${
+          otherCurrencies.length > 0
+            ? ` Subscriptions in ${otherCurrencies.join(", ")} are listed separately below and never mixed into these totals.`
+            : ""
+        }`}
+      />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
+          <CardHeader className="flex flex-row items-start justify-between pb-0">
             <CardTitle className="text-sm font-medium text-muted-foreground">Monthly run-rate</CardTitle>
-            <Wallet className="size-4 text-muted-foreground" />
+            <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <Wallet className="size-5" />
+            </span>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold tracking-tight">{formatMoney(monthlyRunRate, currency)}</p>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
+              {formatMoney(monthlyRunRate, currency)}
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">
               Estimate: live subscriptions normalized to a monthly cost
             </p>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
+          <CardHeader className="flex flex-row items-start justify-between pb-0">
             <CardTitle className="text-sm font-medium text-muted-foreground">Yearly run-rate</CardTitle>
-            <TrendingUp className="size-4 text-muted-foreground" />
+            <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <TrendingUp className="size-5" />
+            </span>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold tracking-tight">{formatMoney(yearlyRunRate, currency)}</p>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
+              {formatMoney(yearlyRunRate, currency)}
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">
               Estimate across {inCurrency.length} live subscription{inCurrency.length === 1 ? "" : "s"} in {currency}
             </p>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
+          <CardHeader className="flex flex-row items-start justify-between pb-0">
             <CardTitle className="text-sm font-medium text-muted-foreground">Actual spend, last 12 months</CardTitle>
-            <ReceiptText className="size-4 text-muted-foreground" />
+            <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <ReceiptText className="size-5" />
+            </span>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold tracking-tight">{formatMoney(actualsTotal12, currency)}</p>
-            <p className="mt-1 text-xs text-muted-foreground">Recorded charges only — no projections</p>
+            <p className="font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
+              {formatMoney(actualsTotal12, currency)}
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">Recorded charges only — no projections</p>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
+          <CardHeader className="flex flex-row items-start justify-between pb-0">
             <CardTitle className="text-sm font-medium text-muted-foreground">Avg per subscription</CardTitle>
-            <BarChart3 className="size-4 text-muted-foreground" />
+            <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <BarChart3 className="size-5" />
+            </span>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold tracking-tight">
+            <p className="font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
               {formatMoney(avgMonthlyPerSub, currency)}
               <span className="text-sm font-normal text-muted-foreground"> /mo</span>
             </p>
-            <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+            <p className="mt-2 flex items-center gap-1 text-xs text-muted-foreground">
               {actualsDeltaPct === null ? (
                 <>Last full month actuals: {formatMoney(actualsLastMonth, currency)}</>
               ) : (
@@ -310,7 +324,7 @@ export default async function AnalyticsPage() {
                   {actualsDeltaPct >= 0 ? (
                     <ArrowUpRight className="size-3.5 text-destructive" />
                   ) : (
-                    <ArrowDownRight className="size-3.5 text-emerald-500" />
+                    <ArrowDownRight className="size-3.5 text-primary" />
                   )}
                   Actuals {actualsDeltaPct >= 0 ? "up" : "down"} {Math.abs(actualsDeltaPct).toFixed(0)}%
                   vs the month before
@@ -431,7 +445,7 @@ export default async function AnalyticsPage() {
                 <li key={sub.id}>
                   <Link
                     href={`/app/subscriptions/${sub.id}`}
-                    className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-accent"
+                    className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-muted/60"
                   >
                     <ProviderChip name={sub.provider ?? sub.name} size="sm" />
                     <span className="min-w-0 flex-1">

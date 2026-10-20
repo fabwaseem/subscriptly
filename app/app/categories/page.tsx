@@ -1,4 +1,5 @@
 import { CategoriesManager } from "@/components/categories-manager";
+import { PageHeader } from "@/components/page-header";
 import { requireUser } from "@/lib/session";
 import { listCategories } from "@/lib/services/categories";
 
@@ -10,12 +11,10 @@ export default async function CategoriesPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Categories</h1>
-        <p className="text-sm text-muted-foreground">
-          Group subscriptions to see where the money goes. Colors drive the dashboard breakdown.
-        </p>
-      </div>
+      <PageHeader
+        title="Categories"
+        description="Group subscriptions to see where the money goes. Colors drive the dashboard breakdown."
+      />
       <CategoriesManager
         items={categories.map((c) => ({
           id: c.id,

@@ -14,7 +14,6 @@ import {
   ReceiptText,
   Settings,
   Tags,
-  Wallet,
 } from "@/components/icons";
 import {
   Sidebar,
@@ -37,6 +36,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { BrandMark } from "@/components/brand-mark";
 import { signOut } from "@/lib/auth-client";
 
 const NAV_MAIN = [
@@ -81,11 +81,9 @@ export function AppSidebar({ user }: { user: { name: string; email: string } }) 
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <Link href="/app" className="flex items-center gap-2 px-2 py-1.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Wallet className="size-4.5" />
-          </span>
-          <span className="text-base font-bold tracking-tight group-data-[collapsible=icon]:hidden">
+        <Link href="/app" className="flex items-center gap-2.5 px-1.5 py-1.5">
+          <BrandMark className="size-8" />
+          <span className="font-display text-[17px] font-semibold tracking-[-0.02em] group-data-[collapsible=icon]:hidden">
             Subscriptly
           </span>
         </Link>
@@ -130,8 +128,8 @@ export function AppSidebar({ user }: { user: { name: string; email: string } }) 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton size="lg" className="w-full">
-                  <Avatar className="size-8">
-                    <AvatarFallback className="bg-primary/15 text-primary text-xs font-semibold">
+                  <Avatar className="size-9">
+                    <AvatarFallback className="bg-accent text-accent-foreground text-xs font-semibold">
                       {initials(user.name)}
                     </AvatarFallback>
                   </Avatar>

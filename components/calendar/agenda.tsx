@@ -17,7 +17,7 @@ function EventRow({ event }: { event: CalendarEventItem }) {
   return (
     <Link
       href={`/app/subscriptions/${event.subscriptionId}`}
-      className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-accent"
+      className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-muted/60"
     >
       <ProviderChip name={event.provider ?? event.name} size="sm" />
       <span className="min-w-0 flex-1">
@@ -28,7 +28,7 @@ function EventRow({ event }: { event: CalendarEventItem }) {
         </span>
       </span>
       {event.kind === "trial" ? (
-        <Badge variant="outline" className="border-amber-500/50 text-amber-600 dark:text-amber-400">
+        <Badge variant="outline" className="border-warning-border bg-warning-soft text-warning">
           Trial ends
         </Badge>
       ) : (

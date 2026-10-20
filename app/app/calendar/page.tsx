@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CalendarPlus, ChevronLeft, ChevronRight } from "@/components/icons";
 import { CalendarAgenda, type MonthAgendaEntry } from "@/components/calendar/agenda";
 import { MonthGrid } from "@/components/calendar/month-grid";
+import { PageHeader } from "@/components/page-header";
 import type { CalendarDayCell, CalendarEventItem } from "@/components/calendar/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -279,33 +280,31 @@ export default async function CalendarPage({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Calendar</h1>
-          <p className="text-sm text-muted-foreground">
-            Projected charges and trial endings, shown in your timezone ({timeZone}).
-          </p>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Button asChild variant="outline" size="icon" aria-label="Previous month">
-            <Link href={`/app/calendar?month=${prevParam}${extraQuery}`}>
-              <ChevronLeft className="size-4" />
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <Link href={`/app/calendar?month=${todayParam}${extraQuery}`}>Today</Link>
-          </Button>
-          <Button asChild variant="outline" size="icon" aria-label="Next month">
-            <Link href={`/app/calendar?month=${nextParam}${extraQuery}`}>
-              <ChevronRight className="size-4" />
-            </Link>
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Calendar"
+        description={`Projected charges and trial endings, shown in your timezone (${timeZone}).`}
+        actions={
+          <>
+            <Button asChild variant="outline" size="icon" aria-label="Previous month">
+              <Link href={`/app/calendar?month=${prevParam}${extraQuery}`}>
+                <ChevronLeft className="size-4" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link href={`/app/calendar?month=${todayParam}${extraQuery}`}>Today</Link>
+            </Button>
+            <Button asChild variant="outline" size="icon" aria-label="Next month">
+              <Link href={`/app/calendar?month=${nextParam}${extraQuery}`}>
+                <ChevronRight className="size-4" />
+              </Link>
+            </Button>
+          </>
+        }
+      />
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-lg font-semibold tracking-tight">{monthTitle}</span>
-        <span className="text-sm text-muted-foreground">
+        <span className="font-display text-xl font-semibold tracking-[-0.01em]">{monthTitle}</span>
+        <span className="text-sm text-muted-foreground tabular-nums">
           · {monthChargeCount} projected charge{monthChargeCount === 1 ? "" : "s"}
           {totalsByCurrency.size > 0 &&
             ` · ${[...totalsByCurrency.entries()].map(([c, total]) => formatMoney(total, c)).join(" + ")}`}
@@ -318,10 +317,10 @@ export default async function CalendarPage({
             key={f.value}
             href={hrefWith({ status: f.value === "ALL" ? null : f.value })}
             className={cn(
-              "rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
+              "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
               statusFilter === f.value
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-background hover:bg-muted",
+                ? "border-foreground bg-foreground text-background"
+                : "border-border bg-card hover:bg-muted",
             )}
           >
             {f.label}
@@ -331,10 +330,10 @@ export default async function CalendarPage({
         <Link
           href={hrefWith({ category: null })}
           className={cn(
-            "rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
+            "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
             categoryFilter === null
-              ? "border-primary bg-primary text-primary-foreground"
-              : "border-border bg-background hover:bg-muted",
+              ? "border-foreground bg-foreground text-background"
+              : "border-border bg-card hover:bg-muted",
           )}
         >
           All categories
@@ -344,10 +343,10 @@ export default async function CalendarPage({
             key={id}
             href={hrefWith({ category: id })}
             className={cn(
-              "rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
+              "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
               categoryFilter === id
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-background hover:bg-muted",
+                ? "border-foreground bg-foreground text-background"
+                : "border-border bg-card hover:bg-muted",
             )}
           >
             {name}
@@ -357,10 +356,10 @@ export default async function CalendarPage({
           <Link
             href={hrefWith({ category: "none" })}
             className={cn(
-              "rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
+              "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
               categoryFilter === "none"
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-background hover:bg-muted",
+                ? "border-foreground bg-foreground text-background"
+                : "border-border bg-card hover:bg-muted",
             )}
           >
             Uncategorized
@@ -371,8 +370,10 @@ export default async function CalendarPage({
       {billable.length === 0 ? (
         <Card>
           <CardContent className="py-14 text-center">
-            <CalendarPlus className="mx-auto size-8 text-muted-foreground" />
-            <p className="mt-3 font-medium">No subscriptions to project yet</p>
+            <span className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <CalendarPlus className="size-8" />
+            </span>
+            <p className="font-display text-lg font-semibold">No subscriptions to project yet</p>
             <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
               Once you add a subscription, its projected charges and trial endings will appear here.
             </p>

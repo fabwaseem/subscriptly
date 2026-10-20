@@ -62,7 +62,7 @@ export default async function SubscriptionDetailPage({
         <div className="flex items-start gap-4">
           <ProviderChip name={sub.provider ?? sub.name} size="lg" />
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">{sub.name}</h1>
+            <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em] sm:text-3xl">{sub.name}</h1>
             <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               {sub.provider && <span>{sub.provider}</span>}
               {sub.category && (
@@ -108,14 +108,14 @@ export default async function SubscriptionDetailPage({
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-lg font-semibold">{stat.value}</p>
+              <p className="font-display text-lg font-semibold tracking-[-0.01em] tabular-nums">{stat.value}</p>
             </CardContent>
           </Card>
         ))}
       </div>
 
       {sub.trialEndsAt && (
-        <Card className="border-amber-500/40">
+        <Card className="border-warning-border bg-warning-soft/50">
           <CardContent className="py-4 text-sm">
             Free trial ends <strong>{format(sub.trialEndsAt, "MMMM d, yyyy")}</strong>. After that this
             converts to {formatMoney(sub.amountMinor, sub.currency)} per billing period unless cancelled.
@@ -156,7 +156,7 @@ export default async function SubscriptionDetailPage({
                     <TableRow key={charge.id}>
                       <TableCell>{format(charge.chargedAt, "MMM d, yyyy")}</TableCell>
                       <TableCell className="text-muted-foreground">{charge.note ?? "—"}</TableCell>
-                      <TableCell className="text-right font-medium">
+                      <TableCell className="text-right font-medium tabular-nums">
                         {formatMoney(charge.amountMinor, charge.currency)}
                       </TableCell>
                     </TableRow>
@@ -182,10 +182,10 @@ export default async function SubscriptionDetailPage({
                   return (
                     <li key={point.id} className="flex items-center justify-between text-sm">
                       <span className="text-muted-foreground">{format(point.effectiveAt, "MMM d, yyyy")}</span>
-                      <span className="font-medium">
+                      <span className="font-medium tabular-nums">
                         {formatMoney(point.amountMinor, point.currency)}
                         {delta !== 0 && (
-                          <span className={delta > 0 ? "ml-2 text-rose-500" : "ml-2 text-emerald-500"}>
+                          <span className={delta > 0 ? "ml-2 text-destructive" : "ml-2 text-primary"}>
                             {delta > 0 ? "▲" : "▼"} {formatMoney(Math.abs(delta), point.currency)}
                           </span>
                         )}

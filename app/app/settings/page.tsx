@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { PageHeader } from "@/components/page-header";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { DangerZone } from "@/components/settings/danger-zone";
@@ -28,15 +29,12 @@ export default async function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
-        <p className="text-sm text-muted-foreground">Your profile, preferences and account controls.</p>
-      </div>
+      <PageHeader title="Settings" description="Your profile, preferences and account controls." />
 
       <Card>
         <CardContent className="flex items-center gap-4 pt-5">
           <Avatar className="size-12">
-            <AvatarFallback className="bg-primary/15 text-primary font-semibold">
+            <AvatarFallback className="bg-accent text-accent-foreground font-semibold">
               {initials(user.name)}
             </AvatarFallback>
           </Avatar>

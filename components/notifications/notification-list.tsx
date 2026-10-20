@@ -25,10 +25,10 @@ export interface NotificationItem {
 }
 
 const KIND_META: Record<string, { label: string; icon: typeof Clock; className: string }> = {
-  RENEWAL_REMINDER: { label: "Renewal", icon: Clock, className: "text-blue-500 bg-blue-500/10" },
-  TRIAL_EXPIRING: { label: "Trial ending", icon: Sparkles, className: "text-amber-500 bg-amber-500/10" },
-  PRICE_INCREASE: { label: "Price increase", icon: TrendingUp, className: "text-rose-500 bg-rose-500/10" },
-  WEEKLY_SUMMARY: { label: "Summary", icon: BellOff, className: "text-primary bg-primary/10" },
+  RENEWAL_REMINDER: { label: "Renewal", icon: Clock, className: "text-primary bg-primary/10" },
+  TRIAL_EXPIRING: { label: "Trial ending", icon: Sparkles, className: "text-warning bg-warning-soft" },
+  PRICE_INCREASE: { label: "Price increase", icon: TrendingUp, className: "text-destructive bg-destructive/10" },
+  WEEKLY_SUMMARY: { label: "Summary", icon: BellOff, className: "text-muted-foreground bg-muted" },
 };
 
 function formatWhen(iso: string): string {
@@ -64,10 +64,10 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
     const Icon = meta.icon;
     const isUnread = !item.readAtISO;
     return (
-      <Card key={item.id} className={isUnread ? "border-primary/30" : "opacity-80"}>
-        <CardContent className="flex gap-3 pt-4">
-          <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${meta.className}`}>
-            <Icon className="size-4" />
+      <Card key={item.id} className={isUnread ? "border-primary/30 shadow-card" : "opacity-80"}>
+        <CardContent className="flex gap-4 pt-5">
+          <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${meta.className}`}>
+            <Icon className="size-5" />
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -116,10 +116,12 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
   if (items.length === 0) {
     return (
       <Card>
-        <CardContent className="py-12 text-center">
-          <BellOff className="mx-auto size-8 text-muted-foreground" />
-          <p className="mt-3 font-medium">All caught up</p>
-          <p className="mt-1 text-sm text-muted-foreground">
+        <CardContent className="py-14 text-center">
+          <span className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <BellOff className="size-8" />
+          </span>
+          <p className="font-display text-lg font-semibold">All caught up</p>
+          <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
             In-app notifications appear here when a renewal, trial end, or price increase is coming up.
             No email is sent from this page.
           </p>

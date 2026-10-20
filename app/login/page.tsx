@@ -69,7 +69,7 @@ function LoginForm() {
       }
     >
       {verified && (
-        <Alert className="mb-4 border-emerald-500/40">
+        <Alert className="mb-4 border-primary/30 bg-primary/[0.07]">
           <AlertDescription>Email verified — you can sign in now.</AlertDescription>
         </Alert>
       )}

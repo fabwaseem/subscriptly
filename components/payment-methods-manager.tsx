@@ -140,8 +140,8 @@ export function PaymentMethodsManager({ items }: { items: PaymentMethodItem[] })
             <Card key={item.id}>
               <CardContent className="space-y-2 pt-5">
                 <div className="flex items-center gap-3">
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Icon className="size-4.5" />
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Icon className="size-5" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">

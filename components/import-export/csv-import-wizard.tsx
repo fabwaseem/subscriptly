@@ -120,9 +120,9 @@ export function CsvImportWizard() {
       </CardHeader>
       <CardContent className="space-y-4">
         {done ? (
-          <div className="rounded-lg bg-emerald-500/10 px-4 py-3 text-sm">
+          <div className="rounded-xl border border-primary/25 bg-primary/[0.07] px-4 py-3 text-sm">
             <p className="flex items-center gap-2 font-medium">
-              <CheckCircle2 className="size-4 text-emerald-600" /> Import complete
+              <CheckCircle2 className="size-4 text-primary" /> Import complete
             </p>
             <p className="mt-1 text-muted-foreground">
               {done.importedRows} imported · {done.skippedRows} skipped as duplicates · {done.failedRows} failed validation.

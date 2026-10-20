@@ -12,6 +12,7 @@ import {
   LayoutGrid,
   List,
   Play,
+  ReceiptText,
   Search,
   Trash2,
 } from "@/components/icons";
@@ -67,11 +68,11 @@ export interface SubItem {
 }
 
 const STATUS_STYLES: Record<SubItem["status"], string> = {
-  ACTIVE: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
-  TRIAL: "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30",
-  PAUSED: "bg-slate-500/15 text-slate-600 dark:text-slate-300 border-slate-500/30",
-  CANCELLED: "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30",
-  EXPIRED: "bg-zinc-500/15 text-zinc-600 dark:text-zinc-400 border-zinc-500/30",
+  ACTIVE: "border-primary/25 bg-primary/10 text-primary",
+  TRIAL: "border-warning-border bg-warning-soft text-warning",
+  PAUSED: "border-border bg-muted text-muted-foreground",
+  CANCELLED: "border-destructive/25 bg-destructive/10 text-destructive",
+  EXPIRED: "border-border bg-muted text-muted-foreground",
 };
 
 type SortKey = "nextBilling" | "monthlyDesc" | "monthlyAsc" | "name";
@@ -146,12 +147,12 @@ export function SubscriptionsExplorer({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative min-w-52 flex-1 sm:max-w-xs">
-          <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search name, provider, tag…"
-            className="pl-8"
+            className="h-10 rounded-xl pl-9"
             aria-label="Search subscriptions"
           />
         </div>
@@ -223,7 +224,7 @@ export function SubscriptionsExplorer({
       </div>
 
       {selected.size > 0 && (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-accent/50 px-3 py-2 text-sm">
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-accent px-3 py-2 text-sm">
           <span className="font-medium">{selected.size} selected</span>
           {!showArchived ? (
             <>
@@ -264,16 +265,70 @@ export function SubscriptionsExplorer({
       {filtered.length === 0 ? (
         <Card>
           <CardContent className="py-14 text-center">
-            <p className="font-medium">{showArchived ? "No archived subscriptions" : "No subscriptions match"}</p>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <span className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <ReceiptText className="size-8" />
+            </span>
+            <p className="font-display text-lg font-semibold">
+              {showArchived ? "No archived subscriptions" : "No subscriptions match"}
+            </p>
+            <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
               {items.length === 0
                 ? "Add your first subscription to start tracking renewals and costs."
                 : "Try a different search or filter."}
             </p>
+            {items.length === 0 && !showArchived && (
+              <Button asChild className="mt-5">
+                <Link href="/app/subscriptions/new">Add your first subscription</Link>
+              </Button>
+            )}
           </CardContent>
         </Card>
       ) : view === "list" ? (
-        <div className="overflow-hidden rounded-xl border">
+        <>
+          <div className="space-y-3 md:hidden">
+            {filtered.map((item) => (
+              <Card key={item.id} className={selected.has(item.id) ? "border-primary/60 shadow-raised" : undefined}>
+                <CardContent className="py-1">
+                  <div className="flex items-start gap-3">
+                    <Checkbox
+                      aria-label={`Select ${item.name}`}
+                      checked={selected.has(item.id)}
+                      onCheckedChange={() => toggleSelected(item.id)}
+                      className="mt-1"
+                    />
+                    <ProviderChip name={item.provider ?? item.name} size="sm" />
+                    <div className="min-w-0 flex-1">
+                      <Link
+                        href={`/app/subscriptions/${item.id}`}
+                        className="block truncate font-semibold hover:underline"
+                      >
+                        {item.name}
+                      </Link>
+                      <p className="text-xs text-muted-foreground">
+                        {describeInterval(item.intervalCount, item.intervalUnit)}
+                        {item.categoryName ? ` · ${item.categoryName}` : ""}
+                      </p>
+                    </div>
+                    <Badge variant="outline" className={STATUS_STYLES[item.status]}>
+                      {item.status.charAt(0) + item.status.slice(1).toLowerCase()}
+                    </Badge>
+                  </div>
+                  <div className="mt-3 flex items-end justify-between border-t border-border pt-3">
+                    <p className="font-display text-xl font-semibold tracking-[-0.01em] tabular-nums">
+                      {formatMoney(item.monthlyMinor, item.currency)}
+                      <span className="text-xs font-normal text-muted-foreground">/mo</span>
+                    </p>
+                    <p className="text-right text-xs text-muted-foreground">
+                      {item.nextBillingISO
+                        ? `Next billing ${format(new Date(item.nextBillingISO), "MMM d")}`
+                        : "No upcoming charge"}
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          <div className="hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card md:block">
           <Table>
             <TableHeader>
               <TableRow>
@@ -343,21 +398,22 @@ export function SubscriptionsExplorer({
                       <span className="text-muted-foreground">—</span>
                     )}
                   </TableCell>
-                  <TableCell className="text-right font-medium">
+                  <TableCell className="text-right font-medium tabular-nums">
                     {formatMoney(item.monthlyMinor, item.currency)}
                   </TableCell>
-                  <TableCell className="text-right text-muted-foreground">
+                  <TableCell className="text-right text-muted-foreground tabular-nums">
                     {formatMoney(item.amountMinor, item.currency)}
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-        </div>
+          </div>
+        </>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((item) => (
-            <Card key={item.id} className={selected.has(item.id) ? "ring-2 ring-primary" : undefined}>
+            <Card key={item.id} className={selected.has(item.id) ? "border-primary/60 shadow-raised" : undefined}>
               <CardContent className="space-y-3 pt-5">
                 <div className="flex items-start gap-3">
                   <Checkbox
@@ -382,7 +438,7 @@ export function SubscriptionsExplorer({
                 </div>
                 <div className="flex items-end justify-between">
                   <div>
-                    <p className="text-xl font-bold">{formatMoney(item.monthlyMinor, item.currency)}<span className="text-xs font-normal text-muted-foreground">/mo</span></p>
+                    <p className="font-display text-2xl font-semibold tracking-[-0.01em] tabular-nums">{formatMoney(item.monthlyMinor, item.currency)}<span className="text-xs font-normal text-muted-foreground">/mo</span></p>
                     <p className="text-xs text-muted-foreground">{formatMoney(item.amountMinor, item.currency)} per charge</p>
                   </div>
                   <p className="text-right text-xs text-muted-foreground">

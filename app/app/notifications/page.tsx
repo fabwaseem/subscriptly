@@ -1,4 +1,5 @@
 import { NotificationList } from "@/components/notifications/notification-list";
+import { PageHeader } from "@/components/page-header";
 import { requireUser } from "@/lib/session";
 import * as notifications from "@/lib/services/notifications";
 
@@ -12,13 +13,10 @@ export default async function NotificationsPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Notifications</h1>
-        <p className="text-sm text-muted-foreground">
-          Renewal reminders, trial endings, and price increases — generated in-app from your
-          subscriptions and your reminder settings. In-app only; nothing here sends email.
-        </p>
-      </div>
+      <PageHeader
+        title="Notifications"
+        description="Renewal reminders, trial endings, and price increases — generated in-app from your subscriptions and your reminder settings. In-app only; nothing here sends email."
+      />
       <NotificationList
         items={rows.map((n) => ({
           id: n.id,

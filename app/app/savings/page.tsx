@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CheckCircle, PiggyBank } from "@/components/icons";
+import { PageHeader } from "@/components/page-header";
 import { InsightCard, KIND_META } from "@/components/savings/insight-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -73,26 +74,22 @@ export default async function SavingsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Savings assistant</h1>
-        <p className="text-sm text-muted-foreground">
-          A rules-based review of your {liveCount} live subscription{liveCount === 1 ? "" : "s"}. Every
-          suggestion shows its calculation and assumptions — it looks at price and billing patterns
-          only, never at how much you use a service.
-        </p>
-      </div>
+      <PageHeader
+        title="Savings assistant"
+        description={`A rules-based review of your ${liveCount} live subscription${liveCount === 1 ? "" : "s"}. Every suggestion shows its calculation and assumptions — it looks at price and billing patterns only, never at how much you use a service.`}
+      />
 
       {insights.length === 0 ? (
         <Card>
           <CardContent className="py-14 text-center">
-            <span className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-emerald-500/10">
+            <span className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-primary/10">
               {liveCount === 0 ? (
-                <PiggyBank className="size-6 text-muted-foreground" />
+                <PiggyBank className="size-8 text-muted-foreground" />
               ) : (
-                <CheckCircle className="size-6 text-emerald-500" />
+                <CheckCircle className="size-8 text-primary" />
               )}
             </span>
-            <p className="font-medium">
+            <p className="font-display text-lg font-semibold">
               {liveCount === 0 ? "No subscriptions to analyze yet" : "No savings opportunities found"}
             </p>
             <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
@@ -110,11 +107,14 @@ export default async function SavingsPage() {
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Card>
+            <Card className="border-primary/25 bg-primary/[0.05]">
               <CardContent className="pt-1">
                 <p className="text-xs font-medium text-muted-foreground">Potential monthly saving</p>
                 {totals.map(([currencyCode, total]) => (
-                  <p key={currencyCode} className="mt-1 text-3xl font-bold tracking-tight">
+                  <p
+                    key={currencyCode}
+                    className="mt-1 font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums"
+                  >
                     {formatMoney(total, currencyCode)}
                     <span className="text-sm font-normal text-muted-foreground">
                       {" "}
@@ -122,7 +122,7 @@ export default async function SavingsPage() {
                     </span>
                   </p>
                 ))}
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-2 text-xs text-muted-foreground">
                   Across {insights.length} insight{insights.length === 1 ? "" : "s"}
                   {totals.length > 1 ? " — totals are per currency and never combined" : ""}. Acting on
                   one insight can change others (e.g. cancelling removes its annual-billing tip).
@@ -135,8 +135,8 @@ export default async function SavingsPage() {
                   <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                     <meta.icon className="size-3.5" /> {meta.title}
                   </p>
-                  <p className="mt-1 text-3xl font-bold tracking-tight">{items.length}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">
+                  <p className="mt-1 font-display text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums">{items.length}</p>
+                  <p className="mt-2 text-xs text-muted-foreground">
                     {[...new Set(items.map((i) => i.currency))]
                       .map(
                         (c) =>
@@ -157,7 +157,7 @@ export default async function SavingsPage() {
           {grouped.map(({ kind, meta, items }) => (
             <section key={kind} aria-label={meta.title} className="space-y-3">
               <div>
-                <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+                <h2 className="flex items-center gap-2 font-display text-xl font-semibold tracking-[-0.01em]">
                   <meta.icon className="size-5 text-primary" />
                   {meta.title}
                   <span className="text-sm font-normal text-muted-foreground">

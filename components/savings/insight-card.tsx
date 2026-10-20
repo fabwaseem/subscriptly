@@ -46,7 +46,7 @@ const severityBadge: Record<
   medium: {
     variant: "secondary",
     label: "Medium",
-    className: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
+    className: "bg-warning-soft text-warning",
   },
   low: { variant: "outline", label: "Low" },
 };
@@ -73,7 +73,7 @@ export function InsightCard({
           </Badge>
         </div>
         <CardDescription className="flex items-baseline gap-1.5">
-          <span className="text-lg font-bold text-foreground">
+          <span className="font-display text-xl font-semibold tracking-[-0.01em] text-foreground tabular-nums">
             {formatMoney(insight.potentialMonthlySavingMinor, insight.currency)}
           </span>
           <span className="text-xs">potential / month</span>
