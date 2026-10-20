@@ -3,11 +3,12 @@ import Link from "next/link";
 import { Bot, Check, Key, ShieldCheck } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { CodeBlock } from "@/components/marketing/code-block";
+import { CodeSnippet } from "@/components/code-snippet";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { SectionHeading } from "@/components/marketing/feature-grid";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
+import { buildAgentSnippets } from "@/lib/agent-snippets";
 import { env } from "@/lib/env";
 import { getCurrentUser } from "@/lib/session";
 
@@ -46,26 +47,9 @@ export default async function AgentsPage() {
   const mcpUrl = `${base}/mcp`;
   const openApiUrl = `${base}/api/openapi.json`;
 
-  const claudeCode = `claude mcp add --transport http subscriptly ${mcpUrl} --header "Authorization: Bearer subk_YOUR_KEY"`;
-  const claudeDesktop = `{
-  "mcpServers": {
-    "subscriptly": {
-      "command": "npx",
-      "args": [
-        "-y", "mcp-remote", "${mcpUrl}",
-        "--header", "Authorization: Bearer subk_YOUR_KEY"
-      ]
-    }
-  }
-}`;
-  const cursor = `{
-  "mcpServers": {
-    "subscriptly": {
-      "url": "${mcpUrl}",
-      "headers": { "Authorization": "Bearer subk_YOUR_KEY" }
-    }
-  }
-}`;
+  // Snippet strings are defined once in lib/agent-snippets.ts — the same
+  // source Settings → AI agents & API keys renders — so they can't drift.
+  const snippets = buildAgentSnippets(mcpUrl, openApiUrl);
 
   return (
     <div className="flex min-h-full flex-col bg-background">
@@ -91,7 +75,8 @@ export default async function AgentsPage() {
               </Button>
             </div>
             <p className="mt-6 font-mono text-sm text-muted-foreground">
-              MCP endpoint: <span className="text-foreground">{mcpUrl}</span>
+              MCP endpoint:{" "}
+              <span className="text-foreground [overflow-wrap:anywhere]">{mcpUrl}</span>
             </p>
           </div>
         </section>
@@ -104,7 +89,7 @@ export default async function AgentsPage() {
             />
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {CAPABILITIES.map((capability, index) => (
-                <Card key={capability.title}>
+                <Card key={capability.title} className="h-full">
                   <CardContent className="pt-6">
                     <p className="font-mono text-[11px] text-muted-foreground">
                       0{index + 1}
@@ -130,8 +115,8 @@ export default async function AgentsPage() {
               title="Three minutes, one key"
               description="Create a key in Settings → AI agents & API keys, then paste it into your client. Replace subk_YOUR_KEY below with the key you copied — it's shown only once."
             />
-            <div className="mt-12 grid gap-8 lg:grid-cols-3">
-              <div className="space-y-4">
+            <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-3">
+              <div className="flex h-full flex-col gap-4 rounded-2xl border bg-card p-5 shadow-card sm:p-6">
                 <h3 className="flex items-center gap-2 font-display text-xl font-semibold">
                   <Bot className="size-5 text-primary" /> Claude
                 </h3>
@@ -139,10 +124,10 @@ export default async function AgentsPage() {
                   Claude Code takes one terminal command. Claude Desktop and other clients that
                   start local commands can use the same endpoint through mcp-remote.
                 </p>
-                <CodeBlock label="Terminal — Claude Code" code={claudeCode} />
-                <CodeBlock label="claude_desktop_config.json" code={claudeDesktop} />
+                <CodeSnippet label="Terminal — Claude Code" code={snippets.claudeCode} language="shell" />
+                <CodeSnippet label="claude_desktop_config.json" code={snippets.claudeDesktop} language="json" />
               </div>
-              <div className="space-y-4">
+              <div className="flex h-full flex-col gap-4 rounded-2xl border bg-card p-5 shadow-card sm:p-6">
                 <h3 className="flex items-center gap-2 font-display text-xl font-semibold">
                   <Bot className="size-5 text-primary" /> ChatGPT
                 </h3>
@@ -151,14 +136,14 @@ export default async function AgentsPage() {
                   OpenAPI schema URL. When ChatGPT asks for authentication, choose API key (Bearer)
                   and paste your key.
                 </p>
-                <CodeBlock label="OpenAPI schema URL" code={openApiUrl} />
+                <CodeSnippet label="OpenAPI schema URL" code={openApiUrl} />
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   The schema covers subscriptions, categories, payment methods, dashboard totals
                   and upcoming renewals under{" "}
                   <span className="font-mono text-[13px]">/api/v1</span>.
                 </p>
               </div>
-              <div className="space-y-4">
+              <div className="flex h-full flex-col gap-4 rounded-2xl border bg-card p-5 shadow-card sm:p-6">
                 <h3 className="flex items-center gap-2 font-display text-xl font-semibold">
                   <Bot className="size-5 text-primary" /> Cursor
                 </h3>
@@ -167,7 +152,7 @@ export default async function AgentsPage() {
                   (or your project&apos;s .cursor/mcp.json). Any MCP client that supports remote
                   servers with headers works the same way.
                 </p>
-                <CodeBlock label="mcp.json" code={cursor} />
+                <CodeSnippet label="mcp.json" code={snippets.cursor} language="json" />
               </div>
             </div>
           </div>

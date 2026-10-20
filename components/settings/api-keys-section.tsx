@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
 import { toast } from "sonner";
-import { AlertCircle, Bot, Check, Copy, Key, Plus, ShieldCheck, Trash2 } from "@/components/icons";
+import { AlertCircle, Bot, Key, Plus, ShieldCheck, Trash2 } from "@/components/icons";
 import { errorMessage } from "@/lib/error-messages";
 import { cn } from "@/lib/utils";
+import { CodeSnippet, CopyButton, type SnippetLanguage } from "@/components/code-snippet";
+import { buildAgentSnippets } from "@/lib/agent-snippets";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -39,59 +41,12 @@ export interface ApiKeyItem {
   createdAt: string;
 }
 
-async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-      return true;
-    } catch {
-      return false;
-    } finally {
-      document.body.removeChild(ta);
-    }
-  }
-}
-
-function CopyButton({ text, label }: { text: string; label: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <Button
-      type="button"
-      variant="outline"
-      size="sm"
-      aria-label={label}
-      onClick={async () => {
-        if (await copyText(text)) {
-          setCopied(true);
-          window.setTimeout(() => setCopied(false), 2000);
-        } else {
-          toast.error("Could not copy — please select and copy it manually.");
-        }
-      }}
-    >
-      {copied ? <Check className="mr-1 size-4" /> : <Copy className="mr-1 size-4" />}
-      {copied ? "Copied" : "Copy"}
-    </Button>
-  );
-}
-
-/** Code panels scroll with a thin, tinted scrollbar — never the raw OS bar. */
-const CODE_SCROLL_CLASS =
-  "overflow-x-auto [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-foreground/20 [&::-webkit-scrollbar-track]:bg-transparent [scrollbar-width:thin] [scrollbar-color:color-mix(in_srgb,var(--foreground)_20%,transparent)_transparent]";
-
 type ClientTab = "claude" | "cursor" | "chatgpt";
 
-const CLIENT_TABS: { id: ClientTab; label: string; panelTitle: string }[] = [
-  { id: "claude", label: "Claude Code", panelTitle: "Claude Code — terminal" },
-  { id: "cursor", label: "Cursor", panelTitle: "Cursor — ~/.cursor/mcp.json" },
-  { id: "chatgpt", label: "ChatGPT", panelTitle: "ChatGPT — GPT Actions" },
+const CLIENT_TABS: { id: ClientTab; label: string; panelTitle: string; language: SnippetLanguage }[] = [
+  { id: "claude", label: "Claude Code", panelTitle: "Claude Code — terminal", language: "shell" },
+  { id: "cursor", label: "Cursor", panelTitle: "Cursor — ~/.cursor/mcp.json", language: "json" },
+  { id: "chatgpt", label: "ChatGPT", panelTitle: "ChatGPT — GPT Actions", language: "text" },
 ];
 
 function EndpointCard({
@@ -111,9 +66,7 @@ function EndpointCard({
         </p>
         <CopyButton text={value} label={copyLabel} />
       </div>
-      <p className="mt-2 truncate font-mono text-xs" title={value}>
-        {value}
-      </p>
+      <p className="mt-1.5 font-mono text-xs [overflow-wrap:anywhere]">{value}</p>
     </div>
   );
 }
@@ -135,22 +88,13 @@ export function ApiKeysSection({
   const [revoking, setRevoking] = useState<ApiKeyItem | null>(null);
   const [clientTab, setClientTab] = useState<ClientTab>("claude");
 
-  const claudeSnippet = `claude mcp add --transport http subscriptly ${mcpUrl} --header "Authorization: Bearer subk_YOUR_KEY"`;
-  const cursorSnippet = `{
-  "mcpServers": {
-    "subscriptly": {
-      "url": "${mcpUrl}",
-      "headers": { "Authorization": "Bearer subk_YOUR_KEY" }
-    }
-  }
-}`;
-  const chatGptSnippet = `OpenAPI schema URL: ${openApiUrl}
-Authentication: API key — paste your subk_… key when ChatGPT asks.`;
-
+  // Snippet strings are defined once in lib/agent-snippets.ts and rendered
+  // by the shared CodeSnippet — the same source the /agents guide uses.
+  const snippetSet = buildAgentSnippets(mcpUrl, openApiUrl);
   const snippets: Record<ClientTab, string> = {
-    claude: claudeSnippet,
-    cursor: cursorSnippet,
-    chatgpt: chatGptSnippet,
+    claude: snippetSet.claudeCode,
+    cursor: snippetSet.cursor,
+    chatgpt: snippetSet.chatGpt,
   };
   const activeTab = CLIENT_TABS.find((t) => t.id === clientTab) ?? CLIENT_TABS[0];
 
@@ -233,7 +177,7 @@ Authentication: API key — paste your subk_… key when ChatGPT asks.`;
             .
           </p>
 
-          {/* Segmented per-client setup: one snippet at a time. */}
+          {/* Segmented per-client setup: one snippet at a time, never scrolling. */}
           <div
             role="tablist"
             aria-label="Client setup"
@@ -256,17 +200,11 @@ Authentication: API key — paste your subk_… key when ChatGPT asks.`;
               </button>
             ))}
           </div>
-          <div className="min-w-0 overflow-hidden rounded-xl border bg-muted/40">
-            <div className="flex items-center justify-between gap-2 border-b px-3.5 py-2">
-              <p className="truncate text-xs font-medium text-muted-foreground">
-                {activeTab.panelTitle}
-              </p>
-              <CopyButton text={snippets[clientTab]} label={`Copy ${activeTab.panelTitle}`} />
-            </div>
-            <pre className={cn(CODE_SCROLL_CLASS, "p-3.5 font-mono text-xs leading-relaxed")}>
-              {snippets[clientTab]}
-            </pre>
-          </div>
+          <CodeSnippet
+            label={activeTab.panelTitle}
+            code={snippets[clientTab]}
+            language={activeTab.language}
+          />
         </div>
 
         {/* -- Keys ----------------------------------------------------- */}
@@ -281,12 +219,7 @@ Authentication: API key — paste your subk_… key when ChatGPT asks.`;
                 recovered. Anyone with this key can manage your subscriptions.
               </p>
               <div className="flex flex-wrap items-center gap-2">
-                <code
-                  className={cn(
-                    CODE_SCROLL_CLASS,
-                    "min-w-0 flex-1 rounded-md bg-background px-2.5 py-2 font-mono text-xs whitespace-nowrap",
-                  )}
-                >
+                <code className="min-w-0 flex-1 rounded-md bg-background px-2.5 py-2 font-mono text-xs break-all">
                   {revealed.fullKey}
                 </code>
                 <CopyButton text={revealed.fullKey} label="Copy the new API key" />
