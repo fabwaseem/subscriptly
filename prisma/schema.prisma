@@ -1,0 +1,312 @@
+// Subscriptly — Prisma schema
+// Money is stored as integer minor units (cents) + explicit ISO currency code.
+// Recurrence is stored explicitly: intervalCount x intervalUnit, anchored at billingAnchor.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Better Auth models (shape mirrors `@better-auth/cli generate` output)
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String   @id
+  name          String
+  email         String
+  emailVerified Boolean  @default(false)
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions Session[]
+  accounts Account[]
+
+  subscriptions   Subscription[]
+  categories      Category[]
+  paymentMethods  PaymentMethod[]
+  charges         Charge[]
+  priceHistory    PriceHistory[]
+  notifications   Notification[]
+  preferences     UserPreferences?
+  importJobs      ImportJob[]
+  activityLogs    ActivityLog[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("verification")
+}
+
+// ---------------------------------------------------------------------------
+// Application enums
+// ---------------------------------------------------------------------------
+
+enum IntervalUnit {
+  WEEK
+  MONTH
+  QUARTER
+  YEAR
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  TRIAL
+  PAUSED
+  CANCELLED
+  EXPIRED
+}
+
+enum PaymentMethodType {
+  CARD
+  BANK
+  PAYPAL
+  OTHER
+}
+
+enum NotificationKind {
+  RENEWAL_REMINDER
+  TRIAL_EXPIRING
+  PRICE_INCREASE
+  WEEKLY_SUMMARY
+}
+
+enum ImportStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+// ---------------------------------------------------------------------------
+// Application models — every user-owned row carries userId (ownership).
+// ---------------------------------------------------------------------------
+
+model Category {
+  id        String   @id @default(uuid(7))
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  color     String   @default("#6366f1")
+  icon      String?
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  subscriptions Subscription[]
+
+  @@unique([userId, name])
+  @@index([userId])
+  @@map("category")
+}
+
+model PaymentMethod {
+  id          String            @id @default(uuid(7))
+  userId      String
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  type        PaymentMethodType @default(CARD)
+  brand       String?
+  last4       String?
+  expiryMonth Int?
+  expiryYear  Int?
+  isDefault   Boolean           @default(false)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  subscriptions Subscription[]
+
+  @@index([userId])
+  @@map("payment_method")
+}
+
+model Subscription {
+  id     String @id @default(uuid(7))
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name        String
+  provider    String?
+  website     String?
+  description String?
+
+  // Money: integer minor units + ISO 4217 currency code.
+  amountMinor Int
+  currency    String @default("USD")
+
+  // Recurrence: every `intervalCount` x `intervalUnit`, anchored at billingAnchor (UTC).
+  intervalCount Int          @default(1)
+  intervalUnit  IntervalUnit @default(MONTH)
+  billingAnchor DateTime
+  startDate     DateTime
+  trialEndsAt   DateTime?
+
+  status     SubscriptionStatus @default(ACTIVE)
+  notes      String?
+  tags       String[]           @default([])
+  archivedAt DateTime?
+
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  paymentMethodId String?
+  paymentMethod   PaymentMethod? @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull)
+
+  charges       Charge[]
+  priceHistory  PriceHistory[]
+  notifications Notification[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, status])
+  @@index([userId, billingAnchor])
+  @@index([userId, categoryId])
+  @@map("subscription")
+}
+
+model Charge {
+  id             String       @id @default(uuid(7))
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  amountMinor    Int
+  currency       String
+  chargedAt      DateTime
+  note           String?
+  createdAt      DateTime     @default(now())
+
+  @@index([userId, chargedAt])
+  @@index([subscriptionId])
+  @@map("charge")
+}
+
+model PriceHistory {
+  id             String       @id @default(uuid(7))
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  amountMinor    Int
+  currency       String
+  effectiveAt    DateTime     @default(now())
+  createdAt      DateTime     @default(now())
+
+  @@index([subscriptionId, effectiveAt])
+  @@index([userId])
+  @@map("price_history")
+}
+
+model Notification {
+  id             String           @id @default(uuid(7))
+  userId         String
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind           NotificationKind
+  title          String
+  body           String
+  subscriptionId String?
+  subscription   Subscription?    @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  dedupeKey      String?
+  readAt         DateTime?
+  createdAt      DateTime         @default(now())
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, createdAt])
+  @@map("notification")
+}
+
+model UserPreferences {
+  id                   String   @id @default(uuid(7))
+  userId               String   @unique
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currency             String   @default("USD")
+  timezone             String   @default("UTC")
+  theme                String   @default("system")
+  weeklySummaryEnabled Boolean  @default(true)
+  emailNotifications   Boolean  @default(true)
+  renewalReminderDays  Int      @default(7)
+  trialReminderDays    Int      @default(3)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@map("user_preferences")
+}
+
+model ImportJob {
+  id           String       @id @default(uuid(7))
+  userId       String
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status       ImportStatus @default(PENDING)
+  totalRows    Int          @default(0)
+  importedRows Int          @default(0)
+  failedRows   Int          @default(0)
+  errorsJson   Json?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([userId, createdAt])
+  @@map("import_job")
+}
+
+model ActivityLog {
+  id         String   @id @default(uuid(7))
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action     String
+  entityType String?
+  entityId   String?
+  metaJson   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@map("activity_log")
+}
