@@ -3,6 +3,7 @@
 import { useTransition } from "react";
 import { Download, FileJson, FileSpreadsheet } from "@/components/icons";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/error-messages";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -30,7 +31,7 @@ export function ExportPanel() {
         download(file.filename, file.content, type);
         toast.success(`${label} downloaded`);
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Export failed");
+        toast.error(errorMessage(error, "Export failed"));
       }
     });
   }

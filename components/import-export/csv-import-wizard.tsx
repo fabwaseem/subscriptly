@@ -4,6 +4,7 @@ import { useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, CircleAlert, Copy, Upload } from "@/components/icons";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/error-messages";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -80,7 +81,7 @@ export function CsvImportWizard() {
         setPreview(result);
         setStep(3);
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Could not preview this CSV");
+        toast.error(errorMessage(error, "Could not preview this CSV"));
       }
     });
   }
@@ -97,7 +98,7 @@ export function CsvImportWizard() {
         toast.success(`Imported ${result.importedRows} subscription(s)`);
         router.refresh();
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Import failed");
+        toast.error(errorMessage(error, "Import failed"));
       }
     });
   }

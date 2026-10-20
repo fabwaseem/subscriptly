@@ -4,6 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { FileJson, Upload } from "@/components/icons";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/error-messages";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
@@ -35,7 +36,7 @@ export function JsonRestore() {
         toast.success("Backup restored");
         router.refresh();
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Restore failed — check the backup format");
+        toast.error(errorMessage(error, "Restore failed — check the backup format"));
       }
     });
   }

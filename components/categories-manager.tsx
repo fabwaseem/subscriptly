@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Pencil, Plus, Trash2 } from "@/components/icons";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/error-messages";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -77,7 +78,7 @@ export function CategoriesManager({ items }: { items: CategoryItem[] }) {
         setDialogOpen(false);
         router.refresh();
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Could not save category");
+        toast.error(errorMessage(error, "Could not save category"));
       }
     });
   }
@@ -91,7 +92,7 @@ export function CategoriesManager({ items }: { items: CategoryItem[] }) {
         setDeleting(null);
         router.refresh();
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Could not delete category");
+        toast.error(errorMessage(error, "Could not delete category"));
       }
     });
   }

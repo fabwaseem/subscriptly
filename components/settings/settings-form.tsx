@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Bell, Download } from "@/components/icons";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/error-messages";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -52,7 +53,7 @@ export function SettingsForm({ initial }: { initial: PreferencesInput }) {
         toast.success("Settings saved");
         router.refresh();
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Could not save settings");
+        toast.error(errorMessage(error, "Could not save settings"));
       }
     });
   }

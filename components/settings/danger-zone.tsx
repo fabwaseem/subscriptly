@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { TriangleAlert } from "@/components/icons";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/error-messages";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -33,7 +34,7 @@ export function DangerZone() {
         router.push("/");
         router.refresh();
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Could not delete your account");
+        toast.error(errorMessage(error, "Could not delete your account"));
         setOpen(false);
       }
     });

@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CreditCard, Landmark, Pencil, Plus, Trash2, Wallet } from "@/components/icons";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/error-messages";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,16 +25,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
+  EMPTY_PAYMENT_METHOD_FORM,
+  PaymentMethodFields,
+  paymentMethodPayloadError,
+  toPaymentMethodPayload,
+  type PaymentMethodFormState,
+} from "@/components/payment-method-fields";
 import {
   createPaymentMethodAction,
   deletePaymentMethodAction,
@@ -61,36 +59,33 @@ export function PaymentMethodsManager({ items }: { items: PaymentMethodItem[] })
   const [editing, setEditing] = useState<PaymentMethodItem | null>(null);
   const [deleting, setDeleting] = useState<PaymentMethodItem | null>(null);
 
-  const [name, setName] = useState("");
-  const [type, setType] = useState<PaymentMethodItem["type"]>("CARD");
-  const [brand, setBrand] = useState("");
-  const [last4, setLast4] = useState("");
-  const [expiryMonth, setExpiryMonth] = useState("");
-  const [expiryYear, setExpiryYear] = useState("");
-  const [isDefault, setIsDefault] = useState(false);
+  const [formState, setFormState] = useState<PaymentMethodFormState>(EMPTY_PAYMENT_METHOD_FORM);
 
   function fill(item: PaymentMethodItem | null) {
     setEditing(item);
-    setName(item?.name ?? "");
-    setType(item?.type ?? "CARD");
-    setBrand(item?.brand ?? "");
-    setLast4(item?.last4 ?? "");
-    setExpiryMonth(item?.expiryMonth ? String(item.expiryMonth) : "");
-    setExpiryYear(item?.expiryYear ? String(item.expiryYear) : "");
-    setIsDefault(item?.isDefault ?? false);
+    setFormState(
+      item
+        ? {
+            name: item.name,
+            type: item.type,
+            brand: item.brand ?? "",
+            last4: item.last4 ?? "",
+            expiryMonth: item.expiryMonth ? String(item.expiryMonth) : "",
+            expiryYear: item.expiryYear ? String(item.expiryYear) : "",
+            isDefault: item.isDefault,
+          }
+        : EMPTY_PAYMENT_METHOD_FORM,
+    );
     setDialogOpen(true);
   }
 
   function save() {
-    const payload = {
-      name,
-      type,
-      brand: brand || null,
-      last4: last4 || null,
-      expiryMonth: expiryMonth ? Number(expiryMonth) : null,
-      expiryYear: expiryYear ? Number(expiryYear) : null,
-      isDefault,
-    };
+    const payload = toPaymentMethodPayload(formState);
+    const validationError = paymentMethodPayloadError(payload);
+    if (validationError) {
+      toast.error(validationError);
+      return;
+    }
     startTransition(async () => {
       try {
         if (editing) {
@@ -103,7 +98,7 @@ export function PaymentMethodsManager({ items }: { items: PaymentMethodItem[] })
         setDialogOpen(false);
         router.refresh();
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Could not save payment method");
+        toast.error(errorMessage(error, "Could not save payment method"));
       }
     });
   }
@@ -117,7 +112,7 @@ export function PaymentMethodsManager({ items }: { items: PaymentMethodItem[] })
         setDeleting(null);
         router.refresh();
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Could not remove payment method");
+        toast.error(errorMessage(error, "Could not remove payment method"));
       }
     });
   }
@@ -181,53 +176,10 @@ export function PaymentMethodsManager({ items }: { items: PaymentMethodItem[] })
           <DialogHeader>
             <DialogTitle>{editing ? "Edit payment method" : "Add payment method"}</DialogTitle>
           </DialogHeader>
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="pm-name">Label *</FieldLabel>
-              <Input id="pm-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Visa ···· 4242" />
-            </Field>
-            <div className="grid grid-cols-2 gap-4">
-              <Field>
-                <FieldLabel>Type</FieldLabel>
-                <Select value={type} onValueChange={(v) => setType(v as PaymentMethodItem["type"])}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="CARD">Card</SelectItem>
-                    <SelectItem value="BANK">Bank account</SelectItem>
-                    <SelectItem value="PAYPAL">PayPal</SelectItem>
-                    <SelectItem value="OTHER">Other</SelectItem>
-                  </SelectContent>
-                </Select>
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="pm-brand">Brand</FieldLabel>
-                <Input id="pm-brand" value={brand} onChange={(e) => setBrand(e.target.value)} placeholder="Visa" />
-              </Field>
-            </div>
-            <div className="grid grid-cols-3 gap-4">
-              <Field>
-                <FieldLabel htmlFor="pm-last4">Last 4</FieldLabel>
-                <Input id="pm-last4" value={last4} maxLength={4} onChange={(e) => setLast4(e.target.value.replace(/\D/g, ""))} placeholder="4242" />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="pm-month">Exp. month</FieldLabel>
-                <Input id="pm-month" value={expiryMonth} maxLength={2} onChange={(e) => setExpiryMonth(e.target.value.replace(/\D/g, ""))} placeholder="08" />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="pm-year">Exp. year</FieldLabel>
-                <Input id="pm-year" value={expiryYear} maxLength={4} onChange={(e) => setExpiryYear(e.target.value.replace(/\D/g, ""))} placeholder="2028" />
-              </Field>
-            </div>
-            <Field orientation="horizontal">
-              <Switch checked={isDefault} onCheckedChange={setIsDefault} id="pm-default" />
-              <FieldLabel htmlFor="pm-default">Default payment method</FieldLabel>
-            </Field>
-          </FieldGroup>
+          <PaymentMethodFields value={formState} onChange={setFormState} />
           <DialogFooter>
             <Button variant="ghost" onClick={() => setDialogOpen(false)}>Cancel</Button>
-            <Button onClick={save} disabled={!name.trim()}>Save</Button>
+            <Button onClick={save} disabled={!formState.name.trim()}>Save</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

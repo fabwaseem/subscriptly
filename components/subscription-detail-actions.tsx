@@ -16,6 +16,7 @@ import {
   Trash2,
 } from "@/components/icons";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/error-messages";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -78,7 +79,7 @@ export function SubscriptionDetailActions({ id, name, status, archived, defaultC
         after?.();
         router.refresh();
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Action failed");
+        toast.error(errorMessage(error, "Action failed"));
       }
     });
   }

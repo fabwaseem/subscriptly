@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BellOff, Check, CheckCheck, Clock, Sparkles, Trash2, TrendingUp } from "@/components/icons";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/error-messages";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -54,7 +55,7 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
         toast.success(success);
         router.refresh();
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Something went wrong");
+        toast.error(errorMessage(error, "Something went wrong — please try again."));
       }
     });
   }
