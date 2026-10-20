@@ -455,13 +455,26 @@ export default async function DashboardPage() {
             ) : (
               <ul className="divide-y">
                 {data.recentActivity.map((entry) => {
-                  const meta = (entry.metaJson ?? {}) as { name?: string };
+                  const meta = (entry.metaJson ?? {}) as {
+                    name?: string;
+                    source?: string;
+                    apiKeyName?: string;
+                  };
+                  const viaAgent =
+                    meta.source === "mcp" || meta.source === "api"
+                      ? `via ${meta.source === "mcp" ? "MCP" : "API"}${meta.apiKeyName ? ` · ${meta.apiKeyName}` : ""}`
+                      : null;
                   return (
                     <li key={entry.id} className="flex items-center justify-between py-2 text-sm">
                       <span>
                         {actionLabel(entry.action)}
                         {meta.name ? (
                           <span className="text-muted-foreground"> — {meta.name}</span>
+                        ) : null}
+                        {viaAgent ? (
+                          <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
+                            {viaAgent}
+                          </span>
                         ) : null}
                       </span>
                       <span className="text-xs text-muted-foreground">

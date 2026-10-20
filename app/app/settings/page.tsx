@@ -3,10 +3,13 @@ import { Settings } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
+import { ApiKeysSection } from "@/components/settings/api-keys-section";
 import { DangerZone } from "@/components/settings/danger-zone";
 import { SettingsForm } from "@/components/settings/settings-form";
 import { prisma } from "@/lib/db";
+import { env } from "@/lib/env";
 import { requireUser } from "@/lib/session";
+import { listApiKeys } from "@/lib/services/api-keys";
 import { getPreferences } from "@/lib/services/preferences";
 
 export const metadata = { title: "Settings" };
@@ -23,10 +26,19 @@ function initials(name: string) {
 
 export default async function SettingsPage() {
   const user = await requireUser();
-  const [prefs, record] = await Promise.all([
+  const [prefs, record, apiKeyRows] = await Promise.all([
     getPreferences(user.id),
     prisma.user.findUnique({ where: { id: user.id }, select: { createdAt: true } }),
+    listApiKeys(user.id),
   ]);
+  const apiKeys = apiKeyRows.map((key) => ({
+    id: key.id,
+    name: key.name,
+    keyPrefix: key.keyPrefix,
+    lastUsedAt: key.lastUsedAt ? key.lastUsedAt.toISOString() : null,
+    revokedAt: key.revokedAt ? key.revokedAt.toISOString() : null,
+    createdAt: key.createdAt.toISOString(),
+  }));
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
@@ -63,6 +75,12 @@ export default async function SettingsPage() {
           renewalReminderDays: prefs.renewalReminderDays,
           trialReminderDays: prefs.trialReminderDays,
         }}
+      />
+
+      <ApiKeysSection
+        initialKeys={apiKeys}
+        mcpUrl={`${env.NEXT_PUBLIC_APP_URL}/mcp`}
+        openApiUrl={`${env.NEXT_PUBLIC_APP_URL}/api/openapi.json`}
       />
 
       <DangerZone />

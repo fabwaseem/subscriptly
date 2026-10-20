@@ -16,6 +16,7 @@ import {
   BanIcon,
   BarChartIcon,
   BellOffIcon,
+  BotIcon,
   Calendar03Icon,
   CalendarClockIcon,
   CalendarPlus01Icon,
@@ -40,6 +41,7 @@ import {
   Home01Icon,
   IdentityCardIcon,
   InformationCircleIcon,
+  Key01Icon,
   LandmarkIcon,
   Layers01Icon,
   LayoutListIcon,
@@ -109,6 +111,7 @@ export const Ban = makeIcon(BanIcon);
 export const BarChart3 = makeIcon(BarChartIcon);
 export const Bell = makeIcon(Notification03Icon);
 export const BellOff = makeIcon(BellOffIcon);
+export const Bot = makeIcon(BotIcon);
 export const CalendarClock = makeIcon(CalendarClockIcon);
 export const CalendarDays = makeIcon(Calendar03Icon);
 export const CalendarPlus = makeIcon(CalendarPlus01Icon);
@@ -144,6 +147,7 @@ export const HeartPulse = makeIcon(HeartPulseIcon);
 export const Home = makeIcon(Home01Icon);
 export const IdCard = makeIcon(IdentityCardIcon);
 export const InfoIcon = makeIcon(InformationCircleIcon);
+export const Key = makeIcon(Key01Icon);
 export const Landmark = makeIcon(LandmarkIcon);
 export const Layers = makeIcon(Layers01Icon);
 export const LayoutGrid = makeIcon(GridViewIcon);
