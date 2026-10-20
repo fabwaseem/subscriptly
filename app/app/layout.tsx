@@ -25,7 +25,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <SidebarProvider>
-      <AppSidebar user={{ name: user.name, email: user.email }} />
+      <AppSidebar user={{ name: user.name, email: user.email }} unreadCount={unreadCount} />
       <SidebarInset>
         <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-border bg-background/85 px-4 backdrop-blur md:px-6">
           <SidebarTrigger className="-ml-1" />

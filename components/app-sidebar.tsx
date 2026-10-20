@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import {
+  ArrowUpDown,
   Bell,
   CalendarDays,
   ChartPie,
@@ -15,6 +16,7 @@ import {
   ReceiptText,
   Settings,
   Tags,
+  type AppIcon,
 } from "@/components/icons";
 import {
   Sidebar,
@@ -38,6 +40,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { BrandMark } from "@/components/brand-mark";
+import { providerColor } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 import { signOut } from "@/lib/auth-client";
 
 const NAV_MAIN = [
@@ -56,6 +60,8 @@ const NAV_MANAGE = [
   { href: "/app/settings", label: "Settings", icon: Settings },
 ];
 
+type NavEntry = { href: string; label: string; icon: AppIcon };
+
 function initials(name: string) {
   return name
     .split(" ")
@@ -66,7 +72,105 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-export function AppSidebar({ user }: { user: { name: string; email: string } }) {
+/**
+ * One nav row. The active item keeps the gliding layout pill, gains a slim
+ * green accent bar + soft glow, and its icon scales up in brand green.
+ * Inactive rows get a left-to-right background sweep on hover, a nudging
+ * icon and a firmer label. Everything is transform/opacity only.
+ */
+function NavItem({
+  item,
+  active,
+  delay,
+  badge,
+}: {
+  item: NavEntry;
+  active: boolean;
+  delay: number;
+  badge?: number;
+}) {
+  const Icon = item.icon;
+  return (
+    <SidebarMenuItem className="sidebar-enter" style={{ animationDelay: `${delay}ms` }}>
+      <SidebarMenuButton
+        asChild
+        isActive={active}
+        tooltip={item.label}
+        className={cn(
+          "relative transition-[width,height,padding,transform] duration-200 hover:bg-transparent active:scale-[0.98] active:bg-transparent data-active:bg-transparent motion-reduce:transition-none",
+          badge ? "pr-9" : undefined,
+        )}
+      >
+        <Link href={item.href}>
+          {active && (
+            <>
+              <motion.span
+                aria-hidden="true"
+                layoutId="sidebar-active-pill"
+                className="absolute inset-0 rounded-lg bg-sidebar-accent shadow-[0_1px_8px_-2px] shadow-primary/30"
+                transition={{ type: "spring", stiffness: 500, damping: 40, mass: 0.8 }}
+              />
+              <motion.span
+                aria-hidden="true"
+                layoutId="sidebar-active-bar"
+                className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-primary"
+                transition={{ type: "spring", stiffness: 500, damping: 40, mass: 0.8 }}
+              />
+            </>
+          )}
+          {!active && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-lg bg-sidebar-accent/60 opacity-0 transition-[transform,opacity] duration-300 ease-out group-hover/menu-button:scale-x-100 group-hover/menu-button:opacity-100 motion-reduce:transition-none"
+            />
+          )}
+          <span
+            className={cn(
+              "relative flex shrink-0 transition-[transform,color] duration-200 ease-out group-hover/menu-button:translate-x-0.5 motion-reduce:transition-none",
+              active && "scale-110 text-primary",
+            )}
+          >
+            <Icon />
+            {badge ? (
+              <span
+                aria-hidden="true"
+                className="absolute -top-1 -right-1 hidden size-2 rounded-full bg-primary ring-2 ring-sidebar group-data-[collapsible=icon]:block"
+              />
+            ) : null}
+          </span>
+          <span className="relative group-hover/menu-button:font-medium">
+            {item.label}
+            {badge ? <span className="sr-only">, {badge} unread</span> : null}
+          </span>
+        </Link>
+      </SidebarMenuButton>
+      {badge ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-2 flex h-[18px] min-w-[18px] -translate-y-1/2 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground tabular-nums group-data-[collapsible=icon]:hidden"
+        >
+          <motion.span
+            key={badge}
+            initial={{ scale: 0.4, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 600, damping: 22 }}
+            className="tabular-nums"
+          >
+            {badge > 9 ? "9+" : badge}
+          </motion.span>
+        </span>
+      ) : null}
+    </SidebarMenuItem>
+  );
+}
+
+export function AppSidebar({
+  user,
+  unreadCount = 0,
+}: {
+  user: { name: string; email: string };
+  unreadCount?: number;
+}) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -82,92 +186,106 @@ export function AppSidebar({ user }: { user: { name: string; email: string } }) 
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <Link href="/app" className="flex items-center gap-2.5 px-1.5 py-1.5">
-          <BrandMark className="size-8" />
+        <Link
+          href="/app"
+          className="group/brand sidebar-enter flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+          style={{ animationDelay: "0ms" }}
+        >
+          <span className="relative shrink-0">
+            <BrandMark className="size-8 transition-shadow duration-300 group-hover/brand:shadow-[0_0_0_1.5px_var(--sidebar-primary),0_6px_18px_-6px_var(--sidebar-primary)] motion-reduce:transition-none" />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl"
+            >
+              <span className="absolute inset-0 -translate-x-[130%] bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-500 ease-out group-hover/brand:translate-x-[130%] motion-reduce:hidden" />
+            </span>
+          </span>
           <span className="font-display text-[17px] font-semibold tracking-[-0.02em] group-data-[collapsible=icon]:hidden">
-            Subscriptly
+            Subscriptly<span className="text-primary">.</span>
           </span>
         </Link>
       </SidebarHeader>
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Track</SidebarGroupLabel>
+          <SidebarGroupLabel
+            className="sidebar-enter tracking-[0.14em]"
+            style={{ animationDelay: "40ms" }}
+          >
+            Track
+            <span aria-hidden="true" className="ml-1 h-px flex-1 bg-sidebar-border/80" />
+          </SidebarGroupLabel>
           <SidebarMenu>
-            {NAV_MAIN.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={isActive(item.href)}
-                  tooltip={item.label}
-                  className="relative data-active:bg-transparent"
-                >
-                  <Link href={item.href}>
-                    {isActive(item.href) && (
-                      <motion.span
-                        aria-hidden="true"
-                        layoutId="sidebar-active-pill"
-                        className="absolute inset-0 rounded-lg bg-sidebar-accent"
-                        transition={{ type: "spring", stiffness: 500, damping: 40, mass: 0.8 }}
-                      />
-                    )}
-                    <item.icon className="relative" />
-                    <span className="relative">{item.label}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+            {NAV_MAIN.map((item, i) => (
+              <NavItem
+                key={item.href}
+                item={item}
+                active={isActive(item.href)}
+                delay={80 + i * 40}
+              />
             ))}
           </SidebarMenu>
         </SidebarGroup>
         <SidebarGroup>
-          <SidebarGroupLabel>Manage</SidebarGroupLabel>
+          <SidebarGroupLabel
+            className="sidebar-enter tracking-[0.14em]"
+            style={{ animationDelay: "300ms" }}
+          >
+            Manage
+            <span aria-hidden="true" className="ml-1 h-px flex-1 bg-sidebar-border/80" />
+          </SidebarGroupLabel>
           <SidebarMenu>
-            {NAV_MANAGE.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={isActive(item.href)}
-                  tooltip={item.label}
-                  className="relative data-active:bg-transparent"
-                >
-                  <Link href={item.href}>
-                    {isActive(item.href) && (
-                      <motion.span
-                        aria-hidden="true"
-                        layoutId="sidebar-active-pill"
-                        className="absolute inset-0 rounded-lg bg-sidebar-accent"
-                        transition={{ type: "spring", stiffness: 500, damping: 40, mass: 0.8 }}
-                      />
-                    )}
-                    <item.icon className="relative" />
-                    <span className="relative">{item.label}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+            {NAV_MANAGE.map((item, j) => (
+              <NavItem
+                key={item.href}
+                item={item}
+                active={isActive(item.href)}
+                delay={340 + j * 40}
+                badge={
+                  item.href === "/app/notifications" && unreadCount > 0 ? unreadCount : undefined
+                }
+              />
             ))}
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter>
+      <SidebarFooter
+        className="sidebar-enter border-t border-sidebar-border/70 pt-3"
+        style={{ animationDelay: "540ms" }}
+      >
         <SidebarMenu>
           <SidebarMenuItem>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <SidebarMenuButton size="lg" className="w-full">
+                <SidebarMenuButton
+                  size="lg"
+                  className="w-full rounded-xl border border-sidebar-border shadow-[0_1px_2px_rgba(22,21,15,0.05),0_10px_30px_-18px_rgba(22,21,15,0.35)] transition-[width,height,padding,transform,background-color,border-color] duration-200 hover:bg-sidebar-accent/70 active:scale-[0.99] group-data-[collapsible=icon]:border-transparent group-data-[collapsible=icon]:shadow-none motion-reduce:transition-none"
+                >
                   <Avatar className="size-9">
-                    <AvatarFallback className="bg-accent text-accent-foreground text-xs font-semibold">
+                    <AvatarFallback
+                      className="text-xs font-bold text-white"
+                      style={{ backgroundColor: providerColor(user.name) }}
+                    >
                       {initials(user.name)}
                     </AvatarFallback>
                   </Avatar>
-                  <span className="flex min-w-0 flex-col items-start">
+                  <span className="flex min-w-0 flex-col items-start group-data-[collapsible=icon]:hidden">
                     <span className="w-full truncate text-sm font-medium">{user.name}</span>
-                    <span className="w-full truncate text-xs text-muted-foreground">{user.email}</span>
+                    <span className="w-full truncate text-xs text-muted-foreground">
+                      {user.email}
+                    </span>
                   </span>
+                  <ArrowUpDown className="ml-auto size-4 shrink-0 text-muted-foreground group-data-[collapsible=icon]:hidden" />
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
-              <DropdownMenuContent side="top" align="start" className="w-56">
-                <DropdownMenuLabel className="truncate">{user.email}</DropdownMenuLabel>
+              <DropdownMenuContent side="top" align="start" className="w-60 rounded-xl shadow-lg">
+                <DropdownMenuLabel className="flex flex-col gap-0.5">
+                  <span className="truncate text-sm font-semibold text-foreground">{user.name}</span>
+                  <span className="truncate text-xs font-normal text-muted-foreground">
+                    {user.email}
+                  </span>
+                </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
                   <Link href="/app/settings">

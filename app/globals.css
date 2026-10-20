@@ -228,11 +228,33 @@
   animation: aurora-drift-b 22s ease-in-out infinite alternate;
 }
 
+/* App sidebar: one soft entrance cascade on first mount. */
+@keyframes sidebar-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sidebar-enter {
+  animation: sidebar-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Soft depth along the app sidebar's right edge (desktop rail). */
+[data-slot="sidebar-container"] {
+  box-shadow: 24px 0 48px -32px rgba(0, 0, 0, 0.3);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .skeleton-shimmer::after,
   .aurora-blob-a,
-  .aurora-blob-b {
+  .aurora-blob-b,
+  .sidebar-enter {
     animation: none;
   }
 }
