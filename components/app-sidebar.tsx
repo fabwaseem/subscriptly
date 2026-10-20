@@ -12,7 +12,6 @@ import {
   Download,
   Home,
   LogOut,
-  PiggyBank,
   Receipt,
   ReceiptText,
   Settings,
@@ -50,7 +49,6 @@ const NAV_MAIN = [
   { href: "/app/payments", label: "One-time payments", icon: Receipt },
   { href: "/app/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/app/analytics", label: "Analytics", icon: ChartPie },
-  { href: "/app/savings", label: "Savings assistant", icon: PiggyBank },
 ];
 
 const NAV_MANAGE = [

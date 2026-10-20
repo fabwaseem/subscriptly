@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { CalendarDays, ChartPie, Home, PiggyBank, ReceiptText } from "@/components/icons";
+import { CalendarDays, ChartPie, Home, ReceiptText } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
@@ -11,10 +11,9 @@ const ITEMS = [
   { href: "/app/subscriptions", label: "Subscriptions", icon: ReceiptText, exact: false },
   { href: "/app/calendar", label: "Calendar", icon: CalendarDays, exact: false },
   { href: "/app/analytics", label: "Analytics", icon: ChartPie, exact: false },
-  { href: "/app/savings", label: "Savings", icon: PiggyBank, exact: false },
 ];
 
-/** Bottom navigation for phones — the five primary destinations. */
+/** Bottom navigation for phones — the four primary destinations. */
 export function MobileNav() {
   const pathname = usePathname();
   return (
@@ -22,7 +21,7 @@ export function MobileNav() {
       aria-label="Primary (mobile)"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
-      <div className="grid grid-cols-5">
+      <div className="grid grid-cols-4">
         {ITEMS.map((item) => {
           const active = item.exact
             ? pathname === item.href

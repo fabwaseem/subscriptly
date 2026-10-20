@@ -11,7 +11,7 @@ import { CtaSection } from "@/components/marketing/cta-section";
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Frequently asked questions about Subscriptly: bank connections, reminders, pricing, multi-currency, savings suggestions, and data export.",
+    "Frequently asked questions about Subscriptly: bank connections, reminders, pricing, multi-currency, and data export.",
 };
 
 export default async function FaqPage() {

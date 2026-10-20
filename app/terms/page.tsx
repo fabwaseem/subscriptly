@@ -16,7 +16,7 @@ const SECTIONS = [
   },
   {
     title: "2. The service",
-    body: "Subscriptly helps you record recurring subscriptions, receive renewal reminders, view spending analytics, and review rules-based savings suggestions. Subscriptly does not purchase, cancel, or manage subscriptions with third-party providers on your behalf, and it does not provide financial advice. Any decision to keep, cancel, or change a subscription remains yours.",
+    body: "Subscriptly helps you record recurring subscriptions, receive renewal reminders, and view spending analytics. Subscriptly does not purchase, cancel, or manage subscriptions with third-party providers on your behalf, and it does not provide financial advice. Any decision to keep, cancel, or change a subscription remains yours.",
   },
   {
     title: "3. Accounts",

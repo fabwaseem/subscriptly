@@ -16,7 +16,7 @@ import { CtaSection } from "@/components/marketing/cta-section";
 export const metadata: Metadata = {
   title: "Every subscription, under control",
   description:
-    "Subscriptly tracks recurring subscriptions with renewal reminders, spending analytics, price-increase alerts, and a rules-based savings assistant. Free for up to 10 subscriptions — no bank login required.",
+    "Subscriptly tracks recurring subscriptions with renewal reminders, spending analytics, and price-increase alerts. Free for up to 10 subscriptions — no bank login required.",
 };
 
 export default async function HomePage() {

@@ -143,8 +143,6 @@ export function serializeDashboardSummary(data: DashboardData) {
     activeCount: data.activeCount,
     trialCount: data.trialCount,
     totalCount: data.totalCount,
-    savingsMonthly: money(data.savingsMonthlyMinor, data.currency),
-    savingsCount: data.savingsCount,
     upcomingRenewals: data.upcoming.map((entry) => ({
       subscriptionId: entry.subscription.id,
       name: entry.subscription.name,

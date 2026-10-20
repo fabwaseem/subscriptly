@@ -39,7 +39,7 @@ export function SiteFooter() {
             <BrandLockup />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Every subscription, under control. Renewal reminders, clear analytics, and honest
-              savings suggestions — without connecting your bank.
+              price-increase alerts — without connecting your bank.
             </p>
             <p className="mt-4 text-xs text-muted-foreground">
               Prices shown are example launch pricing and may change before general availability.

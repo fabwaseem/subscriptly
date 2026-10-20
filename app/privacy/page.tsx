@@ -24,7 +24,7 @@ const SECTIONS = [
   },
   {
     title: "4. How information is used",
-    body: "To provide the service (tracking, reminders, analytics, and savings suggestions), to send transactional emails you expect (such as renewal reminders, password resets, and billing notices), to maintain security, and to improve the product. Subscription data you enter is used to operate your workspace — not to sell advertising profiles.",
+    body: "To provide the service (tracking, reminders, and analytics), to send transactional emails you expect (such as renewal reminders, password resets, and billing notices), to maintain security, and to improve the product. Subscription data you enter is used to operate your workspace — not to sell advertising profiles.",
   },
   {
     title: "5. Sharing",

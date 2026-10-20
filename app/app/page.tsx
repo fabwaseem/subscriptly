@@ -19,7 +19,6 @@ import { GettingStarted } from "@/components/dashboard/getting-started";
 import { CountdownCard, type NextRenewal } from "@/components/dashboard/countdown-card";
 import { RenewalsList, type RenewalItem } from "@/components/dashboard/renewals-list";
 import { StaggerGroup, StaggerItem } from "@/components/dashboard/reveal";
-import { SavingsCard } from "@/components/dashboard/savings-card";
 import { Reveal } from "@/components/marketing/reveal";
 import { AnimatedCount, AnimatedMoney, Float } from "@/components/motion-primitives";
 import { ProviderChip } from "@/components/provider-chip";
@@ -267,15 +266,6 @@ export default async function DashboardPage() {
 
         <StaggerItem>
           <CountdownCard next={nextRenewal} />
-        </StaggerItem>
-
-        <StaggerItem>
-          <SavingsCard
-            savingsMinor={data.savingsMonthlyMinor}
-            monthlySpendMinor={data.monthlyTotalMinor}
-            count={data.savingsCount}
-            currency={cur}
-          />
         </StaggerItem>
 
         <StaggerItem>

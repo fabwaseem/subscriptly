@@ -3,8 +3,8 @@
 **Every subscription, under control.** Subscriptly is a subscription-management and
 recurring-expense tracker: it normalizes weekly/monthly/quarterly/yearly/custom billing
 into comparable monthly & yearly costs, projects upcoming renewals, records actual
-charges and price changes, and surfaces rules-based savings opportunities — with
-multi-currency awareness and strict per-user data isolation.
+charges and price changes — with multi-currency awareness and strict per-user
+data isolation.
 
 ## Stack
 
@@ -78,9 +78,6 @@ enabled automatically when both values are present. Callback URL:
   the user's preferred currency and report other currencies separately.
 - **Ownership**: every user-owned row carries `userId`; all services scope queries
   by the session-derived user id. Client-supplied ids are never trusted.
-- **Savings assistant** is rules-based (high cost, trials ending, duplicate
-  categories, annual-billing estimate, price increases). Every estimate shows its
-  calculation and assumptions.
 - **Notifications** are generated in-app from renewals, trials and price changes
   (idempotent via dedupe keys). A cron endpoint (`GET /api/cron/generate-notifications`,
   protected by `CRON_SECRET` in production) can regenerate them on a schedule.

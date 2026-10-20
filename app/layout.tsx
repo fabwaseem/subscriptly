@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s · Subscriptly",
   },
   description:
-    "Subscriptly tracks your recurring subscriptions and expenses: renewal reminders, spending analytics, price-increase alerts and a rules-based savings assistant.",
+    "Subscriptly tracks your recurring subscriptions and expenses: renewal reminders, spending analytics and price-increase alerts.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

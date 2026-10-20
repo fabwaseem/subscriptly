@@ -25,7 +25,7 @@ const CAPABILITIES = [
   },
   {
     title: "Answers, not just edits",
-    body: "Ask what renews this week, what you spend a month, or which card a subscription charges. Agents read the same computed dashboard numbers you see — totals, due dates, savings — never guesses.",
+    body: "Ask what renews this week, what you spend a month, or which card a subscription charges. Agents read the same computed dashboard numbers you see — totals, due dates, renewals — never guesses.",
   },
   {
     title: "Categories & payment methods",

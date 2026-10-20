@@ -261,7 +261,7 @@ export const agentTools: AgentTool[] = [
     name: "get_dashboard_summary",
     title: "Get the dashboard summary",
     description:
-      "The dashboard headline numbers in the user's preferred currency: monthly and yearly totals, what's due in the next 7 days, active/trial counts, potential savings, and the next upcoming renewals.",
+      "The dashboard headline numbers in the user's preferred currency: monthly and yearly totals, what's due in the next 7 days, active/trial counts, and the next upcoming renewals.",
     readOnly: true,
     inputSchema: z.object({}),
     outputSchema: z.looseObject({

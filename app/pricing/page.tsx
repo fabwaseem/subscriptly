@@ -23,7 +23,6 @@ const COMPARISON: { label: string; free: string | boolean; pro: string | boolean
   { label: "Reminder windows", free: "7 days", pro: "7 / 3 / 1 day, custom", team: "7 / 3 / 1 day, custom" },
   { label: "Spending analytics", free: "Monthly total", pro: "Full breakdowns & trends", team: "Full + team view" },
   { label: "Price-increase alerts", free: false, pro: true, team: true },
-  { label: "Savings Assistant", free: false, pro: true, team: true },
   { label: "Currencies", free: "1", pro: "30+", team: "30+" },
   { label: "CSV import & export", free: true, pro: true, team: true },
   { label: "Shared workspace", free: false, pro: false, team: true },

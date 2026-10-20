@@ -2,8 +2,8 @@
 
 import { motion } from "motion/react";
 import { ProviderChip } from "@/components/provider-chip";
-import { Bell, PiggyBank, TrendingDown, TriangleAlert } from "@/components/icons";
-import { AnimatedNumber, EASE_OUT, Float } from "@/components/motion-primitives";
+import { Bell, TrendingDown, TriangleAlert } from "@/components/icons";
+import { AnimatedNumber, EASE_OUT } from "@/components/motion-primitives";
 import { cn } from "@/lib/utils";
 
 const ROWS = [
@@ -37,12 +37,11 @@ const STATS: {
     good: false,
   },
   {
-    label: "Potential saving",
-    value: 312,
-    format: (v) => `$${Math.round(v).toLocaleString("en-US")}`,
-    suffix: "/yr",
-    note: "2 suggestions found",
-    good: true,
+    label: "Active subscriptions",
+    value: 14,
+    format: (v) => `${Math.round(v).toLocaleString("en-US")}`,
+    note: "Across 5 categories",
+    good: false,
     accent: true,
   },
 ];
@@ -52,7 +51,7 @@ const MONTHS = ["May", "Jun", "Jul", "Aug", "Sep", "Oct"];
 
 /**
  * Hand-built product preview: a miniature dashboard rendered in JSX (no
- * image), layered with a savings card and a trial alert, like the real app.
+ * image), layered with a price-increase alert, like the real app.
  */
 export function DashboardMock() {
   return (
@@ -150,30 +149,6 @@ export function DashboardMock() {
           </div>
         </div>
       </div>
-
-      {/* Floating savings card */}
-      <Float
-        className="absolute -right-2 -bottom-0 w-52 sm:-right-5 sm:w-60"
-        amplitude={6}
-        duration={6}
-      >
-        <div className="rounded-2xl border border-border bg-card p-4 shadow-raised">
-          <div className="flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <PiggyBank className="size-[18px]" />
-            </span>
-            <p className="text-xs font-semibold tracking-[0.06em] text-muted-foreground uppercase">
-              Savings found
-            </p>
-          </div>
-          <p className="mt-2.5 font-display text-2xl font-semibold tracking-[-0.01em] tabular-nums">
-            $26<span className="text-sm font-medium text-muted-foreground">/mo</span>
-          </p>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Switch Notion to annual billing and drop a duplicate storage plan.
-          </p>
-        </div>
-      </Float>
     </div>
   );
 }

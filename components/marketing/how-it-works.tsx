@@ -23,9 +23,9 @@ const STEPS = [
   {
     icon: PiggyBank,
     step: "03",
-    title: "Review and save",
+    title: "Review and decide",
     description:
-      "Check the monthly review for price increases, duplicates, and cheaper billing options. Decide — cancel, switch, or keep — on your terms.",
+      "Your dashboard pulls monthly totals, spending trends, and price-increase alerts into one calm review. Decide — cancel, switch, or keep — on your terms.",
   },
 ];
 

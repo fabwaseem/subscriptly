@@ -16,7 +16,6 @@ function revalidate() {
   revalidatePath("/app");
   revalidatePath("/app/calendar");
   revalidatePath("/app/analytics");
-  revalidatePath("/app/savings");
 }
 
 export async function createSubscriptionAction(raw: unknown): Promise<{ id: string }> {

@@ -14,7 +14,7 @@ import { FEATURES } from "@/components/marketing/data";
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "Renewal reminders, spending analytics, a rules-based savings assistant, price-increase alerts, multi-currency support, and import/export — everything Subscriptly does to keep subscriptions under control.",
+    "Renewal reminders, spending analytics, price-increase alerts, multi-currency support, and import/export — everything Subscriptly does to keep subscriptions under control.",
 };
 
 const DEEP_DIVES = [
@@ -27,11 +27,6 @@ const DEEP_DIVES = [
     title: "Analytics you can read in 30 seconds",
     body: "Totals are not insight. Subscriptly breaks spend down by category, provider, and payment method, shows the trend over time, and forecasts your next 12 months from your actual billing cycles — including annual charges that monthly views tend to hide.",
     points: ["Category and provider breakdowns", "12-month forecast from real cycles", "Annual charges annualised correctly", "Compare month-over-month in one view"],
-  },
-  {
-    title: "Savings suggestions you can verify",
-    body: "The Savings Assistant uses transparent rules, not opaque scoring. If it suggests switching to annual billing, it shows the maths. If it flags a possible duplicate, it shows both subscriptions side by side. You always make the final call — Subscriptly never cancels anything on your behalf.",
-    points: ["Duplicate and overlap detection", "Annual vs monthly cost comparison", "Unused-subscription nudges", "Every suggestion shows its reasoning"],
   },
 ];
 

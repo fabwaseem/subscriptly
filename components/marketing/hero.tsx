@@ -55,7 +55,7 @@ export function Hero({ isAuthenticated = false }: { isAuthenticated?: boolean })
               className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground"
             >
               Subscriptly keeps every recurring charge in one calm place — renewal reminders
-              before you are billed, clear spending analytics, and honest savings suggestions.
+              before you are billed, clear spending analytics, and honest price-increase alerts.
               No bank login. No surprises.
             </motion.p>
             <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">

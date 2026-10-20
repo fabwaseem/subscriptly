@@ -1,7 +1,6 @@
 import { prisma } from "../db";
 import { projectChargesFor } from "../billing-adapter";
 import { getPreferences } from "./preferences";
-import { analyzeSavings, type PricePoint } from "./savings";
 import { listSubscriptions, type SubscriptionView } from "./subscriptions";
 
 /**
@@ -35,8 +34,6 @@ export interface DashboardData {
   trend: { month: string; totalMinor: number }[];
   mostExpensive: SubscriptionView[];
   recentActivity: { id: string; action: string; entityType: string | null; createdAt: Date; metaJson: unknown }[];
-  savingsMonthlyMinor: number;
-  savingsCount: number;
 }
 
 function monthKey(d: Date): string {
@@ -123,21 +120,6 @@ export async function getDashboardData(userId: string, now: Date = new Date()): 
 
   const mostExpensive = [...inCurrency].sort((a, b) => b.monthlyMinor - a.monthlyMinor).slice(0, 5);
 
-  const priceHistory = await prisma.priceHistory.findMany({
-    where: { userId },
-    orderBy: { effectiveAt: "asc" },
-  });
-  const priceHistoryBySub = new Map<string, PricePoint[]>();
-  for (const point of priceHistory) {
-    const list = priceHistoryBySub.get(point.subscriptionId) ?? [];
-    list.push({ amountMinor: point.amountMinor, effectiveAt: point.effectiveAt });
-    priceHistoryBySub.set(point.subscriptionId, list);
-  }
-  const insights = analyzeSavings(subs, priceHistoryBySub, now, prefs.trialReminderDays + 4);
-  const savingsMonthlyMinor = insights
-    .filter((i) => i.currency === currency)
-    .reduce((sum, i) => sum + i.potentialMonthlySavingMinor, 0);
-
   const recentActivity = await prisma.activityLog.findMany({
     where: { userId },
     orderBy: { createdAt: "desc" },
@@ -161,7 +143,5 @@ export async function getDashboardData(userId: string, now: Date = new Date()): 
     trend,
     mostExpensive,
     recentActivity,
-    savingsMonthlyMinor,
-    savingsCount: insights.length,
   };
 }

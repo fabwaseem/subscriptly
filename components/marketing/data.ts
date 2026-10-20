@@ -2,7 +2,6 @@ import {
   Bell,
   ChartLine,
   Globe,
-  PiggyBank,
   TrendingUp,
   FileSpreadsheet,
   type AppIcon,
@@ -29,13 +28,6 @@ export const FEATURES: Feature[] = [
     description:
       "See exactly where recurring money goes. Monthly totals, category breakdowns, and trend lines turn a scattered list of charges into a budget you can actually act on.",
     detail: "Category, provider, and payment-method views included.",
-  },
-  {
-    icon: PiggyBank,
-    title: "Savings assistant",
-    description:
-      "A rules-based assistant that flags duplicates, unused trials, and cheaper alternatives. No hype, no AI guesswork — just clear, explainable suggestions you approve.",
-    detail: "Duplicate detection and annual-plan savings estimates.",
   },
   {
     icon: TrendingUp,
@@ -82,11 +74,6 @@ export const FAQS: Faq[] = [
     question: "Can I track subscriptions in different currencies?",
     answer:
       "Yes. Add each subscription in its billing currency and Subscriptly converts it to your home currency for totals and analytics. The original amount is always shown alongside the converted figure, so there are no surprises.",
-  },
-  {
-    question: "What is the Savings Assistant?",
-    answer:
-      "It is a set of transparent rules — not a black box. It looks for likely duplicates (two tools doing the same job), subscriptions you have not marked as used recently, annual plans that would be cheaper than monthly billing, and free trials about to convert. Every suggestion explains why it was made.",
   },
   {
     question: "Can I cancel or change my plan at any time?",
@@ -150,7 +137,6 @@ export const PRICING_PLANS: PricingPlan[] = [
       "Smart reminders (7 / 3 / 1 day)",
       "Full analytics & trends",
       "Price-increase alerts",
-      "Savings Assistant",
       "Multi-currency (30+)",
       "Categories & payment methods",
       "Priority support",
