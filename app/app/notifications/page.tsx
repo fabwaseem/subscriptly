@@ -1,3 +1,4 @@
+import { Bell } from "@/components/icons";
 import { NotificationList } from "@/components/notifications/notification-list";
 import { PageHeader } from "@/components/page-header";
 import { requireUser } from "@/lib/session";
@@ -14,6 +15,7 @@ export default async function NotificationsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <PageHeader
+        icon={Bell}
         title="Notifications"
         description="Renewal reminders, trial endings, and price increases — generated in-app from your subscriptions and your reminder settings. In-app only; nothing here sends email."
       />

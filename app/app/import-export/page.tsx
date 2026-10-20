@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { ArrowUpDown } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,6 +18,7 @@ export default async function ImportExportPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader
+        icon={ArrowUpDown}
         title="Import & export"
         description="Your data, in and out. Exports are generated from your account only; imports are always saved under your account, whatever the file says."
       />

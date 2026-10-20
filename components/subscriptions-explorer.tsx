@@ -209,28 +209,37 @@ export function SubscriptionsExplorer({
           >
             <Archive className="mr-1 size-4" /> Archived
           </Button>
-          <Button
-            variant={view === "list" ? "secondary" : "ghost"}
-            size="icon"
-            aria-label="List view"
-            onClick={() => setView("list")}
-          >
-            <List className="size-4" />
-          </Button>
-          <Button
-            variant={view === "grid" ? "secondary" : "ghost"}
-            size="icon"
-            aria-label="Grid view"
-            onClick={() => setView("grid")}
-          >
-            <LayoutGrid className="size-4" />
-          </Button>
+          <div className="flex items-center gap-0.5 rounded-xl border border-border/70 bg-muted/70 p-0.5 shadow-[inset_0_1px_3px_rgb(22_21_15/0.06)] dark:shadow-[inset_0_1px_3px_rgb(0_0_0/0.3)]">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="List view"
+              aria-pressed={view === "list"}
+              className={view === "list" ? "bg-card shadow-xs hover:bg-card" : "text-muted-foreground"}
+              onClick={() => setView("list")}
+            >
+              <List className="size-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Grid view"
+              aria-pressed={view === "grid"}
+              className={view === "grid" ? "bg-card shadow-xs hover:bg-card" : "text-muted-foreground"}
+              onClick={() => setView("grid")}
+            >
+              <LayoutGrid className="size-4" />
+            </Button>
+          </div>
         </div>
       </div>
 
       {selected.size > 0 && (
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-accent px-3 py-2 text-sm">
-          <span className="font-medium">{selected.size} selected</span>
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/25 bg-accent px-3 py-2 text-sm shadow-card">
+          <span className="font-medium">
+            <span className="mr-1.5 inline-flex size-5 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground tabular-nums">{selected.size}</span>
+            selected
+          </span>
           {!showArchived ? (
             <>
               <Button size="sm" variant="outline" disabled={pending} onClick={() => runBulk("Marked active", () => bulkSetStatusAction(selectedIds, "ACTIVE"))}>

@@ -3,6 +3,7 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   BarChart3,
+  ChartLine,
   ReceiptText,
   TrendingUp,
   Wallet,
@@ -252,6 +253,7 @@ export default async function AnalyticsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        icon={ChartLine}
         title="Analytics"
         description={`Actual recorded charges vs normalized run-rate estimates, in ${currency}. Months are calendar months in ${timeZone}.${
           otherCurrencies.length > 0

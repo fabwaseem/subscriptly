@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarPlus, ChevronLeft, ChevronRight } from "@/components/icons";
+import { CalendarDays, CalendarPlus, ChevronLeft, ChevronRight } from "@/components/icons";
 import { CalendarAgenda, type MonthAgendaEntry } from "@/components/calendar/agenda";
 import { MonthGrid } from "@/components/calendar/month-grid";
 import { PageHeader } from "@/components/page-header";
@@ -281,6 +281,7 @@ export default async function CalendarPage({
   return (
     <div className="space-y-5">
       <PageHeader
+        icon={CalendarDays}
         title="Calendar"
         description={`Projected charges and trial endings, shown in your timezone (${timeZone}).`}
         actions={

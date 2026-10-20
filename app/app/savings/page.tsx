@@ -76,6 +76,7 @@ export default async function SavingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        icon={PiggyBank}
         title="Savings assistant"
         description={`A rules-based review of your ${liveCount} live subscription${liveCount === 1 ? "" : "s"}. Every suggestion shows its calculation and assumptions — it looks at price and billing patterns only, never at how much you use a service.`}
       />

@@ -1,3 +1,4 @@
+import { Tag } from "@/components/icons";
 import { CategoriesManager } from "@/components/categories-manager";
 import { PageHeader } from "@/components/page-header";
 import { requireUser } from "@/lib/session";
@@ -12,6 +13,7 @@ export default async function CategoriesPage() {
   return (
     <div className="space-y-5">
       <PageHeader
+        icon={Tag}
         title="Categories"
         description="Group subscriptions to see where the money goes. Colors drive the dashboard breakdown."
       />

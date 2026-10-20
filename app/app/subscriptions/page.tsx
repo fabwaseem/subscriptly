@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Plus } from "@/components/icons";
+import { Plus, ReceiptText } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import {
@@ -108,6 +108,7 @@ export default async function SubscriptionsPage({
   return (
     <div className="space-y-5">
       <PageHeader
+        icon={ReceiptText}
         title="Subscriptions"
         description={`${items.filter((i) => !i.archived).length} tracked · click a row for details, charges and price history.`}
         actions={

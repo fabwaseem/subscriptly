@@ -58,7 +58,7 @@ export function GettingStarted({
   const currentStep = hasPaymentMethod ? 2 : 1;
 
   return (
-    <div className="rounded-2xl border border-border bg-background/60 p-5 shadow-xs backdrop-blur sm:p-6">
+    <div className="rounded-2xl border border-border bg-background/60 p-5 shadow-card backdrop-blur sm:p-6">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="font-display text-base font-semibold tracking-[-0.01em]">Getting started</h2>
         <p className="text-xs font-medium text-muted-foreground tabular-nums">

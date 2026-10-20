@@ -1,3 +1,4 @@
+import { CreditCard } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
 import { PaymentMethodsManager } from "@/components/payment-methods-manager";
 import { requireUser } from "@/lib/session";
@@ -12,6 +13,7 @@ export default async function PaymentMethodsPage() {
   return (
     <div className="space-y-5">
       <PageHeader
+        icon={CreditCard}
         title="Payment methods"
         description="Track which card or account each subscription charges — metadata only, no real payment details."
       />

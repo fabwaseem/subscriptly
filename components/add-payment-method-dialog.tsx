@@ -2,16 +2,10 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { CircleAlert } from "@/components/icons";
+import { CircleAlert, CreditCard } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog } from "@/components/ui/dialog";
+import { BrandDialogContent } from "@/components/signature";
 import {
   EMPTY_PAYMENT_METHOD_FORM,
   PaymentMethodFields,
@@ -77,35 +71,34 @@ export function AddPaymentMethodDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="font-display">Add payment method</DialogTitle>
-          <DialogDescription>
-            Only a label and the last 4 digits are stored — never the full card number.
-          </DialogDescription>
-        </DialogHeader>
-
+      <BrandDialogContent
+        icon={CreditCard}
+        title="Add payment method"
+        description="Only a label and the last 4 digits are stored — never the full card number."
+        className="sm:max-w-md"
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={pending}>
+              Cancel
+            </Button>
+            <Button onClick={save} disabled={!state.name.trim() || pending}>
+              {pending ? "Saving…" : "Save payment method"}
+            </Button>
+          </>
+        }
+      >
         <PaymentMethodFields value={state} onChange={setState} />
 
         {error && (
           <p
             role="alert"
-            className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
+            className="mt-4 flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
           >
             <CircleAlert className="mt-0.5 size-4 shrink-0" />
             <span>{error}</span>
           </p>
         )}
-
-        <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={pending}>
-            Cancel
-          </Button>
-          <Button onClick={save} disabled={!state.name.trim() || pending}>
-            {pending ? "Saving…" : "Save payment method"}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
+      </BrandDialogContent>
     </Dialog>
   );
 }

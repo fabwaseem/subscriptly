@@ -6,6 +6,7 @@ import {
   ChartLine,
   ChartPie,
   CircleAlert,
+  Clock,
   ReceiptText,
   Sparkles,
   TrendingUp,
@@ -23,7 +24,8 @@ import { AnimatedCount, AnimatedMoney, Float } from "@/components/motion-primiti
 import { ProviderChip } from "@/components/provider-chip";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { CardHeading, IconTile } from "@/components/signature";
 import { describeInterval, nextBillingFor } from "@/lib/billing-adapter";
 import { formatMoney } from "@/lib/money";
 import { requireUser } from "@/lib/session";
@@ -166,9 +168,7 @@ export default async function DashboardPage() {
               key={tile.title}
               className="rounded-2xl border border-dashed border-border bg-card/60 p-5"
             >
-              <span className="flex size-10 items-center justify-center rounded-xl bg-muted text-muted-foreground">
-                <tile.icon className="size-5" />
-              </span>
+              <IconTile icon={tile.icon} />
               <p className="mt-3 font-display text-base font-semibold">{tile.title}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{tile.text}</p>
             </div>
@@ -247,8 +247,11 @@ export default async function DashboardPage() {
         <StaggerItem className="lg:col-span-2">
           <Card className="h-full">
             <CardHeader>
-              <CardTitle>Spending trend</CardTitle>
-              <CardDescription>Actual recorded charges per month (last 6 months)</CardDescription>
+              <CardHeading
+                icon={ChartLine}
+                title="Spending trend"
+                description="Actual recorded charges per month (last 6 months)"
+              />
             </CardHeader>
             <CardContent>
               <SpendingTrendChart data={data.trend} currency={cur} />
@@ -272,8 +275,11 @@ export default async function DashboardPage() {
         <StaggerItem>
           <Card className="h-full">
             <CardHeader>
-              <CardTitle>Spend by category</CardTitle>
-              <CardDescription>Normalized monthly cost</CardDescription>
+              <CardHeading
+                icon={ChartPie}
+                title="Spend by category"
+                description="Normalized monthly cost"
+              />
             </CardHeader>
             <CardContent>
               {data.categoryBreakdown.length > 0 ? (
@@ -358,16 +364,19 @@ export default async function DashboardPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Reveal className="lg:col-span-2">
           <Card className="h-full">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <div>
-                <CardTitle>Upcoming renewals</CardTitle>
-                <CardDescription>Next 30 days, all currencies</CardDescription>
-              </div>
-              <Button asChild variant="ghost" size="sm">
-                <Link href="/app/calendar">
-                  Calendar <ArrowRight className="ml-1 size-3.5" />
-                </Link>
-              </Button>
+            <CardHeader>
+              <CardHeading
+                icon={CalendarClock}
+                title="Upcoming renewals"
+                description="Next 30 days, all currencies"
+                action={
+                  <Button asChild variant="ghost" size="sm" className="shrink-0">
+                    <Link href="/app/calendar">
+                      Calendar <ArrowRight className="ml-1 size-3.5" />
+                    </Link>
+                  </Button>
+                }
+              />
             </CardHeader>
             <CardContent>
               {renewalItems.length === 0 ? (
@@ -385,9 +394,7 @@ export default async function DashboardPage() {
           {data.trialsEnding.length > 0 && (
             <Card className="border-warning-border bg-warning-soft/50">
               <CardHeader className="pb-3">
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <CircleAlert className="size-4 text-warning" /> Trials ending soon
-                </CardTitle>
+                <CardHeading icon={CircleAlert} tone="warning" title="Trials ending soon" />
               </CardHeader>
               <CardContent className="space-y-2">
                 {data.trialsEnding.map(({ subscription, daysLeft }) => (
@@ -411,7 +418,7 @@ export default async function DashboardPage() {
 
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">Most expensive</CardTitle>
+              <CardHeading icon={TrendingUp} title="Most expensive" />
             </CardHeader>
             <CardContent className="space-y-2.5">
               {data.mostExpensive.map((sub) => (
@@ -438,7 +445,7 @@ export default async function DashboardPage() {
       <Reveal>
         <Card>
           <CardHeader>
-            <CardTitle>Recent activity</CardTitle>
+            <CardHeading icon={Clock} title="Recent activity" />
           </CardHeader>
           <CardContent>
             {data.recentActivity.length === 0 ? (

@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { format } from "date-fns";
-import { ArrowLeft, ExternalLink } from "@/components/icons";
+import { ArrowLeft, CalendarClock, ExternalLink, Pencil, Receipt, TrendingUp } from "@/components/icons";
 import { ProviderChip } from "@/components/provider-chip";
 import { SubscriptionDetailActions } from "@/components/subscription-detail-actions";
+import { CardHeading, IconTile } from "@/components/signature";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -27,6 +28,15 @@ import {
 import type { SubscriptionInput } from "@/lib/validation";
 import { updateSubscriptionAction } from "../actions";
 import { subscriptionToFormDefaults } from "../form-data";
+
+/** Status badge tints — the same language as the subscriptions explorer. */
+const STATUS_TINT: Record<string, string> = {
+  ACTIVE: "bg-primary/10 text-primary border-primary/20",
+  TRIAL: "bg-warning-soft text-warning border-warning-border",
+  PAUSED: "bg-secondary text-secondary-foreground border-border",
+  CANCELLED: "bg-destructive/10 text-destructive border-destructive/20",
+  EXPIRED: "bg-secondary text-secondary-foreground border-border",
+};
 
 export default async function SubscriptionDetailPage({
   params,
@@ -83,7 +93,9 @@ export default async function SubscriptionDetailPage({
                   {sub.category.name}
                 </Badge>
               )}
-              <Badge variant="outline">{sub.status.charAt(0) + sub.status.slice(1).toLowerCase()}</Badge>
+              <Badge variant="outline" className={STATUS_TINT[sub.status]}>
+                {sub.status.charAt(0) + sub.status.slice(1).toLowerCase()}
+              </Badge>
               {sub.archivedAt && <Badge variant="outline">Archived</Badge>}
               {sub.website && (
                 <a href={sub.website} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
@@ -121,7 +133,7 @@ export default async function SubscriptionDetailPage({
         {stats.map((stat) => (
           <Card key={stat.label}>
             <CardHeader className="pb-1">
-              <CardTitle className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <CardTitle className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {stat.label}
               </CardTitle>
             </CardHeader>
@@ -134,9 +146,12 @@ export default async function SubscriptionDetailPage({
 
       {sub.trialEndsAt && (
         <Card className="border-warning-border bg-warning-soft/50">
-          <CardContent className="py-4 text-sm">
-            Free trial ends <strong>{format(sub.trialEndsAt, "MMMM d, yyyy")}</strong>. After that this
-            converts to {formatMoney(sub.amountMinor, sub.currency)} per billing period unless cancelled.
+          <CardContent className="flex items-start gap-3.5 py-4 text-sm">
+            <IconTile icon={CalendarClock} tone="warning" size="sm" />
+            <p className="pt-1.5">
+              Free trial ends <strong>{format(sub.trialEndsAt, "MMMM d, yyyy")}</strong>. After that this
+              converts to {formatMoney(sub.amountMinor, sub.currency)} per billing period unless cancelled.
+            </p>
           </CardContent>
         </Card>
       )}
@@ -144,7 +159,7 @@ export default async function SubscriptionDetailPage({
       {sub.notes && (
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-base">Notes</CardTitle>
+            <CardHeading icon={Pencil} title="Notes" />
           </CardHeader>
           <CardContent className="whitespace-pre-wrap text-sm text-muted-foreground">{sub.notes}</CardContent>
         </Card>
@@ -153,7 +168,7 @@ export default async function SubscriptionDetailPage({
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Charge history</CardTitle>
+            <CardHeading icon={Receipt} title="Charge history" />
           </CardHeader>
           <CardContent>
             {charges.length === 0 ? (
@@ -187,7 +202,7 @@ export default async function SubscriptionDetailPage({
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Price history</CardTitle>
+            <CardHeading icon={TrendingUp} title="Price history" />
           </CardHeader>
           <CardContent>
             {priceHistory.length === 0 ? (

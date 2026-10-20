@@ -1,13 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { DialogBrandHeader } from "@/components/signature";
 import { ReceiptText } from "@/components/icons";
 import { SubscriptionForm, type SelectOption } from "@/components/subscription-form";
 import type { SubscriptionInput } from "@/lib/validation";
@@ -57,18 +52,7 @@ export function SubscriptionFormDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden p-0 sm:max-w-2xl">
-        <div className="flex items-start gap-3.5 border-b border-border px-6 py-5 pr-14">
-          <span
-            aria-hidden
-            className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
-          >
-            <ReceiptText className="size-5" />
-          </span>
-          <DialogHeader className="min-w-0 gap-1 pt-0.5">
-            <DialogTitle className="font-display text-[22px] leading-tight">{title}</DialogTitle>
-            <DialogDescription>{description}</DialogDescription>
-          </DialogHeader>
-        </div>
+        <DialogBrandHeader icon={ReceiptText} title={title} description={description} />
         <SubscriptionForm
           key={formKey}
           defaults={defaults}

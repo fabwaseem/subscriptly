@@ -18,13 +18,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog } from "@/components/ui/dialog";
+import { BrandDialogContent } from "@/components/signature";
 import {
   EMPTY_PAYMENT_METHOD_FORM,
   PaymentMethodFields,
@@ -172,16 +167,20 @@ export function PaymentMethodsManager({ items }: { items: PaymentMethodItem[] })
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{editing ? "Edit payment method" : "Add payment method"}</DialogTitle>
-          </DialogHeader>
+        <BrandDialogContent
+          icon={CreditCard}
+          title={editing ? "Edit payment method" : "Add payment method"}
+          description="Only a label and the last 4 digits are stored — never the full card number."
+          className="sm:max-w-md"
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setDialogOpen(false)}>Cancel</Button>
+              <Button onClick={save} disabled={!formState.name.trim()}>Save</Button>
+            </>
+          }
+        >
           <PaymentMethodFields value={formState} onChange={setFormState} />
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setDialogOpen(false)}>Cancel</Button>
-            <Button onClick={save} disabled={!formState.name.trim()}>Save</Button>
-          </DialogFooter>
-        </DialogContent>
+        </BrandDialogContent>
       </Dialog>
 
       <AlertDialog open={deleting !== null} onOpenChange={(open) => !open && setDeleting(null)}>

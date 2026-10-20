@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Pencil, Plus, Trash2 } from "@/components/icons";
+import { Pencil, Plus, Tag, Trash2 } from "@/components/icons";
 import { toast } from "sonner";
 import { errorMessage } from "@/lib/error-messages";
 import {
@@ -18,13 +18,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog } from "@/components/ui/dialog";
+import { BrandDialogContent } from "@/components/signature";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
@@ -145,10 +140,18 @@ export function CategoriesManager({ items }: { items: CategoryItem[] }) {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{editing ? "Edit category" : "New category"}</DialogTitle>
-          </DialogHeader>
+        <BrandDialogContent
+          icon={Tag}
+          title={editing ? "Edit category" : "New category"}
+          description="Categories group your subscriptions in lists, charts and filters."
+          className="sm:max-w-md"
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setDialogOpen(false)}>Cancel</Button>
+              <Button onClick={save} disabled={!name.trim()}>Save</Button>
+            </>
+          }
+        >
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="cat-name">Name</FieldLabel>
@@ -168,11 +171,7 @@ export function CategoriesManager({ items }: { items: CategoryItem[] }) {
               </div>
             </Field>
           </FieldGroup>
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setDialogOpen(false)}>Cancel</Button>
-            <Button onClick={save} disabled={!name.trim()}>Save</Button>
-          </DialogFooter>
-        </DialogContent>
+        </BrandDialogContent>
       </Dialog>
 
       <AlertDialog open={deleting !== null} onOpenChange={(open) => !open && setDeleting(null)}>

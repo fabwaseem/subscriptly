@@ -27,14 +27,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog } from "@/components/ui/dialog";
+import { BrandDialogContent } from "@/components/signature";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -165,13 +159,31 @@ export function SubscriptionDetailActions({ id, name, status, archived, defaultC
       />
 
       <Dialog open={chargeOpen} onOpenChange={setChargeOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Record a charge</DialogTitle>
-            <DialogDescription>
-              Log an actual payment for {name}. Recorded charges power the spending trend and history.
-            </DialogDescription>
-          </DialogHeader>
+        <BrandDialogContent
+          icon={Receipt}
+          title="Record a charge"
+          description={`Log an actual payment for ${name}. Recorded charges power the spending trend and history.`}
+          className="sm:max-w-md"
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setChargeOpen(false)}>
+                Cancel
+              </Button>
+              <Button
+                disabled={pending || !chargeAmount}
+                onClick={() =>
+                  run(
+                    "Charge recorded",
+                    () => recordChargeAction(id, { amount: chargeAmount, chargedAt: chargeDate, note: chargeNote || null }),
+                    () => setChargeOpen(false),
+                  )
+                }
+              >
+                Save charge
+              </Button>
+            </>
+          }
+        >
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="charge-amount">Amount</FieldLabel>
@@ -186,24 +198,7 @@ export function SubscriptionDetailActions({ id, name, status, archived, defaultC
               <Input id="charge-note" value={chargeNote} onChange={(e) => setChargeNote(e.target.value)} placeholder="e.g. Annual plan payment" />
             </Field>
           </FieldGroup>
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setChargeOpen(false)}>
-              Cancel
-            </Button>
-            <Button
-              disabled={pending || !chargeAmount}
-              onClick={() =>
-                run(
-                  "Charge recorded",
-                  () => recordChargeAction(id, { amount: chargeAmount, chargedAt: chargeDate, note: chargeNote || null }),
-                  () => setChargeOpen(false),
-                )
-              }
-            >
-              Save charge
-            </Button>
-          </DialogFooter>
-        </DialogContent>
+        </BrandDialogContent>
       </Dialog>
 
       <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>

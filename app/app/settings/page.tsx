@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { Settings } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
@@ -29,7 +30,7 @@ export default async function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <PageHeader title="Settings" description="Your profile, preferences and account controls." />
+      <PageHeader icon={Settings} title="Settings" description="Your profile, preferences and account controls." />
 
       <Card>
         <CardContent className="flex items-center gap-4 pt-5">
