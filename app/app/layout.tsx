@@ -60,7 +60,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           </div>
         </header>
         <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 pb-24 md:px-6 md:pt-8 md:pb-10 lg:px-10">
-          <div className="page-in">{children}</div>
+          {children}
         </main>
         <MobileNav />
       </SidebarInset>

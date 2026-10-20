@@ -146,45 +146,56 @@
   }
 }
 
-/* ---- Motion: restrained, fast, ease-out; honoured under reduced motion ---- */
+/* ---- Motion: restrained, fast, ease-out; honoured under reduced motion ----
+   Component motion lives in Motion (see components/motion-primitives.tsx and
+   MotionConfig reducedMotion="user" in components/providers.tsx). The CSS
+   below covers only the two always-on decorative loops. */
 
-@keyframes marketing-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
+/* Services marquee: slow, seamless, pauses on hover */
+@keyframes marquee {
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateX(-50%);
   }
 }
 
-.marketing-fade-up {
-  animation: marketing-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+.animate-marquee {
+  animation: marquee 38s linear infinite;
 }
 
-.marketing-delay-1 {
-  animation-delay: 0.15s;
+.marquee-paused:hover .animate-marquee {
+  animation-play-state: paused;
 }
 
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
+/* Skeleton shimmer: a soft light sweep instead of a flat pulse */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--muted);
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.09),
+    transparent
+  );
+  animation: skeleton-sweep 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateX(100%);
   }
-}
-
-.page-in {
-  animation: page-in 0.24s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marketing-fade-up,
-  .page-in {
+  .animate-marquee,
+  .skeleton-shimmer::after {
     animation: none;
   }
 }
