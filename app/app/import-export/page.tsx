@@ -1,0 +1,64 @@
+import { format } from "date-fns";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CsvImportWizard } from "@/components/import-export/csv-import-wizard";
+import { ExportPanel } from "@/components/import-export/export-panel";
+import { JsonRestore } from "@/components/import-export/json-restore";
+import { requireUser } from "@/lib/session";
+import * as importExport from "@/lib/services/import-export";
+
+export const metadata = { title: "Import & export" };
+
+export default async function ImportExportPage() {
+  const user = await requireUser();
+  const jobs = await importExport.listImportJobs(user.id, 8);
+
+  return (
+    <div className="mx-auto max-w-4xl space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">Import &amp; export</h1>
+        <p className="text-sm text-muted-foreground">
+          Your data, in and out. Exports are generated from your account only; imports are always
+          saved under your account, whatever the file says.
+        </p>
+      </div>
+
+      <section className="space-y-3">
+        <h2 className="text-base font-semibold">Export</h2>
+        <ExportPanel />
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-base font-semibold">Import</h2>
+        <CsvImportWizard />
+        <JsonRestore />
+      </section>
+
+      {jobs.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent imports</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="divide-y">
+              {jobs.map((job) => (
+                <li key={job.id} className="flex items-center justify-between gap-3 py-2 text-sm">
+                  <span>
+                    {format(job.createdAt, "MMM d, yyyy · h:mm a")}
+                    <span className="text-muted-foreground">
+                      {" "}— {job.importedRows}/{job.totalRows} rows imported
+                      {job.failedRows > 0 ? `, ${job.failedRows} failed` : ""}
+                    </span>
+                  </span>
+                  <Badge variant={job.status === "COMPLETED" ? "secondary" : job.status === "FAILED" ? "destructive" : "outline"}>
+                    {job.status.toLowerCase()}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}

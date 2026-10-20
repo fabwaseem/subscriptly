@@ -1,0 +1,163 @@
+"use client";
+
+import { useTransition } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { BellOff, Check, CheckCheck, Clock, Sparkles, Trash2, TrendingUp } from "lucide-react";
+import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  deleteNotificationAction,
+  markAllNotificationsReadAction,
+  markNotificationReadAction,
+} from "@/app/app/notifications/actions";
+
+export interface NotificationItem {
+  id: string;
+  kind: string;
+  title: string;
+  body: string;
+  subscriptionId: string | null;
+  readAtISO: string | null;
+  createdAtISO: string;
+}
+
+const KIND_META: Record<string, { label: string; icon: typeof Clock; className: string }> = {
+  RENEWAL_REMINDER: { label: "Renewal", icon: Clock, className: "text-blue-500 bg-blue-500/10" },
+  TRIAL_EXPIRING: { label: "Trial ending", icon: Sparkles, className: "text-amber-500 bg-amber-500/10" },
+  PRICE_INCREASE: { label: "Price increase", icon: TrendingUp, className: "text-rose-500 bg-rose-500/10" },
+  WEEKLY_SUMMARY: { label: "Summary", icon: BellOff, className: "text-primary bg-primary/10" },
+};
+
+function formatWhen(iso: string): string {
+  const d = new Date(iso);
+  return d.toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
+export function NotificationList({ items }: { items: NotificationItem[] }) {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  const unread = items.filter((i) => !i.readAtISO);
+  const read = items.filter((i) => i.readAtISO);
+
+  function run(action: () => Promise<void>, success: string) {
+    startTransition(async () => {
+      try {
+        await action();
+        toast.success(success);
+        router.refresh();
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : "Something went wrong");
+      }
+    });
+  }
+
+  function renderItem(item: NotificationItem) {
+    const meta = KIND_META[item.kind] ?? KIND_META.WEEKLY_SUMMARY;
+    const Icon = meta.icon;
+    const isUnread = !item.readAtISO;
+    return (
+      <Card key={item.id} className={isUnread ? "border-primary/30" : "opacity-80"}>
+        <CardContent className="flex gap-3 pt-4">
+          <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${meta.className}`}>
+            <Icon className="size-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="font-medium leading-tight">{item.title}</p>
+              <Badge variant="secondary" className="font-normal">{meta.label}</Badge>
+              {isUnread && <Badge>New</Badge>}
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">{item.body}</p>
+            <p className="mt-1.5 text-xs text-muted-foreground">{formatWhen(item.createdAtISO)}</p>
+            {item.subscriptionId && (
+              <Link
+                href={`/app/subscriptions/${item.subscriptionId}`}
+                className="mt-1 inline-block text-xs font-medium text-primary hover:underline"
+              >
+                View subscription →
+              </Link>
+            )}
+          </div>
+          <div className="flex shrink-0 flex-col gap-1">
+            {isUnread && (
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Mark as read"
+                disabled={pending}
+                onClick={() => run(() => markNotificationReadAction(item.id), "Marked as read")}
+              >
+                <Check className="size-4" />
+              </Button>
+            )}
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Delete notification"
+              disabled={pending}
+              onClick={() => run(() => deleteNotificationAction(item.id), "Notification deleted")}
+            >
+              <Trash2 className="size-4 text-destructive" />
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (items.length === 0) {
+    return (
+      <Card>
+        <CardContent className="py-12 text-center">
+          <BellOff className="mx-auto size-8 text-muted-foreground" />
+          <p className="mt-3 font-medium">All caught up</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            In-app notifications appear here when a renewal, trial end, or price increase is coming up.
+            No email is sent from this page.
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <p className="text-sm text-muted-foreground">
+          {unread.length} unread · {read.length} read
+        </p>
+        {unread.length > 0 && (
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={pending}
+            onClick={() => run(markAllNotificationsReadAction, "All notifications marked as read")}
+          >
+            <CheckCheck className="mr-1 size-4" /> Mark all read
+          </Button>
+        )}
+      </div>
+
+      {unread.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Unread</h2>
+          {unread.map(renderItem)}
+        </section>
+      )}
+      {read.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Read</h2>
+          {read.map(renderItem)}
+        </section>
+      )}
+    </div>
+  );
+}
