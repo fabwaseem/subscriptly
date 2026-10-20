@@ -193,9 +193,46 @@
   }
 }
 
+/* Dashboard aurora: two large tinted radial blobs drifting very slowly
+   behind the command hero. Transform-only, theme-adaptive via color-mix. */
+@keyframes aurora-drift-a {
+  from {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(5%, 4%, 0) scale(1.15);
+  }
+}
+
+@keyframes aurora-drift-b {
+  from {
+    transform: translate3d(4%, 3%, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(-5%, -3%, 0) scale(0.95);
+  }
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.aurora-blob-a {
+  animation: aurora-drift-a 18s ease-in-out infinite alternate;
+}
+
+.aurora-blob-b {
+  animation: aurora-drift-b 22s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .skeleton-shimmer::after {
+  .skeleton-shimmer::after,
+  .aurora-blob-a,
+  .aurora-blob-b {
     animation: none;
   }
 }
