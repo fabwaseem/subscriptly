@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Wallet } from "lucide-react";
+import { Wallet } from "@/components/icons";
 import { Separator } from "@/components/ui/separator";
 
 const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [

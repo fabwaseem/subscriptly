@@ -7,9 +7,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-outfit);
+  --font-heading: var(--font-outfit);
+  --font-mono: var(--font-inter);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -27,6 +28,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -39,6 +41,11 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-border: var(--warning-border);
+  --shadow-card: 0 1px 2px rgb(20 20 16 / 0.04);
+  --shadow-raised: 0 1px 2px rgb(20 20 16 / 0.04), 0 8px 24px rgb(20 20 16 / 0.06);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -49,72 +56,82 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.55 0.19 277);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.96 0.02 277);
-  --accent-foreground: oklch(0.35 0.1 277);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.62 0.15 277);
-  --chart-1: oklch(0.6 0.18 277);
-  --chart-2: oklch(0.68 0.14 220);
-  --chart-3: oklch(0.68 0.15 165);
-  --chart-4: oklch(0.75 0.15 75);
-  --chart-5: oklch(0.64 0.2 15);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.55 0.19 277);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Editorial fintech — warm paper, ink, money green */
+  --background: #faf9f6;
+  --foreground: #16150f;
+  --card: #ffffff;
+  --card-foreground: #16150f;
+  --popover: #ffffff;
+  --popover-foreground: #16150f;
+  --primary: #0c7a43;
+  --primary-foreground: #ffffff;
+  --secondary: #efece3;
+  --secondary-foreground: #16150f;
+  --muted: #f1eee6;
+  --muted-foreground: #5c594e;
+  --accent: #e4f2e9;
+  --accent-foreground: #0b5c33;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #e7e3d9;
+  --input: #d9d4c6;
+  --ring: #0c7a43;
+  --warning: #b7791f;
+  --warning-soft: #f8f0da;
+  --warning-border: #e8d5a4;
+  --chart-1: #0c7a43;
+  --chart-2: #b7791f;
+  --chart-3: #8a8578;
+  --chart-4: #a3532f;
+  --chart-5: #4c6444;
+  --radius: 0.5625rem;
+  --sidebar: #f4f1e9;
+  --sidebar-foreground: #16150f;
+  --sidebar-primary: #0c7a43;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e4f2e9;
+  --sidebar-accent-foreground: #0b5c33;
+  --sidebar-border: #e7e3d9;
+  --sidebar-ring: #0c7a43;
 }
 
 .dark {
-  --background: oklch(0.16 0.012 277);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.012 277);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.012 277);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.7 0.15 277);
-  --primary-foreground: oklch(0.16 0.03 277);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.28 0.03 277);
-  --accent-foreground: oklch(0.9 0.04 277);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.68 0.12 277);
-  --chart-1: oklch(0.68 0.16 277);
-  --chart-2: oklch(0.72 0.13 220);
-  --chart-3: oklch(0.72 0.14 165);
-  --chart-4: oklch(0.78 0.14 75);
-  --chart-5: oklch(0.68 0.18 15);
-  --sidebar: oklch(0.19 0.012 277);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.7 0.15 277);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Rich ink dark theme, green lifted */
+  --background: #12110d;
+  --foreground: #f2f0e9;
+  --card: #1b1a15;
+  --card-foreground: #f2f0e9;
+  --popover: #1b1a15;
+  --popover-foreground: #f2f0e9;
+  --primary: #3dbe7c;
+  --primary-foreground: #0a2013;
+  --secondary: #26251e;
+  --secondary-foreground: #f2f0e9;
+  --muted: #232219;
+  --muted-foreground: #a9a499;
+  --accent: #1d2a21;
+  --accent-foreground: #8fd8ae;
+  --destructive: #e0564b;
+  --destructive-foreground: #ffffff;
+  --border: #2a2820;
+  --input: #3a372c;
+  --ring: #3dbe7c;
+  --warning: #d9a85a;
+  --warning-soft: #2a2113;
+  --warning-border: #4a3a20;
+  --chart-1: #3dbe7c;
+  --chart-2: #d29a4b;
+  --chart-3: #8f8b7e;
+  --chart-4: #c77b52;
+  --chart-5: #8fa98a;
+  --sidebar: #161510;
+  --sidebar-foreground: #f2f0e9;
+  --sidebar-primary: #3dbe7c;
+  --sidebar-primary-foreground: #0a2013;
+  --sidebar-accent: #1d2a21;
+  --sidebar-accent-foreground: #8fd8ae;
+  --sidebar-border: #2a2820;
+  --sidebar-ring: #3dbe7c;
 }
 
 @layer base {
@@ -129,7 +146,7 @@
   }
 }
 
-/* ---- Marketing site polish (utility classes only; no token changes) ---- */
+/* ---- Motion: restrained, fast, ease-out; honoured under reduced motion ---- */
 
 @keyframes marketing-fade-up {
   from {
@@ -150,14 +167,32 @@
   animation-delay: 0.15s;
 }
 
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-in {
+  animation: page-in 0.24s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .marketing-fade-up {
+  .marketing-fade-up,
+  .page-in {
     animation: none;
   }
 }
 
-.marketing-mock {
-  perspective: 1200px;
+/* Ledger-paper dot texture for auth + hero backdrops */
+.dotgrid {
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1.3px);
+  background-size: 22px 22px;
 }
 
 details summary {

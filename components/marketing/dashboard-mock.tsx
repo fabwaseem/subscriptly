@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Bell, TrendingDown, TrendingUp } from "lucide-react";
+import { Bell, TrendingDown, TrendingUp } from "@/components/icons";
 
 const ROWS = [
   { name: "Figma", category: "Design", amount: "$15.00", cycle: "Monthly", next: "Oct 28", tone: "bg-violet-500" },

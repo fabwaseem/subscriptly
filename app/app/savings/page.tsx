@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CheckCircle, PiggyBank } from "lucide-react";
+import { CheckCircle, PiggyBank } from "@/components/icons";
 import { InsightCard, KIND_META } from "@/components/savings/insight-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";

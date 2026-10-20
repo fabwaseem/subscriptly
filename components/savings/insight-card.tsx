@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarClock, Layers, PiggyBank, Tag, TrendingDown } from "lucide-react";
+import { ArrowRight, CalendarClock, Layers, PiggyBank, Tag, TrendingDown } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";

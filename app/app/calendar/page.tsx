@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarPlus, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarPlus, ChevronLeft, ChevronRight } from "@/components/icons";
 import { CalendarAgenda, type MonthAgendaEntry } from "@/components/calendar/agenda";
 import { MonthGrid } from "@/components/calendar/month-grid";
 import type { CalendarDayCell, CalendarEventItem } from "@/components/calendar/types";

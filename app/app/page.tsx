@@ -10,7 +10,7 @@ import {
   Sparkles,
   TrendingUp,
   Wallet,
-} from "lucide-react";
+} from "@/components/icons";
 import { CategoryDonut } from "@/components/charts/category-donut";
 import { SpendingTrendChart } from "@/components/charts/spending-trend";
 import { ProviderChip } from "@/components/provider-chip";

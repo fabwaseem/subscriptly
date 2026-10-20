@@ -6,7 +6,7 @@ import {
   ReceiptText,
   TrendingUp,
   Wallet,
-} from "lucide-react";
+} from "@/components/icons";
 import { ActualsChart } from "@/components/analytics/actuals-chart";
 import { GrowthChart } from "@/components/analytics/growth-chart";
 import { YearlyCostTable, type YearlyRow } from "@/components/analytics/yearly-table";

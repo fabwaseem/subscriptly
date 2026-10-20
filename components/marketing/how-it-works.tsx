@@ -1,4 +1,4 @@
-import { Download, Bell, PiggyBank } from "lucide-react";
+import { Download, Bell, PiggyBank } from "@/components/icons";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 const STEPS = [

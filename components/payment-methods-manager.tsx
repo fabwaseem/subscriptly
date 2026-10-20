@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CreditCard, Landmark, Pencil, Plus, Trash2, Wallet } from "lucide-react";
+import { CreditCard, Landmark, Pencil, Plus, Trash2, Wallet } from "@/components/icons";
 import { toast } from "sonner";
 import {
   AlertDialog,

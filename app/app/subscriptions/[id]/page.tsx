@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { format } from "date-fns";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "@/components/icons";
 import { ProviderChip } from "@/components/provider-chip";
 import { SubscriptionDetailActions } from "@/components/subscription-detail-actions";
 import { Badge } from "@/components/ui/badge";

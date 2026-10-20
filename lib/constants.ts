@@ -12,18 +12,18 @@ export interface DefaultCategory {
 
 /** Categories created for every new user (also used by the demo seed). */
 export const DEFAULT_CATEGORIES: DefaultCategory[] = [
-  { name: "Streaming", color: "#e11d48", icon: "play" },
-  { name: "Music", color: "#f59e0b", icon: "music" },
-  { name: "Developer Tools", color: "#0ea5e9", icon: "code" },
-  { name: "AI & Productivity", color: "#7c6cf6", icon: "sparkles" },
-  { name: "Cloud & Hosting", color: "#06b6d4", icon: "cloud" },
-  { name: "Domains", color: "#10b981", icon: "globe" },
-  { name: "Gaming", color: "#8b5cf6", icon: "gamepad" },
-  { name: "Utilities", color: "#64748b", icon: "plug" },
-  { name: "Memberships", color: "#ec4899", icon: "id-card" },
-  { name: "Finance", color: "#22c55e", icon: "landmark" },
-  { name: "Health & Fitness", color: "#f97316", icon: "heart-pulse" },
-  { name: "Other", color: "#78716c", icon: "shapes" },
+  { name: "Streaming", color: "#c0563f", icon: "play" },
+  { name: "Music", color: "#b7791f", icon: "music" },
+  { name: "Developer Tools", color: "#5a5f4a", icon: "code" },
+  { name: "AI & Productivity", color: "#0c7a43", icon: "sparkles" },
+  { name: "Cloud & Hosting", color: "#8a8578", icon: "cloud" },
+  { name: "Domains", color: "#2f6e4e", icon: "globe" },
+  { name: "Gaming", color: "#a3532f", icon: "gamepad" },
+  { name: "Utilities", color: "#77735f", icon: "plug" },
+  { name: "Memberships", color: "#96690f", icon: "id-card" },
+  { name: "Finance", color: "#3e6b4f", icon: "landmark" },
+  { name: "Health & Fitness", color: "#c17a3d", icon: "heart-pulse" },
+  { name: "Other", color: "#6e6a5c", icon: "shapes" },
 ];
 
 export const TIMEZONES = [
@@ -37,7 +37,7 @@ export const TIMEZONES = [
 export const PROVIDER_COLORS: Record<string, string> = {
   netflix: "#e50914",
   spotify: "#1db954",
-  github: "#6e40c9",
+  github: "#434b54",
   chatgpt: "#10a37f",
   openai: "#10a37f",
   vercel: "#888888",
@@ -53,7 +53,24 @@ export const PROVIDER_COLORS: Record<string, string> = {
   icloud: "#3693f3",
 };
 
+/** Warm editorial palette used for providers without a known brand color. */
+const FALLBACK_PALETTE = [
+  "#0c7a43",
+  "#b7791f",
+  "#a3532f",
+  "#4c6444",
+  "#2f6e4e",
+  "#96690f",
+  "#5a5f4a",
+  "#c17a3d",
+];
+
 export function providerColor(name: string | null | undefined): string {
-  if (!name) return "#7c6cf6";
-  return PROVIDER_COLORS[name.trim().toLowerCase()] ?? "#7c6cf6";
+  if (!name) return FALLBACK_PALETTE[0];
+  const known = PROVIDER_COLORS[name.trim().toLowerCase()];
+  if (known) return known;
+  let hash = 0;
+  const key = name.trim().toLowerCase();
+  for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  return FALLBACK_PALETTE[hash % FALLBACK_PALETTE.length];
 }

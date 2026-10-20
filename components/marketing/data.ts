@@ -5,11 +5,11 @@ import {
   PiggyBank,
   TrendingUp,
   FileSpreadsheet,
-  type LucideIcon,
-} from "lucide-react";
+  type AppIcon,
+} from "@/components/icons";
 
 export type Feature = {
-  icon: LucideIcon;
+  icon: AppIcon;
   title: string;
   description: string;
   detail: string;

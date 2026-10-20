@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/icons";
 import { FAQS } from "./data";
 
 export function FaqList({ limit }: { limit?: number }) {

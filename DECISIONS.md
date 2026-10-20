@@ -2,6 +2,9 @@
 
 Significant choices made during the build, newest first.
 
+- **Visual redesign — "editorial fintech" (Oct 2026).** Warm paper `#FAF9F6`, ink `#16150F`, one money-green accent `#0C7A43` (dark theme: deep ink `#12110D`, green lifted to `#3DBE7C`); the old violet/shadcn palette is gone everywhere. Sans-serif only: Outfit (display/headings) + Inter (body/UI), tabular numerals for money. Icons are Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`, standard outline style, normal sizes) exposed through a name-compatible shim at `components/icons.tsx`, so existing `size-*` utility classes keep working; Lucide is kept only if a concept has no Hugeicons equivalent.
+- **Shape system.** Radius base lowered to 9px so `rounded-2xl` lands at ~16px on cards; cards use 1px hairline borders (`#E7E3D9`) plus a soft layered shadow on raised surfaces only. Charts use the green/amber/warm-gray palette via the `--chart-*` tokens; category colors in `lib/constants.ts` were re-picked to match.
+
 - **Cache Components disabled.** create-next-app's Next 16 template ships
   `cacheComponents: true`, which forces Suspense/`use cache` plumbing for any
   route touching request data. For an auth-gated SaaS whose pages all derive
