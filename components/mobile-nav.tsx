@@ -34,7 +34,7 @@ export function MobileNav() {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "relative flex min-h-14 flex-col items-center justify-center gap-1 py-1.5 text-[10px] font-medium transition-colors",
+                "relative flex min-h-14 flex-col items-center justify-center gap-1 py-1.5 text-[10px] font-medium transition-[color,transform] duration-200 active:scale-[0.96] motion-reduce:transition-none",
                 active ? "text-primary" : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -46,8 +46,13 @@ export function MobileNav() {
                   transition={{ type: "spring", stiffness: 500, damping: 40, mass: 0.8 }}
                 />
               )}
-              <Icon className="relative size-[22px]" />
-              <span className="relative">{item.label}</span>
+              <Icon
+                className={cn(
+                  "relative size-[22px] transition-transform duration-200 motion-reduce:transition-none",
+                  active && "scale-110",
+                )}
+              />
+              <span className={cn("relative", active && "font-semibold")}>{item.label}</span>
             </Link>
           );
         })}
