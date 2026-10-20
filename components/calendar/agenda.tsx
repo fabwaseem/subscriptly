@@ -1,0 +1,104 @@
+import Link from "next/link";
+import { CalendarDays } from "lucide-react";
+import { ProviderChip } from "@/components/provider-chip";
+import { Badge } from "@/components/ui/badge";
+import { formatMoney } from "@/lib/money";
+import type { CalendarEventItem } from "./types";
+
+export interface MonthAgendaEntry {
+  /** Day key "YYYY-MM-DD" (user's timezone). */
+  dayKey: string;
+  dayLabel: string;
+  inMonth: boolean;
+  events: CalendarEventItem[];
+}
+
+function EventRow({ event }: { event: CalendarEventItem }) {
+  return (
+    <Link
+      href={`/app/subscriptions/${event.subscriptionId}`}
+      className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-accent"
+    >
+      <ProviderChip name={event.provider ?? event.name} size="sm" />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-sm font-medium">{event.name}</span>
+        <span className="block text-xs text-muted-foreground">
+          {event.categoryName ?? "Uncategorized"}
+          {event.kind === "trial" ? " · trial" : ""}
+        </span>
+      </span>
+      {event.kind === "trial" ? (
+        <Badge variant="outline" className="border-amber-500/50 text-amber-600 dark:text-amber-400">
+          Trial ends
+        </Badge>
+      ) : (
+        <span className="text-sm font-semibold">{formatMoney(event.amountMinor, event.currency)}</span>
+      )}
+    </Link>
+  );
+}
+
+/**
+ * Agenda panel: selected-day detail followed by a month overview grouped by
+ * day. All data is precomputed server-side (amounts formatted at render).
+ */
+export function CalendarAgenda({
+  selectedLabel,
+  selectedEvents,
+  monthAgenda,
+  selectedIsEmpty,
+}: {
+  selectedLabel: string;
+  selectedEvents: CalendarEventItem[];
+  monthAgenda: MonthAgendaEntry[];
+  selectedIsEmpty: boolean;
+}) {
+  return (
+    <div className="space-y-6">
+      <section aria-label="Selected day">
+        <h2 className="text-sm font-semibold tracking-tight">
+          {selectedLabel}
+          <span className="ml-2 font-normal text-muted-foreground">
+            {selectedEvents.length === 0
+              ? "nothing scheduled"
+              : `${selectedEvents.length} event${selectedEvents.length === 1 ? "" : "s"}`}
+          </span>
+        </h2>
+        <div className="mt-2 divide-y divide-border/60">
+          {selectedIsEmpty ? (
+            <p className="py-4 text-sm text-muted-foreground">
+              No charges or trial endings on this day.
+            </p>
+          ) : (
+            selectedEvents.map((event, i) => (
+              <EventRow key={`${event.subscriptionId}-${event.kind}-${i}`} event={event} />
+            ))
+          )}
+        </div>
+      </section>
+
+      <section aria-label="Month overview">
+        <h2 className="text-sm font-semibold tracking-tight">This month</h2>
+        {monthAgenda.length === 0 ? (
+          <p className="py-4 text-sm text-muted-foreground">No scheduled charges this month.</p>
+        ) : (
+          <ul className="mt-2 space-y-4">
+            {monthAgenda.map((entry) => (
+              <li key={entry.dayKey}>
+                <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                  <CalendarDays className="size-3.5" />
+                  {entry.dayLabel}
+                </p>
+                <div className="mt-1 divide-y divide-border/60">
+                  {entry.events.map((event, i) => (
+                    <EventRow key={`${event.subscriptionId}-${event.kind}-${i}`} event={event} />
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}
