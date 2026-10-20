@@ -5,7 +5,10 @@ import { useRouter } from "next/navigation";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/error-messages";
 import { Button } from "@/components/ui/button";
+import { Plus } from "@/components/icons";
+import { AddPaymentMethodDialog } from "@/components/add-payment-method-dialog";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
@@ -49,6 +52,8 @@ export function SubscriptionForm({
   const router = useRouter();
   const [tagsText, setTagsText] = useState(defaults.tags.join(", "));
   const [submitting, setSubmitting] = useState(false);
+  const [methods, setMethods] = useState<SelectOption[]>(paymentMethods);
+  const [addCardOpen, setAddCardOpen] = useState(false);
 
   const form = useForm<SubscriptionInput>({
     resolver: zodResolver(subscriptionInputSchema),
@@ -81,7 +86,7 @@ export function SubscriptionForm({
       router.push(`/app/subscriptions/${id}`);
       router.refresh();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Could not save the subscription");
+      toast.error(errorMessage(error, "Could not save the subscription"));
       setSubmitting(false);
     }
   }
@@ -90,6 +95,7 @@ export function SubscriptionForm({
     formState.errors[name] ? [{ message: String(formState.errors[name]?.message) }] : undefined;
 
   return (
+    <>
     <form onSubmit={handleSubmit(submit)} noValidate>
       <FieldGroup>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -233,7 +239,18 @@ export function SubscriptionForm({
             />
           </Field>
           <Field>
-            <FieldLabel>Payment method</FieldLabel>
+            <div className="flex items-center justify-between gap-2">
+              <FieldLabel>Payment method</FieldLabel>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 px-2 text-xs"
+                onClick={() => setAddCardOpen(true)}
+              >
+                <Plus className="mr-1 size-3.5" /> Add card
+              </Button>
+            </div>
             <Controller
               control={control}
               name="paymentMethodId"
@@ -247,7 +264,7 @@ export function SubscriptionForm({
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value={NONE}>None recorded</SelectItem>
-                    {paymentMethods.map((p) => (
+                    {methods.map((p) => (
                       <SelectItem key={p.id} value={p.id}>
                         {p.name}
                       </SelectItem>
@@ -290,5 +307,17 @@ export function SubscriptionForm({
         </div>
       </FieldGroup>
     </form>
+
+    <AddPaymentMethodDialog
+      open={addCardOpen}
+      onOpenChange={setAddCardOpen}
+      onCreated={(method) => {
+        // Append the new method and select it in place — the rest of the
+        // form (including everything typed so far) is untouched.
+        setMethods((prev) => [...prev, method]);
+        form.setValue("paymentMethodId", method.id, { shouldDirty: true });
+      }}
+    />
+    </>
   );
 }

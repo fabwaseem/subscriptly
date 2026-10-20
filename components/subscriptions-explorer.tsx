@@ -9,6 +9,7 @@ import {
   ArchiveRestore,
   Ban,
   CheckCircle2,
+  CreditCard,
   LayoutGrid,
   List,
   Play,
@@ -16,7 +17,9 @@ import {
   Search,
   Trash2,
 } from "@/components/icons";
+import { AddPaymentMethodDialog } from "@/components/add-payment-method-dialog";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/error-messages";
 import { ProviderChip } from "@/components/provider-chip";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -91,6 +94,7 @@ export function SubscriptionsExplorer({
   const [sort, setSort] = useState<SortKey>("nextBilling");
   const [view, setView] = useState<"list" | "grid">("list");
   const [showArchived, setShowArchived] = useState(false);
+  const [addCardOpen, setAddCardOpen] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [pending, startTransition] = useTransition();
 
@@ -136,7 +140,7 @@ export function SubscriptionsExplorer({
         setSelected(new Set());
         router.refresh();
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Bulk action failed");
+        toast.error(errorMessage(error, "Bulk action failed"));
       }
     });
   }
@@ -277,9 +281,14 @@ export function SubscriptionsExplorer({
                 : "Try a different search or filter."}
             </p>
             {items.length === 0 && !showArchived && (
-              <Button asChild className="mt-5">
-                <Link href="/app/subscriptions/new">Add your first subscription</Link>
-              </Button>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                <Button asChild>
+                  <Link href="/app/subscriptions/new">Add your first subscription</Link>
+                </Button>
+                <Button variant="outline" onClick={() => setAddCardOpen(true)}>
+                  <CreditCard className="mr-1 size-4" /> Add a card first
+                </Button>
+              </div>
             )}
           </CardContent>
         </Card>
@@ -459,6 +468,12 @@ export function SubscriptionsExplorer({
           ))}
         </div>
       )}
+
+      <AddPaymentMethodDialog
+        open={addCardOpen}
+        onOpenChange={setAddCardOpen}
+        onCreated={() => router.refresh()}
+      />
     </div>
   );
 }

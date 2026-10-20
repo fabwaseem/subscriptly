@@ -6,7 +6,6 @@ import {
   ChartLine,
   ChartPie,
   CircleAlert,
-  Plus,
   ReceiptText,
   Sparkles,
   TrendingUp,
@@ -14,6 +13,7 @@ import {
 import { CategoryDonut } from "@/components/charts/category-donut";
 import { SpendingTrendChart } from "@/components/charts/spending-trend";
 import { Aurora, DashboardHero } from "@/components/dashboard/hero";
+import { GettingStarted } from "@/components/dashboard/getting-started";
 import { CountdownCard, type NextRenewal } from "@/components/dashboard/countdown-card";
 import { RenewalsList, type RenewalItem } from "@/components/dashboard/renewals-list";
 import { StaggerGroup, StaggerItem } from "@/components/dashboard/reveal";
@@ -28,6 +28,7 @@ import { describeInterval, nextBillingFor } from "@/lib/billing-adapter";
 import { formatMoney } from "@/lib/money";
 import { requireUser } from "@/lib/session";
 import { getDashboardData } from "@/lib/services/dashboard";
+import { listPaymentMethods } from "@/lib/services/payment-methods";
 import { getPreferences } from "@/lib/services/preferences";
 
 export const metadata = { title: "Overview" };
@@ -103,32 +104,43 @@ export default async function DashboardPage() {
   const greeting = greetingFor(hour);
 
   if (data.totalCount === 0) {
+    const methods = await listPaymentMethods(user.id);
+    const firstMethod = methods[0] ?? null;
+    const paymentMethodLabel = firstMethod
+      ? firstMethod.last4 && !firstMethod.name.includes(firstMethod.last4)
+        ? `${firstMethod.name} ···· ${firstMethod.last4}`
+        : firstMethod.name
+      : null;
+
     return (
       <div className="space-y-4">
         <section className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-raised">
           <Aurora />
-          <div className="relative z-10 px-6 py-12 text-center sm:px-10 sm:py-16">
-            <Float className="mx-auto mb-5 w-fit" amplitude={4} duration={5}>
-              <span className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                <Sparkles className="size-8" />
-              </span>
-            </Float>
-            <p className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-              {dateLine}
-            </p>
-            <h1 className="mx-auto mt-2 max-w-lg font-display text-[32px] leading-[1.08] font-semibold tracking-[-0.02em] sm:text-[40px]">
-              {greeting}
-              {firstName ? `, ${firstName}` : ""} — welcome to Subscriptly
-            </h1>
-            <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted-foreground">
-              Add your first subscription and Subscriptly will track its renewals, normalize its
-              cost, and warn you before every charge.
-            </p>
-            <Button asChild size="lg" className="mt-7 shadow-raised">
-              <Link href="/app/subscriptions/new">
-                <Plus className="mr-1 size-4" /> Add your first subscription
-              </Link>
-            </Button>
+          <div className="relative z-10 px-6 py-12 sm:px-10 sm:py-16">
+            <div className="text-center">
+              <Float className="mx-auto mb-5 w-fit" amplitude={4} duration={5}>
+                <span className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                  <Sparkles className="size-8" />
+                </span>
+              </Float>
+              <p className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+                {dateLine}
+              </p>
+              <h1 className="mx-auto mt-2 max-w-lg font-display text-[32px] leading-[1.08] font-semibold tracking-[-0.02em] sm:text-[40px]">
+                {greeting}
+                {firstName ? `, ${firstName}` : ""} — welcome to Subscriptly
+              </h1>
+              <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted-foreground">
+                Two quick steps and Subscriptly starts watching every renewal for you.
+              </p>
+            </div>
+
+            <div className="mx-auto mt-10 max-w-xl text-left">
+              <GettingStarted
+                hasPaymentMethod={methods.length > 0}
+                paymentMethodLabel={paymentMethodLabel}
+              />
+            </div>
           </div>
         </section>
 
