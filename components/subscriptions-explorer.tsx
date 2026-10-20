@@ -1,0 +1,408 @@
+"use client";
+
+import { useMemo, useState, useTransition } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { format } from "date-fns";
+import {
+  Archive,
+  ArchiveRestore,
+  Ban,
+  CheckCircle2,
+  LayoutGrid,
+  List,
+  Play,
+  Search,
+  Trash2,
+} from "lucide-react";
+import { toast } from "sonner";
+import { ProviderChip } from "@/components/provider-chip";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { describeInterval } from "@/lib/billing-adapter";
+import { formatMoney } from "@/lib/money";
+import {
+  bulkSetArchivedAction,
+  bulkSetStatusAction,
+  deleteSubscriptionAction,
+} from "@/app/app/subscriptions/actions";
+
+export interface SubItem {
+  id: string;
+  name: string;
+  provider: string | null;
+  amountMinor: number;
+  currency: string;
+  intervalCount: number;
+  intervalUnit: "WEEK" | "MONTH" | "QUARTER" | "YEAR";
+  status: "ACTIVE" | "TRIAL" | "PAUSED" | "CANCELLED" | "EXPIRED";
+  tags: string[];
+  categoryId: string | null;
+  categoryName: string | null;
+  categoryColor: string | null;
+  paymentName: string | null;
+  nextBillingISO: string | null;
+  daysUntil: number | null;
+  monthlyMinor: number;
+  yearlyMinor: number;
+  archived: boolean;
+}
+
+const STATUS_STYLES: Record<SubItem["status"], string> = {
+  ACTIVE: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
+  TRIAL: "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30",
+  PAUSED: "bg-slate-500/15 text-slate-600 dark:text-slate-300 border-slate-500/30",
+  CANCELLED: "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30",
+  EXPIRED: "bg-zinc-500/15 text-zinc-600 dark:text-zinc-400 border-zinc-500/30",
+};
+
+type SortKey = "nextBilling" | "monthlyDesc" | "monthlyAsc" | "name";
+
+export function SubscriptionsExplorer({
+  items,
+  categories,
+}: {
+  items: SubItem[];
+  categories: { id: string; name: string }[];
+}) {
+  const router = useRouter();
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState<string>("ALL");
+  const [categoryId, setCategoryId] = useState<string>("ALL");
+  const [sort, setSort] = useState<SortKey>("nextBilling");
+  const [view, setView] = useState<"list" | "grid">("list");
+  const [showArchived, setShowArchived] = useState(false);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [pending, startTransition] = useTransition();
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const rows = items.filter((item) => {
+      if (item.archived !== showArchived) return false;
+      if (status !== "ALL" && item.status !== status) return false;
+      if (categoryId !== "ALL" && item.categoryId !== categoryId) return false;
+      if (q && !`${item.name} ${item.provider ?? ""} ${item.tags.join(" ")}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    switch (sort) {
+      case "name":
+        return rows.sort((a, b) => a.name.localeCompare(b.name));
+      case "monthlyDesc":
+        return rows.sort((a, b) => b.monthlyMinor - a.monthlyMinor);
+      case "monthlyAsc":
+        return rows.sort((a, b) => a.monthlyMinor - b.monthlyMinor);
+      default:
+        return rows.sort((a, b) => {
+          if (a.nextBillingISO === null) return 1;
+          if (b.nextBillingISO === null) return -1;
+          return a.nextBillingISO.localeCompare(b.nextBillingISO);
+        });
+    }
+  }, [items, query, status, categoryId, sort, showArchived]);
+
+  function toggleSelected(id: string) {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function runBulk(label: string, action: () => Promise<unknown>) {
+    startTransition(async () => {
+      try {
+        await action();
+        toast.success(label);
+        setSelected(new Set());
+        router.refresh();
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : "Bulk action failed");
+      }
+    });
+  }
+
+  const selectedIds = [...selected];
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative min-w-52 flex-1 sm:max-w-xs">
+          <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search name, provider, tag…"
+            className="pl-8"
+            aria-label="Search subscriptions"
+          />
+        </div>
+        <Select value={status} onValueChange={setStatus}>
+          <SelectTrigger className="w-36">
+            <SelectValue placeholder="Status" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="ALL">All statuses</SelectItem>
+            <SelectItem value="ACTIVE">Active</SelectItem>
+            <SelectItem value="TRIAL">Trial</SelectItem>
+            <SelectItem value="PAUSED">Paused</SelectItem>
+            <SelectItem value="CANCELLED">Cancelled</SelectItem>
+            <SelectItem value="EXPIRED">Expired</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={categoryId} onValueChange={setCategoryId}>
+          <SelectTrigger className="w-40">
+            <SelectValue placeholder="Category" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="ALL">All categories</SelectItem>
+            {categories.map((c) => (
+              <SelectItem key={c.id} value={c.id}>
+                {c.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
+          <SelectTrigger className="w-44">
+            <SelectValue placeholder="Sort" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="nextBilling">Next billing</SelectItem>
+            <SelectItem value="monthlyDesc">Cost: high to low</SelectItem>
+            <SelectItem value="monthlyAsc">Cost: low to high</SelectItem>
+            <SelectItem value="name">Name A–Z</SelectItem>
+          </SelectContent>
+        </Select>
+        <div className="ml-auto flex items-center gap-1">
+          <Button
+            variant={showArchived ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => {
+              setShowArchived(!showArchived);
+              setSelected(new Set());
+            }}
+          >
+            <Archive className="mr-1 size-4" /> Archived
+          </Button>
+          <Button
+            variant={view === "list" ? "secondary" : "ghost"}
+            size="icon"
+            aria-label="List view"
+            onClick={() => setView("list")}
+          >
+            <List className="size-4" />
+          </Button>
+          <Button
+            variant={view === "grid" ? "secondary" : "ghost"}
+            size="icon"
+            aria-label="Grid view"
+            onClick={() => setView("grid")}
+          >
+            <LayoutGrid className="size-4" />
+          </Button>
+        </div>
+      </div>
+
+      {selected.size > 0 && (
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-accent/50 px-3 py-2 text-sm">
+          <span className="font-medium">{selected.size} selected</span>
+          {!showArchived ? (
+            <>
+              <Button size="sm" variant="outline" disabled={pending} onClick={() => runBulk("Marked active", () => bulkSetStatusAction(selectedIds, "ACTIVE"))}>
+                <Play className="mr-1 size-3.5" /> Activate
+              </Button>
+              <Button size="sm" variant="outline" disabled={pending} onClick={() => runBulk("Marked cancelled (history kept)", () => bulkSetStatusAction(selectedIds, "CANCELLED"))}>
+                <Ban className="mr-1 size-3.5" /> Mark cancelled
+              </Button>
+              <Button size="sm" variant="outline" disabled={pending} onClick={() => runBulk("Archived", () => bulkSetArchivedAction(selectedIds, true))}>
+                <Archive className="mr-1 size-3.5" /> Archive
+              </Button>
+            </>
+          ) : (
+            <Button size="sm" variant="outline" disabled={pending} onClick={() => runBulk("Restored", () => bulkSetArchivedAction(selectedIds, false))}>
+              <ArchiveRestore className="mr-1 size-3.5" /> Restore
+            </Button>
+          )}
+          <Button
+            size="sm"
+            variant="outline"
+            className="text-destructive"
+            disabled={pending}
+            onClick={() =>
+              runBulk("Deleted", async () => {
+                for (const id of selectedIds) await deleteSubscriptionAction(id);
+              })
+            }
+          >
+            <Trash2 className="mr-1 size-3.5" /> Delete
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => setSelected(new Set())}>
+            Clear
+          </Button>
+        </div>
+      )}
+
+      {filtered.length === 0 ? (
+        <Card>
+          <CardContent className="py-14 text-center">
+            <p className="font-medium">{showArchived ? "No archived subscriptions" : "No subscriptions match"}</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {items.length === 0
+                ? "Add your first subscription to start tracking renewals and costs."
+                : "Try a different search or filter."}
+            </p>
+          </CardContent>
+        </Card>
+      ) : view === "list" ? (
+        <div className="overflow-hidden rounded-xl border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-10">
+                  <Checkbox
+                    aria-label="Select all"
+                    checked={filtered.every((i) => selected.has(i.id)) && filtered.length > 0}
+                    onCheckedChange={(checked) =>
+                      setSelected(checked ? new Set(filtered.map((i) => i.id)) : new Set())
+                    }
+                  />
+                </TableHead>
+                <TableHead>Subscription</TableHead>
+                <TableHead className="hidden md:table-cell">Category</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="hidden lg:table-cell">Next billing</TableHead>
+                <TableHead className="text-right">Per month</TableHead>
+                <TableHead className="text-right">Amount</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {filtered.map((item) => (
+                <TableRow key={item.id} data-state={selected.has(item.id) ? "selected" : undefined}>
+                  <TableCell>
+                    <Checkbox
+                      aria-label={`Select ${item.name}`}
+                      checked={selected.has(item.id)}
+                      onCheckedChange={() => toggleSelected(item.id)}
+                    />
+                  </TableCell>
+                  <TableCell>
+                    <Link href={`/app/subscriptions/${item.id}`} className="flex items-center gap-3">
+                      <ProviderChip name={item.provider ?? item.name} size="sm" />
+                      <span className="min-w-0">
+                        <span className="block truncate font-medium hover:underline">{item.name}</span>
+                        <span className="block text-xs text-muted-foreground">
+                          {describeInterval(item.intervalCount, item.intervalUnit)}
+                          {item.paymentName ? ` · ${item.paymentName}` : ""}
+                        </span>
+                      </span>
+                    </Link>
+                  </TableCell>
+                  <TableCell className="hidden md:table-cell">
+                    {item.categoryName ? (
+                      <span className="inline-flex items-center gap-1.5 text-sm">
+                        <span className="size-2 rounded-full" style={{ backgroundColor: item.categoryColor ?? "#888" }} />
+                        {item.categoryName}
+                      </span>
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant="outline" className={STATUS_STYLES[item.status]}>
+                      {item.status.charAt(0) + item.status.slice(1).toLowerCase()}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="hidden lg:table-cell">
+                    {item.nextBillingISO ? (
+                      <span className="text-sm">
+                        {format(new Date(item.nextBillingISO), "MMM d, yyyy")}
+                        <span className="block text-xs text-muted-foreground">
+                          {item.daysUntil === 0 ? "today" : item.daysUntil === 1 ? "tomorrow" : `in ${item.daysUntil} days`}
+                        </span>
+                      </span>
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
+                  </TableCell>
+                  <TableCell className="text-right font-medium">
+                    {formatMoney(item.monthlyMinor, item.currency)}
+                  </TableCell>
+                  <TableCell className="text-right text-muted-foreground">
+                    {formatMoney(item.amountMinor, item.currency)}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((item) => (
+            <Card key={item.id} className={selected.has(item.id) ? "ring-2 ring-primary" : undefined}>
+              <CardContent className="space-y-3 pt-5">
+                <div className="flex items-start gap-3">
+                  <Checkbox
+                    aria-label={`Select ${item.name}`}
+                    checked={selected.has(item.id)}
+                    onCheckedChange={() => toggleSelected(item.id)}
+                    className="mt-1"
+                  />
+                  <ProviderChip name={item.provider ?? item.name} />
+                  <div className="min-w-0 flex-1">
+                    <Link href={`/app/subscriptions/${item.id}`} className="block truncate font-semibold hover:underline">
+                      {item.name}
+                    </Link>
+                    <p className="text-xs text-muted-foreground">
+                      {describeInterval(item.intervalCount, item.intervalUnit)}
+                      {item.categoryName ? ` · ${item.categoryName}` : ""}
+                    </p>
+                  </div>
+                  <Badge variant="outline" className={STATUS_STYLES[item.status]}>
+                    {item.status.charAt(0) + item.status.slice(1).toLowerCase()}
+                  </Badge>
+                </div>
+                <div className="flex items-end justify-between">
+                  <div>
+                    <p className="text-xl font-bold">{formatMoney(item.monthlyMinor, item.currency)}<span className="text-xs font-normal text-muted-foreground">/mo</span></p>
+                    <p className="text-xs text-muted-foreground">{formatMoney(item.amountMinor, item.currency)} per charge</p>
+                  </div>
+                  <p className="text-right text-xs text-muted-foreground">
+                    {item.nextBillingISO ? (
+                      <>
+                        Next billing
+                        <span className="block text-sm font-medium text-foreground">
+                          {format(new Date(item.nextBillingISO), "MMM d")}
+                        </span>
+                      </>
+                    ) : (
+                      <CheckCircle2 className="size-4" />
+                    )}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
