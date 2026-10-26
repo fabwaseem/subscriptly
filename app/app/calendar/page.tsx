@@ -287,15 +287,15 @@ export default async function CalendarPage({
         actions={
           <>
             <Button asChild variant="outline" size="icon" aria-label="Previous month">
-              <Link href={`/app/calendar?month=${prevParam}${extraQuery}`}>
+              <Link href={`/app/calendar?month=${prevParam}${extraQuery}`} prefetch={false}>
                 <ChevronLeft className="size-4" />
               </Link>
             </Button>
             <Button asChild variant="outline" size="sm">
-              <Link href={`/app/calendar?month=${todayParam}${extraQuery}`}>Today</Link>
+              <Link href={`/app/calendar?month=${todayParam}${extraQuery}`} prefetch={false}>Today</Link>
             </Button>
             <Button asChild variant="outline" size="icon" aria-label="Next month">
-              <Link href={`/app/calendar?month=${nextParam}${extraQuery}`}>
+              <Link href={`/app/calendar?month=${nextParam}${extraQuery}`} prefetch={false}>
                 <ChevronRight className="size-4" />
               </Link>
             </Button>
@@ -317,6 +317,7 @@ export default async function CalendarPage({
           <Link
             key={f.value}
             href={hrefWith({ status: f.value === "ALL" ? null : f.value })}
+            prefetch={false}
             className={cn(
               "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
               statusFilter === f.value
@@ -330,6 +331,7 @@ export default async function CalendarPage({
         <span className="mx-1 hidden w-px bg-border sm:block" />
         <Link
           href={hrefWith({ category: null })}
+          prefetch={false}
           className={cn(
             "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
             categoryFilter === null
@@ -343,6 +345,7 @@ export default async function CalendarPage({
           <Link
             key={id}
             href={hrefWith({ category: id })}
+            prefetch={false}
             className={cn(
               "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
               categoryFilter === id
@@ -356,6 +359,7 @@ export default async function CalendarPage({
         {billable.some((s) => s.categoryId === null) && (
           <Link
             href={hrefWith({ category: "none" })}
+            prefetch={false}
             className={cn(
               "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
               categoryFilter === "none"
