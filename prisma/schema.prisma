@@ -367,3 +367,24 @@ model ApiKey {
   @@index([userId])
   @@map("api_key")
 }
+
+// ---------------------------------------------------------------------------
+// Exchange rates — cached currency-conversion rates for the stats pages.
+// One fetch per base currency returns the whole table, so rows are stored
+// exactly as the provider returns them: 1 unit of fromCurrency =
+// rate units of toCurrency. Rows from one fetch share a fetchedAt, and a
+// set is fresh for 24h; older rows are kept as a stale fallback so stats
+// never break on a provider outage. See lib/services/fx.ts.
+// ---------------------------------------------------------------------------
+
+model ExchangeRate {
+  id           String   @id @default(uuid(7))
+  fromCurrency String
+  toCurrency   String
+  rate         Float
+  fetchedAt    DateTime @default(now())
+
+  @@unique([fromCurrency, toCurrency])
+  @@index([fromCurrency])
+  @@map("exchange_rates")
+}

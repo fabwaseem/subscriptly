@@ -243,6 +243,7 @@ export default async function DashboardPage() {
         currency={cur}
         previousMonthMinor={data.previousMonthTotalMinor}
         otherCurrencies={data.otherCurrencies}
+        fxAsOf={data.fxAsOf}
         nextCharge={
           nextItem
             ? {
