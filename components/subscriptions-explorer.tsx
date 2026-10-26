@@ -84,9 +84,12 @@ type SortKey = "nextBilling" | "monthlyDesc" | "monthlyAsc" | "name";
 export function SubscriptionsExplorer({
   items,
   categories,
+  onMutated,
 }: {
   items: SubItem[];
   categories: { id: string; name: string }[];
+  /** Called after a bulk/delete action succeeds, so the caller can refresh cached queries. */
+  onMutated?: () => void | Promise<void>;
 }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -140,6 +143,7 @@ export function SubscriptionsExplorer({
         toast.success(label);
         setSelected(new Set());
         router.refresh();
+        await onMutated?.();
       } catch (error) {
         toast.error(errorMessage(error, "Bulk action failed"));
       }
