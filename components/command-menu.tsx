@@ -37,6 +37,9 @@ export function CommandMenu() {
 
   const go = (href: string) => {
     setOpen(false);
+    // Start the top loader: router.push produces no anchor click for the
+    // loader's click listener to catch.
+    window.dispatchEvent(new Event("top-loader:start"));
     router.push(href);
   };
 

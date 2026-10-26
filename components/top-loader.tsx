@@ -76,7 +76,11 @@ function TopLoaderInner() {
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0) return;
+      // NOTE: do NOT skip defaultPrevented clicks — Next's <Link> handler
+      // preventDefaults every client-side navigation before the event
+      // bubbles here, so that guard silently disabled the bar for all
+      // sidebar/header links (found by live verification 2026-10-26).
+      if (event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const anchor = (event.target as HTMLElement | null)?.closest?.("a");
       if (!anchor) return;
@@ -86,9 +90,14 @@ function TopLoaderInner() {
       if (href.startsWith("/#")) return;
       start();
     };
+    // Programmatic navigation (command palette uses router.push, which
+    // produces no anchor click) starts the bar via a custom event.
+    const onProgrammatic = () => start();
     document.addEventListener("click", onClick);
+    window.addEventListener("top-loader:start", onProgrammatic);
     return () => {
       document.removeEventListener("click", onClick);
+      window.removeEventListener("top-loader:start", onProgrammatic);
       stopTrickle();
       if (hideRef.current) clearTimeout(hideRef.current);
     };
