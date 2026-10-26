@@ -22,12 +22,15 @@ export const metadata: Metadata = {
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const user = await requireUser();
-  await ensureDefaultCategories(user.id);
-  await getPreferences(user.id); // ensures a preferences row exists
-
-  const unreadCount = await prisma.notification.count({
-    where: { userId: user.id, readAt: null },
-  });
+  // These three are independent — run them concurrently instead of paying
+  // a full database roundtrip each before the page can start rendering.
+  const [, , unreadCount] = await Promise.all([
+    ensureDefaultCategories(user.id),
+    getPreferences(user.id), // ensures a preferences row exists
+    prisma.notification.count({
+      where: { userId: user.id, readAt: null },
+    }),
+  ]);
 
   return (
     <SidebarProvider>

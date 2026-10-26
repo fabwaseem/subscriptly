@@ -43,7 +43,21 @@ function monthKey(d: Date): string {
 export async function getDashboardData(userId: string, now: Date = new Date()): Promise<DashboardData> {
   const prefs = await getPreferences(userId);
   const currency = prefs.currency;
-  const subs = await listSubscriptions(userId, { includeArchived: false }, now);
+  // Subscriptions, charges, and activity are independent reads — run them
+  // concurrently instead of stacking a database roundtrip each.
+  const [subs, charges, recentActivity] = await Promise.all([
+    listSubscriptions(userId, { includeArchived: false }, now),
+    prisma.charge.findMany({
+      where: { userId, currency, chargedAt: { gte: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5, 1)) } },
+      orderBy: { chargedAt: "asc" },
+    }),
+    prisma.activityLog.findMany({
+      where: { userId },
+      orderBy: { createdAt: "desc" },
+      take: 8,
+      select: { id: true, action: true, entityType: true, createdAt: true, metaJson: true },
+    }),
+  ]);
   const live = subs.filter((s) => s.status === "ACTIVE" || s.status === "TRIAL");
   const inCurrency = live.filter((s) => s.currency === currency);
   const otherCurrencies = [...new Set(live.filter((s) => s.currency !== currency).map((s) => s.currency))];
@@ -53,11 +67,6 @@ export async function getDashboardData(userId: string, now: Date = new Date()): 
 
   // Previous-period comparison: what last month's recorded charges totalled
   // in the preferred currency (actuals, not projections).
-  const sixMonthsAgo = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5, 1));
-  const charges = await prisma.charge.findMany({
-    where: { userId, currency, chargedAt: { gte: sixMonthsAgo } },
-    orderBy: { chargedAt: "asc" },
-  });
   const trendMap = new Map<string, number>();
   for (let i = 5; i >= 0; i--) {
     const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
@@ -119,13 +128,6 @@ export async function getDashboardData(userId: string, now: Date = new Date()): 
     .sort((a, b) => b.monthlyMinor - a.monthlyMinor);
 
   const mostExpensive = [...inCurrency].sort((a, b) => b.monthlyMinor - a.monthlyMinor).slice(0, 5);
-
-  const recentActivity = await prisma.activityLog.findMany({
-    where: { userId },
-    orderBy: { createdAt: "desc" },
-    take: 8,
-    select: { id: true, action: true, entityType: true, createdAt: true, metaJson: true },
-  });
 
   return {
     currency,

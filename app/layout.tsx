@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Inter, Outfit } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { TopLoader } from "@/components/top-loader";
 import { JSON_LD, OG_IMAGE, ROOT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
@@ -95,6 +96,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${inter.variable} ${outfit.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background font-sans text-foreground">
+        <TopLoader />
         <Providers>{children}</Providers>
         <script
           type="application/ld+json"

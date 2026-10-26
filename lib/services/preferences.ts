@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { prisma } from "../db";
 import { Prisma } from "../generated/prisma/client";
 import type { PreferencesInput } from "../validation";
@@ -40,8 +41,17 @@ async function upsertPreferences(userId: string, data: Partial<PreferencesInput>
 }
 
 export async function getPreferences(userId: string) {
-  return upsertPreferences(userId, {});
+  return getCachedPreferences(userId);
 }
+
+/**
+ * The preferences row is read on nearly every app render (layout, dashboard,
+ * analytics, settings) — and getPreferences upserts, so each call was a
+ * database WRITE. Request-caching collapses a render's reads into a single
+ * upsert; the cache lives only for one request, so a later request (or a
+ * revalidation after updatePreferences) always sees fresh data.
+ */
+const getCachedPreferences = cache((userId: string) => upsertPreferences(userId, {}));
 
 export async function updatePreferences(userId: string, input: PreferencesInput) {
   return upsertPreferences(userId, input);
