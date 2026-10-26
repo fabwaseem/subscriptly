@@ -9,6 +9,13 @@ const MAX_CHIPS = 3;
  * Month grid for the billing calendar. Purely presentational: every cell is
  * a link that selects the day via `?day=` (month + active filters ride along
  * in `extraQuery`), so the whole grid is server-rendered.
+ *
+ * NOTE: day links deliberately use prefetch={false}. With the default
+ * prefetch, Next fires one RSC request per visible day link on render —
+ * ~35 requests for a month view, each re-rendering the calendar page
+ * server-side — which is exactly the request storm in DevTools. Day
+ * selection is a cheap click (one RSC fetch), so there is nothing to gain
+ * by prefetching all 35 variants.
  */
 export function MonthGrid({
   days,
@@ -44,6 +51,7 @@ export function MonthGrid({
             <Link
               key={day.key}
               href={`/app/calendar?month=${monthParam}&day=${day.key}${extraQuery}`}
+              prefetch={false}
               aria-current={selected ? "date" : undefined}
               className={cn(
                 "flex min-h-[92px] flex-col gap-1 border-r border-b p-1.5 transition-colors hover:bg-accent/60 sm:min-h-[104px]",
