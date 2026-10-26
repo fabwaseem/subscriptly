@@ -2,6 +2,12 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  getAnalyticsPageData,
+  getDashboardPageData,
+  getSubscriptionsPageData,
+} from "@/app/app/query-actions";
 import { motion } from "motion/react";
 import {
   ArrowUpDown,
@@ -89,6 +95,20 @@ function NavItem({
   badge?: number;
 }) {
   const Icon = item.icon;
+  const queryClient = useQueryClient();
+  // Hover/focus prefetch: the three TanStack Query pages fetch in the
+  // background before the click, so navigation lands on cached data.
+  // (Fresh cache within the 30s stale window makes this a no-op.)
+  const prefetchTargets: Record<string, { queryKey: string[]; queryFn: () => Promise<unknown> }> = {
+    "/app": { queryKey: ["dashboard"], queryFn: getDashboardPageData },
+    "/app/subscriptions": { queryKey: ["subscriptions"], queryFn: getSubscriptionsPageData },
+    "/app/analytics": { queryKey: ["analytics"], queryFn: getAnalyticsPageData },
+  };
+  const prefetch = () => {
+    if (active) return;
+    const target = prefetchTargets[item.href];
+    if (target) void queryClient.prefetchQuery(target);
+  };
   return (
     <SidebarMenuItem className="sidebar-enter" style={{ animationDelay: `${delay}ms` }}>
       <SidebarMenuButton
@@ -100,7 +120,7 @@ function NavItem({
           badge ? "pr-9" : undefined,
         )}
       >
-        <Link href={item.href}>
+        <Link href={item.href} onMouseEnter={prefetch} onFocus={prefetch}>
           {active && (
             <>
               <motion.span

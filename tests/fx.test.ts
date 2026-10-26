@@ -33,7 +33,7 @@ function fakeStore(
 }
 
 function fakeFetchOk(rates: Record<string, number>, result = "success") {
-  return vi.fn(async (_url: string, _opts?: unknown) => ({
+  return vi.fn(async () => ({
     ok: true,
     status: 200,
     json: async () => ({ result, rates }),
