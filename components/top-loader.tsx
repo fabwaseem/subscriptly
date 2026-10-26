@@ -58,7 +58,9 @@ function TopLoaderInner() {
     }, 250);
   };
 
-  // A completed navigation changes pathname and/or search params.
+  // A completed navigation changes pathname and/or search params. The
+  // finish is deferred a tick so the effect body itself never calls
+  // setState synchronously (react-hooks/set-state-in-effect).
   const routeKey = `${pathname}?${searchParams.toString()}`;
   const firstRender = useRef(true);
   useEffect(() => {
@@ -66,7 +68,9 @@ function TopLoaderInner() {
       firstRender.current = false;
       return;
     }
-    if (visible) finish();
+    if (!visible) return;
+    const timer = setTimeout(finish, 0);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [routeKey]);
 
