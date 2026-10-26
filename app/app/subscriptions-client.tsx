@@ -14,7 +14,7 @@ import {
 import type { SubscriptionInput } from "@/lib/validation";
 import { createSubscriptionAction, updateSubscriptionAction } from "./subscriptions/actions";
 import { blankSubscriptionDefaults } from "./subscriptions/form-data";
-import AppLoading from "./loading";
+import { AppPageSkeleton } from "@/components/app-page-skeleton";
 import { getSubscriptionEditDefaults, getSubscriptionsPageData } from "./query-actions";
 
 /**
@@ -43,7 +43,7 @@ export function SubscriptionsClient({
     queryFn: () => getSubscriptionEditDefaults(editId ?? ""),
     enabled: editId !== null,
   });
-  if (isPending) return <AppLoading />;
+  if (isPending) return <AppPageSkeleton />;
   if (isError || !payload) {
     return (
       <div className="space-y-4">

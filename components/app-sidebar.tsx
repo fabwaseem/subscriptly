@@ -120,7 +120,7 @@ function NavItem({
           badge ? "pr-9" : undefined,
         )}
       >
-        <Link href={item.href} onMouseEnter={prefetch} onFocus={prefetch}>
+        <Link href={item.href} prefetch={false} onMouseEnter={prefetch} onFocus={prefetch}>
           {active && (
             <>
               <motion.span
@@ -199,6 +199,7 @@ export function AppSidebar({
       <SidebarHeader>
         <Link
           href="/app"
+          prefetch={false}
           className="group/brand sidebar-enter flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 outline-none group-data-[collapsible=icon]:px-0 focus-visible:ring-2 focus-visible:ring-sidebar-ring"
           style={{ animationDelay: "0ms" }}
         >
@@ -308,7 +309,7 @@ export function AppSidebar({
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <Link href="/app/settings">
+                  <Link href="/app/settings" prefetch={false}>
                     <Settings className="mr-2 size-4" /> Account settings
                   </Link>
                 </DropdownMenuItem>
