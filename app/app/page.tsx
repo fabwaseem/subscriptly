@@ -101,9 +101,15 @@ function daysPhrase(daysUntil: number): string {
 
 export default async function DashboardPage() {
   const user = await requireUser();
-  const data = await getDashboardData(user.id);
-  const prefs = await getPreferences(user.id);
-  const oneTime = await getOneTimePaymentSummary(user.id);
+  // getDashboardData, the preferences read, and the one-time summary are
+  // independent — fetch them concurrently. (getPreferences is
+  // request-cached, so the dashboard's own preferences read costs no
+  // extra roundtrip either.)
+  const [data, prefs, oneTime] = await Promise.all([
+    getDashboardData(user.id),
+    getPreferences(user.id),
+    getOneTimePaymentSummary(user.id),
+  ]);
   const cur = data.currency;
 
   const firstName = user.name?.trim().split(/\s+/)[0] || null;

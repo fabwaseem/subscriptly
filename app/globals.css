@@ -277,6 +277,9 @@
   .sidebar-enter {
     animation: none;
   }
+  .top-loader {
+    display: none;
+  }
 }
 
 /* Ledger-paper dot texture for auth + hero backdrops */
