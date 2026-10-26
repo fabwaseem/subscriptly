@@ -33,6 +33,7 @@ import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import { requireUser } from "@/lib/session";
 import { getPreferences } from "@/lib/services/preferences";
+import { convertMinor, loadFxRates, type FxRates } from "@/lib/services/fx";
 import { listSubscriptions } from "@/lib/services/subscriptions";
 
 export const metadata = { title: "Analytics" };
@@ -119,7 +120,44 @@ export default async function AnalyticsPage() {
 
   const live = allSubs.filter((s) => !s.archivedAt && (s.status === "ACTIVE" || s.status === "TRIAL"));
   const inCurrency = live.filter((s) => s.currency === currency);
-  const otherCurrencies = [...new Set(live.filter((s) => s.currency !== currency).map((s) => s.currency))].sort();
+  let otherCurrencies = [...new Set(live.filter((s) => s.currency !== currency).map((s) => s.currency))].sort();
+
+  // ---- Currency conversion (same contract as the dashboard) ----------------
+  // When a rate exists for every foreign currency in play, run-rate,
+  // actuals, category and per-subscription tables are all converted into
+  // the preferred currency and otherCurrencies is reported empty, so the
+  // "tracked separately" notes and card disappear. When any rate is missing,
+  // everything below renders exactly as before. Price increases stay in
+  // each subscription's own currency by design (they never mix currencies).
+  let conversion: { fx: FxRates; subs: typeof live } | null = null;
+  try {
+    const neededSymbols = [
+      ...new Set(
+        [...live.map((s) => s.currency), ...charges.map((c) => c.currency)].filter((c) => c !== currency),
+      ),
+    ];
+    if (neededSymbols.length > 0) {
+      const fx = await loadFxRates(currency);
+      if (fx && neededSymbols.every((sym) => fx.rates[sym] !== undefined)) {
+        const conv = (minor: number, from: string) =>
+          from === currency ? minor : convertMinor(minor, from, currency, fx.rates[from]);
+        conversion = {
+          fx,
+          subs: live.map((sub) => ({
+            ...sub,
+            currency,
+            amountMinor: conv(sub.amountMinor, sub.currency),
+            monthlyMinor: conv(sub.monthlyMinor, sub.currency),
+            yearlyMinor: conv(sub.yearlyMinor, sub.currency),
+          })),
+        };
+        otherCurrencies = [];
+      }
+    }
+  } catch {
+    conversion = null;
+  }
+  const totalsSource = conversion?.subs ?? inCurrency;
 
   if (allSubs.length === 0) {
     return (
@@ -166,7 +204,16 @@ export default async function AnalyticsPage() {
   const actualsPreferred = monthKeys.map((key) => ({
     month: key,
     label: monthLabel(key),
-    totalMinor: actualsByCurrency.get(currency)?.get(key) ?? 0,
+    totalMinor: conversion
+      ? [...actualsByCurrency.entries()].reduce(
+          (sum, [code, months]) =>
+            sum +
+            (code === currency
+              ? (months.get(key) ?? 0)
+              : convertMinor(months.get(key) ?? 0, code, currency, conversion.fx.rates[code])),
+          0,
+        )
+      : (actualsByCurrency.get(currency)?.get(key) ?? 0),
   }));
   const actualsTotal12 = actualsPreferred.reduce((s, r) => s + r.totalMinor, 0);
   const actualsLastMonth = actualsPreferred[actualsPreferred.length - 2]?.totalMinor ?? 0;
@@ -175,13 +222,13 @@ export default async function AnalyticsPage() {
     actualsPrevMonth > 0 ? ((actualsLastMonth - actualsPrevMonth) / actualsPrevMonth) * 100 : null;
 
   // ---- Run-rate (normalized estimates, preferred currency) ------------------
-  const monthlyRunRate = inCurrency.reduce((s, sub) => s + sub.monthlyMinor, 0);
-  const yearlyRunRate = inCurrency.reduce((s, sub) => s + sub.yearlyMinor, 0);
-  const avgMonthlyPerSub = inCurrency.length > 0 ? Math.round(monthlyRunRate / inCurrency.length) : 0;
+  const monthlyRunRate = totalsSource.reduce((s, sub) => s + sub.monthlyMinor, 0);
+  const yearlyRunRate = totalsSource.reduce((s, sub) => s + sub.yearlyMinor, 0);
+  const avgMonthlyPerSub = totalsSource.length > 0 ? Math.round(monthlyRunRate / totalsSource.length) : 0;
 
   // ---- Category table (normalized estimates) --------------------------------
   const catMap = new Map<string, { name: string; color: string; monthlyMinor: number; yearlyMinor: number; count: number }>();
-  for (const sub of inCurrency) {
+  for (const sub of totalsSource) {
     const key = sub.categoryId ?? "__none";
     const entry = catMap.get(key) ?? {
       name: sub.category?.name ?? "Uncategorized",
@@ -200,7 +247,7 @@ export default async function AnalyticsPage() {
     .sort((a, b) => b.monthlyMinor - a.monthlyMinor);
 
   // ---- Per-subscription yearly table (sortable; preferred currency) --------
-  const yearlyRows: YearlyRow[] = inCurrency.map((sub) => ({
+  const yearlyRows: YearlyRow[] = totalsSource.map((sub) => ({
     id: sub.id,
     name: sub.name,
     provider: sub.provider,
@@ -261,7 +308,9 @@ export default async function AnalyticsPage() {
         description={`Actual recorded charges vs normalized run-rate estimates, in ${currency}. Months are calendar months in ${timeZone}.${
           otherCurrencies.length > 0
             ? ` Subscriptions in ${otherCurrencies.join(", ")} are listed separately below and never mixed into these totals.`
-            : ""
+            : conversion
+              ? ` All currencies converted at rates from ${conversion.fx.fetchedAt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}.`
+              : ""
         }`}
       />
 
@@ -294,7 +343,7 @@ export default async function AnalyticsPage() {
               <AnimatedMoney minor={yearlyRunRate} currency={currency} />
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
-              Estimate across {inCurrency.length} live subscription{inCurrency.length === 1 ? "" : "s"} in {currency}
+              Estimate across {totalsSource.length} live subscription{totalsSource.length === 1 ? "" : "s"} in {currency}
             </p>
           </CardContent>
         </Card>

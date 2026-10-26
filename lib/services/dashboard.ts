@@ -1,5 +1,6 @@
 import { prisma } from "../db";
 import { projectChargesFor } from "../billing-adapter";
+import { convertMinor, loadFxRates, type FxRates } from "./fx";
 import { getPreferences } from "./preferences";
 import { listSubscriptions, type SubscriptionView } from "./subscriptions";
 
@@ -34,6 +35,8 @@ export interface DashboardData {
   trend: { month: string; totalMinor: number }[];
   mostExpensive: SubscriptionView[];
   recentActivity: { id: string; action: string; entityType: string | null; createdAt: Date; metaJson: unknown }[];
+  /** When totals were converted, the rates' fetch date; null otherwise. */
+  fxAsOf: Date | null;
 }
 
 function monthKey(d: Date): string {
@@ -47,8 +50,10 @@ export async function getDashboardData(userId: string, now: Date = new Date()): 
   // concurrently instead of stacking a database roundtrip each.
   const [subs, charges, recentActivity] = await Promise.all([
     listSubscriptions(userId, { includeArchived: false }, now),
+    // All currencies: the converted path needs foreign-currency charges too;
+    // the fallback path filters back down to the preferred currency.
     prisma.charge.findMany({
-      where: { userId, currency, chargedAt: { gte: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5, 1)) } },
+      where: { userId, chargedAt: { gte: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5, 1)) } },
       orderBy: { chargedAt: "asc" },
     }),
     prisma.activityLog.findMany({
@@ -62,17 +67,66 @@ export async function getDashboardData(userId: string, now: Date = new Date()): 
   const inCurrency = live.filter((s) => s.currency === currency);
   const otherCurrencies = [...new Set(live.filter((s) => s.currency !== currency).map((s) => s.currency))];
 
-  const monthlyTotalMinor = inCurrency.reduce((sum, s) => sum + s.monthlyMinor, 0);
-  const yearlyTotalMinor = inCurrency.reduce((sum, s) => sum + s.yearlyMinor, 0);
+  // ---- Currency conversion -------------------------------------------------
+  // When a rate exists for every foreign currency in play (live subs and
+  // charges), totals below are computed from converted values and
+  // otherCurrencies is reported empty, so the "tracked separately" notes
+  // disappear. When any rate is missing — provider down with no cache, a
+  // symbol the provider doesn't list — conversion stays null and the page
+  // renders exactly as before (preferred-currency-only + the note). The
+  // conversion block never throws into the page.
+  let conversion: { fx: FxRates; subs: SubscriptionView[] } | null = null;
+  try {
+    const neededSymbols = [
+      ...new Set(
+        [...live.map((s) => s.currency), ...charges.map((c) => c.currency)].filter((c) => c !== currency),
+      ),
+    ];
+    if (neededSymbols.length > 0) {
+      const fx = await loadFxRates(currency);
+      if (fx && neededSymbols.every((sym) => fx.rates[sym] !== undefined)) {
+        conversion = {
+          fx,
+          subs: live.map((sub) => ({
+            ...sub,
+            monthlyMinor:
+              sub.currency === currency
+                ? sub.monthlyMinor
+                : convertMinor(sub.monthlyMinor, sub.currency, currency, fx.rates[sub.currency]),
+            yearlyMinor:
+              sub.currency === currency
+                ? sub.yearlyMinor
+                : convertMinor(sub.yearlyMinor, sub.currency, currency, fx.rates[sub.currency]),
+          })),
+        };
+      }
+    }
+  } catch {
+    conversion = null;
+  }
+  const totalsSource = conversion?.subs ?? inCurrency;
+
+  const monthlyTotalMinor = totalsSource.reduce((sum, s) => sum + s.monthlyMinor, 0);
+  const yearlyTotalMinor = totalsSource.reduce((sum, s) => sum + s.yearlyMinor, 0);
 
   // Previous-period comparison: what last month's recorded charges totalled
-  // in the preferred currency (actuals, not projections).
+  // in the preferred currency (actuals, not projections). Converted when
+  // conversion is active, preferred-currency-only otherwise.
+  const trendCharges = conversion
+    ? charges.map((c) => ({
+        chargedAt: c.chargedAt,
+        amountMinor:
+          c.currency === currency
+            ? c.amountMinor
+            : convertMinor(c.amountMinor, c.currency, currency, conversion.fx.rates[c.currency]),
+      }))
+    : charges.filter((c) => c.currency === currency);
   const trendMap = new Map<string, number>();
   for (let i = 5; i >= 0; i--) {
     const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
     trendMap.set(monthKey(d), 0);
   }
-  for (const charge of charges) {
+  for (const charge of trendCharges) {
     const key = monthKey(charge.chargedAt);
     if (trendMap.has(key)) trendMap.set(key, (trendMap.get(key) ?? 0) + charge.amountMinor);
   }
@@ -95,9 +149,20 @@ export async function getDashboardData(userId: string, now: Date = new Date()): 
   }
   upcoming.sort((a, b) => a.date.getTime() - b.date.getTime());
 
-  const dueNext7DaysMinor = upcoming
-    .filter((u) => u.daysUntil <= 7 && u.currency === currency)
-    .reduce((sum, u) => sum + u.amountMinor, 0);
+  const dueNext7DaysMinor = conversion
+    ? upcoming
+        .filter((u) => u.daysUntil <= 7)
+        .reduce(
+          (sum, u) =>
+            sum +
+            (u.currency === currency
+              ? u.amountMinor
+              : convertMinor(u.amountMinor, u.currency, currency, conversion.fx.rates[u.currency])),
+          0,
+        )
+    : upcoming
+        .filter((u) => u.daysUntil <= 7 && u.currency === currency)
+        .reduce((sum, u) => sum + u.amountMinor, 0);
 
   const trialsEnding = live
     .filter((s) => s.status === "TRIAL" && s.trialEndsAt && s.trialEndsAt >= now)
@@ -109,7 +174,7 @@ export async function getDashboardData(userId: string, now: Date = new Date()): 
     .slice(0, 5);
 
   const breakdownMap = new Map<string, { categoryId: string | null; name: string; color: string; monthlyMinor: number }>();
-  for (const sub of inCurrency) {
+  for (const sub of totalsSource) {
     const key = sub.categoryId ?? "__none";
     const entry = breakdownMap.get(key) ?? {
       categoryId: sub.categoryId,
@@ -127,11 +192,11 @@ export async function getDashboardData(userId: string, now: Date = new Date()): 
     }))
     .sort((a, b) => b.monthlyMinor - a.monthlyMinor);
 
-  const mostExpensive = [...inCurrency].sort((a, b) => b.monthlyMinor - a.monthlyMinor).slice(0, 5);
+  const mostExpensive = [...totalsSource].sort((a, b) => b.monthlyMinor - a.monthlyMinor).slice(0, 5);
 
   return {
     currency,
-    otherCurrencies,
+    otherCurrencies: conversion ? [] : otherCurrencies,
     monthlyTotalMinor,
     yearlyTotalMinor,
     previousMonthTotalMinor,
@@ -145,5 +210,6 @@ export async function getDashboardData(userId: string, now: Date = new Date()): 
     trend,
     mostExpensive,
     recentActivity,
+    fxAsOf: conversion ? conversion.fx.fetchedAt : null,
   };
 }

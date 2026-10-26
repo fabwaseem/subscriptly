@@ -74,6 +74,7 @@ export function DashboardHero({
   currency,
   previousMonthMinor,
   otherCurrencies,
+  fxAsOf,
   nextCharge,
 }: {
   greeting: string;
@@ -83,6 +84,8 @@ export function DashboardHero({
   currency: string;
   previousMonthMinor: number;
   otherCurrencies: string[];
+  /** When totals were converted into `currency`, the rates' fetch date. */
+  fxAsOf?: Date | null;
   nextCharge: NextChargeTeaser | null;
 }) {
   const reduce = useReducedMotion();
@@ -166,6 +169,12 @@ export function DashboardHero({
               <p className="mt-2 text-xs text-muted-foreground">
                 Subscriptions in {otherCurrencies.join(", ")} are tracked separately and never
                 mixed into this total.
+              </p>
+            )}
+            {fxAsOf && (
+              <p className="mt-2 text-xs text-muted-foreground">
+                Totals include all currencies, converted at rates from{" "}
+                {fxAsOf.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}.
               </p>
             )}
           </motion.div>
