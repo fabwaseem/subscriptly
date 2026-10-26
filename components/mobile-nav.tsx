@@ -31,6 +31,7 @@ export function MobileNav() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={false}
               aria-current={active ? "page" : undefined}
               className={cn(
                 "relative flex min-h-14 flex-col items-center justify-center gap-1 py-1.5 text-[10px] font-medium transition-colors duration-200 motion-reduce:transition-none",

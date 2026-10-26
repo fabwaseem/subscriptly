@@ -11,7 +11,15 @@ export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
-        defaultOptions: { queries: { staleTime: 30_000, refetchOnWindowFocus: false } },
+        defaultOptions: {
+          queries: {
+            staleTime: 30_000,
+            // Keep fetched pages around for 30 minutes so returning to a
+            // page never flashes a skeleton, even after a long gap.
+            gcTime: 30 * 60_000,
+            refetchOnWindowFocus: false,
+          },
+        },
       }),
   );
 

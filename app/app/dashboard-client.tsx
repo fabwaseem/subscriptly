@@ -30,7 +30,7 @@ import { CardHeading, IconTile } from "@/components/signature";
 import { formatMoney } from "@/lib/money";
 import { useQuery } from "@tanstack/react-query";
 import { getDashboardPageData } from "./query-actions";
-import AppLoading from "./loading";
+import { AppPageSkeleton } from "@/components/app-page-skeleton";
 
 
 
@@ -43,7 +43,7 @@ export function DashboardClient() {
     isError,
     refetch,
   } = useQuery({ queryKey: ["dashboard"], queryFn: getDashboardPageData });
-  if (isPending) return <AppLoading />;
+  if (isPending) return <AppPageSkeleton />;
   if (isError || !payload) {
     return (
       <div className="space-y-4">
