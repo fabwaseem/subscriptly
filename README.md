@@ -6,7 +6,7 @@ into comparable monthly & yearly costs, projects upcoming renewals, records actu
 charges and price changes — with multi-currency awareness and strict per-user
 data isolation.
 
-**Live:** [subscriptly.fabwaseem.com](https://subscriptly.fabwaseem.com)
+**Live demo:** [subscriptly-lac.vercel.app](https://subscriptly-lac.vercel.app) · Agent guide: [/agents](https://subscriptly-lac.vercel.app/agents)
 
 ## Features
 
@@ -143,9 +143,7 @@ run with suspicion until the suite actually lands.
 
 ## Deployment
 
-Production runs from the repo's multi-stage `Dockerfile` (Node 24, Prisma generate
-+ build, migrations applied on container start) on **Coolify**, with auto-deploy
-on push to `main`.
+The app runs on Vercel (`vercel.json` runs `prisma migrate deploy` before the build and schedules the daily notification cron). It also runs anywhere Docker does, from the repo's multi-stage `Dockerfile` (Node 24, Prisma generate and build, migrations applied on container start).
 
 - Set `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (public URL),
   `NEXT_PUBLIC_APP_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, `CRON_SECRET`.
@@ -166,3 +164,11 @@ tests/              Vitest suites
 ```
 
 See `DECISIONS.md` for significant implementation choices.
+
+## License
+
+[MIT](LICENSE)
+
+## Author
+
+Built by [Waseem Anjum](https://fabwaseem.com).
